@@ -270,3 +270,5 @@ dialog{max-width:470px;width:calc(100% - 40px);padding:30px;border:1px solid var
  .around-notes>section:last-child{padding:16px 0}
  .updates-note{display:block;margin-top:20px}
 }
+
+.article-table-scroll{max-width:100%;overflow-x:auto}.article-table-scroll table{border-collapse:collapse;min-width:34rem;width:100%;font-size:15px;line-height:1.6}.article-table-scroll th,.article-table-scroll td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
