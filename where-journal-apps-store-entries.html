@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" data-theme="olive">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><title>Where journaling apps store your entries: Day One, Apple Journal, Daylio, Zolio and more</title><meta name="description" content="Some journaling apps keep entries on your phone, some on their own servers, and some send them to AI providers. A plain comparison of where six apps store what you write and who can read it."><link rel="stylesheet" href="site.css"><script src="site.js" defer></script></head>
+<body data-page="article">
+<a class="skip" href="#main">Skip to content</a><header class="site-header" id="site-header"></header>
+<main class="page article-page" id="main"><article><div class="eyebrow"><a href="journal.html">Blog</a> / Where entries are stored</div><h1 class="page-title">What happens to your journal entries? Where each app actually stores them</h1><p class="article-meta">PurposeLab Studio</p>
+<p>When you write something in a journaling app, where does it actually go? You might have wondered about this after writing something you wouldn't say out loud, being asked to create an account before your entries could sync, or using an AI journal that responds to what you've written. Somewhere along the way, your private thoughts are being stored, backed up or processed, but it's not always clear where.</p>
+<p>This matters because different apps handle your writing in very different ways. Some store entries directly on your phone, others keep copies on their own servers, and a few send your writing to AI providers to generate responses. Even cloud storage doesn't always mean the company can read your entries. End-to-end encryption, for example, can prevent the app provider from accessing the contents.</p>
+<p>We'll look at six journaling apps and explain where they store your entries, whether anyone else can access them, and what happens when you enable cloud backups. By the end, you'll have a clearer idea of what you're agreeing to when you tap save.</p>
+<h2>Where each journaling app stores your entries</h2>
+<p>Each row was checked against the app’s own help or privacy pages in December 2026.</p>
+<div class="article-table-scroll" role="region" aria-label="Comparison table" tabindex="0"><table>
+<thead>
+<tr>
+<th>App</th>
+<th>Where entries are kept</th>
+<th>Can the company read them?</th>
+<th>Sent to AI providers?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zolio</td>
+<td>On your phone, with optional backup to your own Google Drive or iCloud</td>
+<td>No, entries never reach Zolio</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Daylio</td>
+<td>On your phone, with backup to Google Drive or iCloud</td>
+<td>No, Daylio says it does not send data to its servers</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Apple Journal</td>
+<td>On your iPhone, and in iCloud if sync is on</td>
+<td>No, Journal data in iCloud is end-to-end encrypted</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Day One</td>
+<td>On Day One’s servers once you sign in to sync</td>
+<td>Not for journals with end-to-end encryption, which is the default for new journals</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Journey</td>
+<td>Journey Cloud, or your Google Drive</td>
+<td>Not with the optional end-to-end passphrase switched on</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Rosebud</td>
+<td>Rosebud’s cloud, on Google Firestore</td>
+<td>Rosebud stores the content to run the service</td>
+<td>Yes, anonymised, to providers including OpenAI, Anthropic and Google</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Can a journaling app company read your entries?</h2>
+<p>Whether a company can read your journal depends on where the entries live and who holds the encryption key. If entries never leave your phone, the company has nothing to read. If they are synced to the company’s servers with end-to-end encryption, the key stays on your devices and the company holds only scrambled data. If they are stored with ordinary server-side encryption, the company holds the key as well, which means it could read them, even if its policy says it will not.</p>
+<p>Day One is a good example of how much the detail matters. Its <a href="https://dayoneapp.com/guides/security/end-to-end-encryption/">end-to-end encryption FAQ</a> says end-to-end encryption is on by default for every journal created after version 4.2, and that in those journals “Day One never has access” to your data. Journals created before that stay on Standard Encryption, where Day One manages the keys and can decrypt them, and there is currently no direct way to convert an old journal. Someone who has used Day One for years may have both kinds without knowing it.</p>
+<p>Apple Journal is end-to-end encrypted in iCloud by default. Apple’s <a href="https://support.apple.com/102651">iCloud data security overview</a> lists Journal data as end-to-end encrypted even under standard data protection, with the keys held on your trusted devices. Journey offers end-to-end encryption on its own cloud as an option you switch on with a passphrase, and its <a href="https://support.journey.cloud/it/categories/synchronization-cloud/articles/how-does-encryption-work-in-journey">encryption page</a> warns that a lost passphrase means lost entries.</p>
+<h2>Do AI journaling apps read your entries?</h2>
+<p>Yes, because replying to an entry requires reading it. An AI journal sends what you wrote to a language model, which usually runs on another company’s servers, and the reply comes back from there. <a href="https://help.rosebud.app/about-us/privacy-policy">Rosebud’s privacy policy</a> says it shares entry content with AI providers including OpenAI, Anthropic, Google, Amazon Web Services and Groq, with identifying details removed and under agreements that the providers do not keep the data.</p>
+<p>Rosebud’s setup is a careful one, and plenty of people find the replies useful enough to accept it. The point to understand before you start is that an AI journal is a conversation with a service, so your entries travel further than they do in an ordinary journaling app, and the privacy depends on several companies’ policies rather than one.</p>
+<h2>What “stored on your device” means, and where the backup goes</h2>
+<p>An app that stores entries on your device keeps the journal in the phone’s own storage, and nothing is uploaded while you write. That is how Zolio and Daylio work, and it is why both run fully <a href="https://purposelabstudio.com/zolioapp/offline-journaling-app.html">offline</a>.</p>
+<p>The backup is the part people ask about. In both apps the backup goes to your own Google Drive or iCloud account, not to a server the app company runs. <a href="https://daylio.net/faq/docs/daylio-faq/backup/backup-options/">Daylio’s backup page</a> says it uses a special Google Drive folder that only the app signed in to your account can read, and that “we don’t send your data to our servers”. The copy then sits with Google or Apple under your own account, protected by your account’s security, and no journaling company is involved.</p>
+<h2>How Zolio stores your entries</h2>
+<p>Zolio keeps every entry on your phone. There is no Zolio account and no Zolio server holding journals, so there is nothing on our side to read, sell, hand over or lose in a breach. If you switch on backup, which is part of Zolio Plus, the copy goes to your own Google Drive or iCloud, and you can turn it off whenever you like.</p>
+<p>The app lock adds the more everyday kind of privacy. Zolio opens with your PIN, so someone who picks up your unlocked phone still cannot read the journal. Each day’s page holds your entry, a one-tap mood, the habits you ticked in Rhythm and your to-do list, and all of it stays in the same place on the device. The <a href="https://purposelabstudio.com/zolioapp/features.html">features page</a> shows the rest, and you can start without signing up for anything, which <a href="https://purposelabstudio.com/zolioapp/journal-app-no-account.html">journaling apps that do not need an account</a> covers in more detail.</p>
+<p>The trade-off is that Zolio does not sync between devices and has no web or desktop version, because syncing would mean holding your entries on a server. If you need the same journal on a phone and a laptop, Day One with end-to-end encryption is the strongest way to do that.</p>
+<h2>Zolio vs Day One vs Apple Journal on privacy</h2>
+<p>All three are private in the sense that matters most, which is that the company cannot read new entries. They reach it in different ways, and the right one depends on how you write.</p>
+<div class="article-table-scroll" role="region" aria-label="Comparison table" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>Zolio</th>
+<th>Day One</th>
+<th>Apple Journal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How privacy works</td>
+<td>Entries never leave your phone except as your own backup</td>
+<td>End-to-end encrypted sync, default for new journals</td>
+<td>End-to-end encrypted iCloud sync</td>
+</tr>
+<tr>
+<td>Works across devices</td>
+<td>No, one phone</td>
+<td>Yes, phone, tablet, Mac, web</td>
+<td>iPhone, iPad and Mac</td>
+</tr>
+<tr>
+<td>Account needed</td>
+<td>None</td>
+<td>Day One account for sync</td>
+<td>Your Apple Account</td>
+</tr>
+<tr>
+<td>Android</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<p>Zolio is the simplest of the three, since there is no sync, no key to manage and no account. Day One suits someone who writes on several devices. Apple Journal is a good choice if you only use Apple devices, and it is the one of the three that does not run on Android at all.</p>
+<h2>How to check where any journaling app stores your entries</h2>
+<p>Three places tell you almost everything, and they take a few minutes to read before you commit a year of writing to an app:</p>
+<ol>
+<li><strong>The app’s privacy policy</strong>, searched for the words “server”, “store”, “third party” and “AI”. A policy that names AI or model providers is sending entry content to them</li>
+<li><strong>The help page on sync or backup</strong>, which usually says plainly whether entries go to the company’s servers or to your own cloud account</li>
+<li><strong>The encryption page, if there is one</strong>, and specifically whether end-to-end encryption is the default or something you have to switch on</li>
+</ol>
+<p>If an app has none of these pages, treat that as an answer in itself. For the wider choice of app, <a href="https://purposelabstudio.com/zolioapp/how-to-choose-a-journal-app.html">how to choose a journal app</a> compares the main options on more than privacy.</p>
+<h2>Which journaling app is the most private?</h2>
+<p>For a journal on one phone, an app that keeps entries on the device is the most private, because nothing exists anywhere else to be read. Zolio and Daylio both work that way, and Zolio adds the full journal, mood, habits and a to-do list on one page with an app lock. For a journal across several devices, Day One and Apple Journal, both end-to-end encrypted by default, are the strongest choices.</p>
+<p>Privacy often matters most for the entries you only write once you trust the app, which how to remember your ordinary days and <a href="https://purposelabstudio.com/zolioapp/starting-again.html">starting again after a break</a> both touch on. <a href="https://purposelabstudio.com/zolioapp/index.html">Zolio is on iPhone and Android</a>, and your first entry stays on your phone from the moment you write it.</p>
+
+<p class="article-meta"><a href="journal.html">Back to the blog</a></p>
+</article></main><footer class="site-footer" id="site-footer"></footer>
+</body></html>
