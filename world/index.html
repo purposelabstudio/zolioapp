@@ -206,7 +206,57 @@ legend{font-weight:600;font-size:14px;margin-bottom:10px}
 .status.err{color:#f2b2a6}
 .done{display:none}
 .join.sent form{display:none}
-.join.sent .done{display:block}
+.join.sent .done{display:grid;gap:18px;animation:doneRise .5s var(--ease) both}
+@keyframes doneRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.done-head{display:grid;gap:10px}
+.done-pill{display:inline-flex;align-items:center;gap:8px;justify-self:start;padding:6px 13px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(143,224,138,.13);border:1px solid rgba(143,224,138,.36);color:#c7f2c2}
+.done-pill i{width:7px;height:7px;border-radius:50%;background:#8fe08a;box-shadow:0 0 10px #8fe08a;display:inline-block}
+.done h3{font:400 clamp(26px,3vw,32px)/1.12 var(--serif);color:var(--ink)}
+.done h3 em{color:var(--gold);font-style:italic;font-weight:300}
+.done .done-lead{margin-top:0;font:400 16px/1.6 var(--read);color:var(--muted)}
+.done .done-lead strong{color:var(--ink);font-weight:500}
+.q-card{border-radius:22px;padding:20px;display:grid;gap:18px;background:rgba(12,10,9,.62);border:1px solid rgba(232,196,139,.34);box-shadow:0 18px 40px -20px rgba(0,0,0,.7),0 1px 0 rgba(255,240,220,.08) inset}
+.q-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.q-card-kicker{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.q-progress{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(241,234,223,.08);color:var(--muted);transition:all .25s}
+.q-progress.done-all{background:rgba(143,224,138,.16);color:#c7f2c2}
+.q-item{display:grid;gap:10px}
+.q-title{display:flex;align-items:flex-start;gap:10px;font-size:15px;font-weight:700;line-height:1.35;color:var(--ink)}
+.q-num{flex:none;width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;font-weight:700;background:rgba(232,196,139,.16);color:var(--gold);border:1px solid rgba(232,196,139,.35);margin-top:1px}
+.q-item.answered .q-num{background:#8fe08a;color:#10180f;border-color:#8fe08a}
+.radio-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.radio-grid{grid-template-columns:1fr}}
+.rcard{display:flex;align-items:flex-start;gap:10px;padding:12px 13px;border-radius:15px;cursor:pointer;text-align:left;background:rgba(255,240,220,.035);border:1.5px solid rgba(241,234,223,.18);color:var(--ink);font:inherit;transition:all .22s var(--ease)}
+.rcard:hover{border-color:rgba(232,196,139,.65);background:rgba(232,196,139,.07)}
+.rcard[aria-pressed="true"]{border-color:var(--gold);background:rgba(232,196,139,.15);box-shadow:0 0 0 1px rgba(232,196,139,.35)}
+.rcard-dot{flex:none;width:18px;height:18px;border-radius:50%;margin-top:2px;border:2px solid rgba(241,234,223,.4);display:grid;place-items:center;transition:all .2s}
+.rcard[aria-pressed="true"] .rcard-dot{border-color:var(--gold);background:var(--gold)}
+.rcard[aria-pressed="true"] .rcard-dot::after{content:"";width:7px;height:7px;border-radius:50%;background:#15120f}
+.rcard-text strong{display:block;font-size:13.5px;font-weight:700;color:var(--ink)}
+.rcard-text span{display:block;font-size:12px;color:var(--faint);margin-top:2px}
+.idea-chips{display:flex;gap:6px;flex-wrap:wrap}
+.idea-chip{font:600 12px var(--ui);padding:6px 11px;border-radius:999px;cursor:pointer;background:rgba(255,240,220,.04);border:1px solid rgba(241,234,223,.18);color:var(--muted);transition:all .18s}
+.idea-chip:hover{border-color:var(--gold);color:var(--ink)}
+.idea-chip.picked{background:rgba(232,196,139,.18);border-color:var(--gold);color:var(--gold)}
+.wish-row{display:flex;gap:8px}
+@media(max-width:520px){.wish-row{flex-direction:column}}
+.wish-row input{flex:1;min-width:0;min-height:44px;border-radius:13px;padding:0 14px;background:rgba(12,10,9,.72);border:1px solid rgba(241,234,223,.22);color:var(--ink);font:500 13.5px var(--ui)}
+.wish-row input:focus{outline:none;border-color:var(--gold)}
+.wish-row .btn{min-height:44px;padding:0 18px;font-size:13.5px;white-space:nowrap}
+.btn.gold{background:var(--gold);color:#15120f}
+.btn.gold:hover{background:#f3d5a2;transform:translateY(-1px)}
+.done .wish-saved{margin-top:0;font:600 13px/1.4 var(--ui);color:#c7f2c2}
+.zolio-invite{border-radius:20px;padding:18px;display:grid;gap:12px;background:linear-gradient(135deg,rgba(232,196,139,.13),rgba(255,240,220,.03));border:1px solid rgba(232,196,139,.34)}
+.zi-head{display:flex;align-items:center;gap:12px}
+.zi-head img{width:46px;height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.14);flex:none}
+.zi-kicker{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+.zi-head h4{font:400 19px/1.2 var(--serif);color:var(--ink)}
+.zi-head h4 i{color:var(--gold);font-weight:300}
+.done .zolio-invite p{margin-top:0;font:400 13.5px/1.58 var(--ui);color:var(--muted)}
+.zi-ctas{display:flex;gap:8px;flex-wrap:wrap}
+.zi-ctas .btn{min-height:40px;padding:8px 15px;font-size:13px}
+.done [hidden]{display:none !important}
+.join.sent + .tease-card{display:none}
 .tease-card{margin-top:22px;display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;padding:28px clamp(20px,3.5vw,38px);border-radius:28px;background:linear-gradient(135deg,rgba(255,240,220,.055),rgba(232,196,139,.04));border:1px solid rgba(232,196,139,.28);box-shadow:0 24px 60px -28px rgba(0,0,0,.65)}
 .tease-icon{width:64px;height:64px;border-radius:16px;box-shadow:0 10px 26px rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.12)}
 .tease-kicker{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
@@ -220,8 +270,6 @@ legend{font-weight:600;font-size:14px;margin-bottom:10px}
 .tease-actions .store-row{display:flex;gap:8px}
 .tease-actions .store-row .btn{flex:1;min-height:40px;padding:8px 12px;font-size:12.5px}
 @media(max-width:860px){.tease-card{grid-template-columns:1fr;gap:18px}}
-.done h3{font:400 30px/1.2 var(--serif)}
-.done p{margin-top:10px;font:400 18px/1.55 var(--read);color:var(--muted)}
 
 /* faq */
 .faq{margin-top:32px;display:grid;gap:10px;max-width:840px}
@@ -419,8 +467,69 @@ footer .tm{margin-top:14px;font-size:12px;opacity:.8}
             <p class="small">Joining is free. See our <a href="/privacy-policy.html">privacy policy</a>.</p>
           </form>
           <div class="done" tabindex="-1" id="done">
-            <h3>You’re on the list.</h3>
-            <p id="done-msg">We’ll email you when Zolio World is ready to try.</p>
+            <div class="done-head">
+              <span class="done-pill"><i></i>Early circle spot saved</span>
+              <h3>You’re in. <em>We’ll write to you first.</em></h3>
+              <p class="done-lead" id="done-msg">Your spot is saved. We’re two people building Zolio World carefully, and the day it goes live, you’ll be among the very first people we reach out to.</p>
+            </div>
+
+            <div class="q-card" role="region" aria-label="Two quick optional questions">
+              <div class="q-card-top">
+                <span class="q-card-kicker">Help us shape Zolio World · Optional</span>
+                <span class="q-progress" id="q-progress">0 of 2 answered</span>
+              </div>
+
+              <div class="q-item" id="q1-item">
+                <div class="q-title">
+                  <span class="q-num" id="q1-num">1</span>
+                  <span>Have you tried the Zolio journal app yet?</span>
+                </div>
+                <div class="radio-grid" role="group" aria-label="Have you tried the Zolio journal app yet?">
+                  <button class="rcard" id="ans-no" type="button" aria-pressed="false">
+                    <span class="rcard-dot" aria-hidden="true"></span>
+                    <span class="rcard-text"><strong>Not yet</strong><span>New to Zolio</span></span>
+                  </button>
+                  <button class="rcard" id="ans-yes" type="button" aria-pressed="false">
+                    <span class="rcard-dot" aria-hidden="true"></span>
+                    <span class="rcard-text"><strong>Yes, I use Zolio</strong><span>Already writing in it</span></span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="q-item" id="q2-item">
+                <div class="q-title">
+                  <span class="q-num" id="q2-num">2</span>
+                  <span>What is one detail you’d love to see in your world?</span>
+                </div>
+                <div class="idea-chips" id="idea-chips">
+                  <button class="idea-chip" type="button" data-chip="Rain &amp; ambient sounds">+ Rain &amp; sounds</button>
+                  <button class="idea-chip" type="button" data-chip="A shelf for past years">+ Shelf for past years</button>
+                  <button class="idea-chip" type="button" data-chip="A quiet pet">+ A quiet pet</button>
+                  <button class="idea-chip" type="button" data-chip="Seasonal weather">+ Seasonal weather</button>
+                </div>
+                <div class="wish-row">
+                  <input id="wish-input" type="text" placeholder="Tap a suggestion above or type your own idea..." aria-label="One detail you would love to see in your world">
+                  <button class="btn gold" id="wish-send" type="button">Save note</button>
+                </div>
+                <p class="wish-saved" id="wish-saved" hidden>✓ Saved to your waitlist spot. Thank you for helping shape Zolio World!</p>
+              </div>
+            </div>
+
+            <div class="zolio-invite" id="zolio-invite">
+              <div class="zi-head">
+                <img src="media/zolio-icon.png" alt="Zolio app icon" width="46" height="46" loading="lazy">
+                <div>
+                  <div class="zi-kicker" id="zi-kicker">While we build your world</div>
+                  <h4 id="zi-title">Start your quiet habit tonight <i>in Zolio.</i></h4>
+                </div>
+              </div>
+              <p id="zi-copy">Zolio World will open right inside the Zolio journal app when it launches. Try Zolio today for free: daily pages, moods, habits, and burn-or-shred release, completely offline with no account and no streaks.</p>
+              <div class="zi-ctas" id="zi-ctas">
+                <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.purposelab.folio" target="_blank" rel="noopener">Get on Google Play</a>
+                <a class="btn ghost" href="https://apps.apple.com/app/id6781551692" target="_blank" rel="noopener">App Store</a>
+                <a class="btn ghost" href="/">Explore Zolio ↗</a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -587,6 +696,74 @@ footer .tm{margin-top:14px;font-size:12px;opacity:.8}
   var params=new URLSearchParams(location.search), pre=params.get('world'); if(pre&&NAMES[pre]) choose(pre);
   if(params.get('from')==='app') form.source.value='zolio-app';
   function say(msg,kind){status.textContent=msg;status.className='status'+(kind?' '+kind:'');}
+  var savedEmail='', savedWorld='undecided', savedSource='zolio-world-page', savedTried='', savedWish='';
+  var ansNo=document.getElementById('ans-no'), ansYes=document.getElementById('ans-yes'),
+      q1Item=document.getElementById('q1-item'), q2Item=document.getElementById('q2-item'),
+      q1Num=document.getElementById('q1-num'), q2Num=document.getElementById('q2-num'),
+      qProg=document.getElementById('q-progress'), wishInput=document.getElementById('wish-input'),
+      wishSend=document.getElementById('wish-send'), wishSaved=document.getElementById('wish-saved'),
+      ziKicker=document.getElementById('zi-kicker'), ziTitle=document.getElementById('zi-title'),
+      ziCopy=document.getElementById('zi-copy'), ziCtas=document.getElementById('zi-ctas');
+
+  function updateQProgress(){
+    var n=(savedTried?1:0)+(savedWish?1:0);
+    if(qProg){qProg.textContent=n===2?'2 of 2 answered \u2713':n+' of 2 answered';qProg.classList.toggle('done-all',n===2);}
+    if(q1Item) q1Item.classList.toggle('answered',!!savedTried);
+    if(q2Item) q2Item.classList.toggle('answered',!!savedWish);
+    if(q1Num) q1Num.textContent=savedTried?'\u2713':'1';
+    if(q2Num) q2Num.textContent=savedWish?'\u2713':'2';
+  }
+
+  function syncFollowup(){
+    var endpoint=form.dataset.endpoint;
+    if(!endpoint||!savedEmail) return Promise.resolve();
+    var fd=new FormData();
+    fd.set('email',savedEmail); fd.set('world',savedWorld); fd.set('source',savedSource);
+    fd.set('triedZolio',savedTried); fd.set('wishNote',savedWish);
+    return fetch(endpoint,{method:'POST',body:fd,headers:{'Accept':'application/json'}}).catch(function(){});
+  }
+
+  function pickTried(val){
+    var isNo=val==='not-yet';
+    savedTried=val;
+    if(ansNo) ansNo.setAttribute('aria-pressed',isNo?'true':'false');
+    if(ansYes) ansYes.setAttribute('aria-pressed',isNo?'false':'true');
+    if(isNo){
+      if(ziKicker) ziKicker.textContent='Don\u2019t wait to begin';
+      if(ziTitle) ziTitle.innerHTML='Your world will open <i>inside Zolio.</i>';
+      if(ziCopy) ziCopy.textContent='Start your quiet habit tonight in Zolio: daily pages, moods, habits, and burn-or-shred release, completely offline and free to start. When Zolio World launches, it will live right inside the app.';
+      if(ziCtas) ziCtas.hidden=false;
+    } else {
+      if(ziKicker) ziKicker.textContent='Thank you for writing with us';
+      if(ziTitle) ziTitle.innerHTML='Your notebook is <i>already ready.</i>';
+      if(ziCopy) ziCopy.textContent='We\u2019re building Zolio World right on top of the journal you already use, so stepping into your world will feel effortless. We\u2019ll write to you the moment early access opens.';
+      if(ziCtas) ziCtas.hidden=true;
+    }
+    updateQProgress();
+    syncFollowup();
+  }
+
+  if(ansNo) ansNo.addEventListener('click',function(){pickTried('not-yet');});
+  if(ansYes) ansYes.addEventListener('click',function(){pickTried('uses-zolio');});
+  [].slice.call(document.querySelectorAll('.idea-chip')).forEach(function(ch){
+    ch.addEventListener('click',function(){
+      ch.classList.toggle('picked');
+      var active=[].slice.call(document.querySelectorAll('.idea-chip.picked')).map(function(c){return c.dataset.chip;});
+      if(wishInput){wishInput.value=active.join(', ');wishInput.focus();}
+    });
+  });
+  if(wishSend) wishSend.addEventListener('click',function(){
+    var txt=wishInput?wishInput.value.trim():'';
+    if(!txt){if(wishInput) wishInput.focus(); return;}
+    savedWish=txt;
+    wishSend.disabled=true; wishSend.textContent='Saving\u2026';
+    updateQProgress();
+    syncFollowup().then(function(){
+      wishSend.disabled=false; wishSend.textContent='Saved \u2713';
+      if(wishSaved) wishSaved.hidden=false;
+    });
+  });
+
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var value=email.value.trim();
@@ -599,10 +776,11 @@ footer .tm{margin-top:14px;font-size:12px;opacity:.8}
     fetch(endpoint,{method:'POST',body:data,headers:{'Accept':'application/json'}})
       .then(function(res){
         if(!res.ok) throw new Error('HTTP '+res.status);
-        var w=(form.querySelector('input[name=world]:checked')||{}).value;
-        document.getElementById('done-msg').textContent=NAMES[w]
-          ? 'Thanks for picking '+NAMES[w]+'. We\u2019ll email you when Zolio World is ready to try.'
-          : 'We\u2019ll email you when Zolio World is ready to try.';
+        var w=(form.querySelector('input[name=world]:checked')||{}).value||'undecided';
+        savedEmail=value; savedWorld=w; savedSource=form.source.value||'zolio-world-page';
+        document.getElementById('done-msg').innerHTML=NAMES[w]
+          ? 'Your vote for <strong>'+NAMES[w]+'</strong> is counted. We\u2019re two people building Zolio World carefully, and the day it goes live, you\u2019ll be among the very first people we reach out to.'
+          : 'Your spot is saved. We\u2019re two people building Zolio World carefully, and the day it goes live, you\u2019ll be among the very first people we reach out to.';
         join.classList.add('sent'); document.getElementById('done').focus();
       })
       .catch(function(){say('Something went wrong and you\u2019re not on the list yet. Please try again.','err');})
