@@ -42,6 +42,7 @@
 - [An ordinary day is worth keeping.](https://zoliojournal.com/story.html): Meet the two-person team at PurposeLab Studio behind Zolio (formerly Folio): why we built a calm, private, streak-free daily journal and how it evolved.
 - [Zolio Privacy Policy](https://zoliojournal.com/privacy-policy.html): Full privacy policy explaining on-device storage, minimal telemetry, optional Google Drive/iCloud backups, and user rights.
 - [Zolio Terms of Service](https://zoliojournal.com/terms.html): Full terms of service for Zolio (formerly Folio) by PurposeLab Studio.
+- [Zolio World](https://zoliojournal.com/world/): Early interactive journal worlds (The Room, Shoreline, The Garden, The Home) and waitlist from the makers of Zolio.
 
 ## Collections
 

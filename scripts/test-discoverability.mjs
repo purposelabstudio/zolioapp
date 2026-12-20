@@ -46,16 +46,23 @@ for (const p of indexable) {
   if (h1Count !== 1) fails.push(`expected 1 H1, found ${h1Count} :: ${p.url}`);
 }
 
-// 2. Sitemap 1-to-1 parity
+// 2. Sitemap 1-to-1 parity (54 core pages + /world/ landing page)
 const sitemap = readFileSync('sitemap.xml', 'utf8');
 const smUrls = new Set(
   [...sitemap.matchAll(/<loc>https:\/\/zoliojournal\.com([^<]*)<\/loc>/g)].map((m) => m[1] || '/'),
 );
+const EXTRA_ALLOWED_SITEMAP = new Set(['/world/']);
 for (const p of indexable) {
   if (!smUrls.has(p.url)) fails.push(`indexable but missing from sitemap.xml :: ${p.url}`);
 }
 for (const u of smUrls) {
-  if (!indexable.some((p) => p.url === u)) fails.push(`in sitemap.xml but not indexable on disk :: ${u}`);
+  if (!EXTRA_ALLOWED_SITEMAP.has(u) && !indexable.some((p) => p.url === u)) {
+    fails.push(`in sitemap.xml but not indexable on disk :: ${u}`);
+  }
+}
+if (!existsSync('feed.xml')) fails.push('missing feed.xml RSS feed');
+for (const p of indexable) {
+  if (!p.html.includes('application/rss+xml')) fails.push(`missing RSS alternate link :: ${p.url}`);
 }
 
 // 3. Zero orphans (resolve relative and absolute internal links across HTML + site.js)

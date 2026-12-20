@@ -2,8 +2,14 @@
   const root = document.documentElement;
   root.classList.add('js');
 
-  const IOS_URL = 'https://apps.apple.com/us/app/zolio-journal-diary-log/id6781551692';
-  const ANDROID_URL = 'https://play.google.com/store/apps/details?id=com.purposelab.folio&hl=en_US&gl=US';
+  const APPLE_PT = '129054116';
+  const pageSlug = (document.body.dataset.page || 'site').replace(/[^a-z0-9_-]/gi, '_');
+  const buildIosUrl = (slot) =>
+    `https://apps.apple.com/us/app/zolio-journal-diary-log/id6781551692?pt=${APPLE_PT}&ct=zj_${pageSlug}_${slot}&mt=8`;
+  const buildAndroidUrl = (slot) =>
+    `https://play.google.com/store/apps/details?id=com.purposelab.folio&referrer=${encodeURIComponent(`utm_source=zoliojournal&utm_medium=website&utm_campaign=${pageSlug}_${slot}`)}`;
+  const IOS_URL = buildIosUrl('modal');
+  const ANDROID_URL = buildAndroidUrl('modal');
   const APPLE_SVG = '<svg class="store-ico" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M16.37 12.64c-.02-2.06 1.68-3.05 1.76-3.1-.96-1.4-2.45-1.59-2.98-1.61-1.26-.13-2.47.74-3.11.74-.64 0-1.64-.72-2.7-.7-1.39.02-2.67.81-3.39 2.05-1.45 2.51-.37 6.23 1.04 8.27.69 1 1.51 2.12 2.59 2.08 1.04-.04 1.43-.67 2.69-.67 1.25 0 1.61.67 2.7.65 1.12-.02 1.83-1.01 2.51-2.01.79-1.15 1.12-2.27 1.14-2.33-.03-.01-2.23-.86-2.25-3.37ZM14.3 6.53c.57-.69.96-1.65.85-2.61-.82.03-1.82.55-2.41 1.24-.53.61-.99 1.59-.86 2.53.92.07 1.85-.47 2.42-1.16Z"/></svg>';
   const PLAY_SVG = '<svg class="store-ico" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M3.6 2.4a1.5 1.5 0 0 0-.6 1.22v16.76a1.5 1.5 0 0 0 .6 1.22l9.28-9.6L3.6 2.4Zm10.42 8.43 2.86-2.96L5.58 1.57l8.44 9.26Zm0 2.34-8.44 9.26 11.3-6.3-2.86-2.96Zm4.05-2.25-2.92 1.63 2.92 1.63 2.38-1.33a1.35 1.35 0 0 0 0-2.36l-2.38-1.33Z"/></svg>';
 
@@ -489,12 +495,12 @@
     ['privacy', 'Privacy', `${prefix}privacy.html`],
     ['plans', 'Free & Plus', page === 'home' ? '#plans' : `${prefix}questions.html#plans`],
     ['journal', 'Blog', `${prefix}journal.html`],
-    ['questions', 'FAQ', `${prefix}questions.html`],
-    ['world', 'Zolio World', `${prefix}world/`]
+    ['questions', 'FAQ', `${prefix}questions.html`]
   ];
 
   const homeTabAttr = page === 'home' ? ' target="_blank" rel="noopener"' : '';
   const linkAttrs = (href) => (page === 'home' && !href.startsWith('#')) ? ' target="_blank" rel="noopener"' : '';
+  const worldHref = `${prefix}world/`;
 
   const headerEl = document.getElementById('site-header');
   if (headerEl) {
@@ -509,19 +515,38 @@
             const current = page === id || (page === 'article' && id === 'journal');
             return `<a href="${href}"${current ? ' aria-current="page"' : ''}${linkAttrs(href)}>${label}</a>`;
           }).join('')}
+          <div class="zw-nav-wrap">
+            <a class="zw-portal-pill" href="${worldHref}"${homeTabAttr} data-goatcounter-click="zj-${pageSlug}-nav-world" data-goatcounter-title="Open Zolio World from navbar">
+              <span class="zw-lamp-dot" aria-hidden="true"></span>
+              <span>Zolio <em>World</em></span>
+              <span class="zw-new-tag">New</span>
+            </a>
+            <div class="zw-hover-card" aria-label="Zolio World preview">
+              <div class="zw-hc-kicker">New from the makers of Zolio</div>
+              <div class="zw-hc-title">A journal you can <i>step inside.</i></div>
+              <p class="zw-hc-sub">Try four early interactive worlds and join the waitlist.</p>
+              <div class="zw-hc-thumbs">
+                <img src="${prefix}world/media/room.jpg" alt="The Room world" loading="lazy">
+                <img src="${prefix}world/media/shoreline.jpg" alt="Shoreline world" loading="lazy">
+                <img src="${prefix}world/media/garden.jpg" alt="The Garden world" loading="lazy">
+                <img src="${prefix}world/media/home.jpg" alt="The Home world" loading="lazy">
+              </div>
+              <a class="zw-hc-cta" href="${worldHref}"${homeTabAttr} data-goatcounter-click="zj-${pageSlug}-nav-world-card" data-goatcounter-title="Step into Zolio World from nav preview">Step into Zolio World ↗</a>
+            </div>
+          </div>
         </nav>
         <div class="header-actions">
           <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
-          <button class="header-cta" id="open-dl-dialog" type="button">Get Zolio</button>
+          <button class="header-cta" id="open-dl-dialog" type="button" data-goatcounter-click="zj-${pageSlug}-header-get" data-goatcounter-title="Open Get Zolio modal">Get Zolio</button>
         </div>
       </div>
       <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile menu" hidden>
+        <a class="zw-mobile-link" href="${worldHref}"${homeTabAttr} data-goatcounter-click="zj-${pageSlug}-mobile-world" data-goatcounter-title="Open Zolio World from mobile menu">Zolio World · New <span>↗</span></a>
         <a href="${prefix}features.html"${homeTabAttr}>Features <span>↗</span></a>
         <a href="${prefix}privacy.html"${homeTabAttr}>Privacy <span>↗</span></a>
         <a href="${page === 'home' ? '#plans' : `${prefix}questions.html#plans`}"${linkAttrs(page === 'home' ? '#plans' : `${prefix}questions.html#plans`)}>Free &amp; Plus <span>↗</span></a>
         <a href="${prefix}journal.html"${homeTabAttr}>Blog <span>↗</span></a>
         <a href="${prefix}questions.html"${homeTabAttr}>FAQ <span>↗</span></a>
-        <a href="${prefix}world/"${homeTabAttr}>Zolio World <span>↗</span></a>
         <a href="${prefix}story.html"${homeTabAttr}>Story <span>↗</span></a>
         <a href="${prefix}contact.html"${homeTabAttr}>Contact <span>↗</span></a>
       </nav>
@@ -542,8 +567,8 @@
       </div>
       <p>Free to start on iPhone and Android. Core writing works offline with no account to set up.</p>
       <div class="dl-stack os-cta-group">
-        <a class="btn btn-primary btn-ios" href="${IOS_URL}" target="_blank" rel="noopener">${APPLE_SVG}<span>App Store</span></a>
-        <a class="btn btn-primary btn-android" href="${ANDROID_URL}" target="_blank" rel="noopener">${PLAY_SVG}<span>Google Play</span></a>
+        <a class="btn btn-primary btn-ios" href="${IOS_URL}" target="_blank" rel="noopener" data-goatcounter-click="zj-${pageSlug}-modal-ios" data-goatcounter-title="Open Zolio on App Store (modal)">${APPLE_SVG}<span>App Store</span></a>
+        <a class="btn btn-primary btn-android" href="${ANDROID_URL}" target="_blank" rel="noopener" data-goatcounter-click="zj-${pageSlug}-modal-play" data-goatcounter-title="Open Zolio on Google Play (modal)">${PLAY_SVG}<span>Google Play</span></a>
       </div>
       <div class="dl-qr-row">
         <div class="qr-box"><img src="${qrSrc}" width="80" height="80" alt="QR code to open Zolio download page on your phone"></div>
