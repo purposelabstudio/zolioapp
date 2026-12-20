@@ -289,7 +289,7 @@
     const inkC = document.createElement('canvas');
     inkC.width = w; inkC.height = h;
     const ictx = inkC.getContext('2d');
-    ictx.font = 'italic 13.5px "Iowan Old Style", Georgia, serif';
+    ictx.font = '300 11px "ZolioHand", "Iowan Old Style", Georgia, serif';
     ictx.fillStyle = '#2c251f';
     let y = 30;
     for (const line of lines) { ictx.fillText(line, 13, y); y += 22; }
@@ -298,7 +298,7 @@
   }
 
   const BW = 156, BH = 186;
-  const burnAsset = renderPaperBitmap(BW, BH, [
+  let burnAsset = renderPaperBitmap(BW, BH, [
     'Still annoyed about that',
     'meeting this afternoon.',
     '',
@@ -331,13 +331,33 @@
   const burnOutImg = burnOffCtx.createImageData(BW, BH);
 
   const SW = 152, SH = 132;
-  const shredAsset = renderPaperBitmap(SW, SH, [
+  let shredAsset = renderPaperBitmap(SW, SH, [
     'Kept comparing myself',
     'to everyone online again.',
     '',
     'Closing the phone early',
     'and letting it go.'
   ]);
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      burnAsset = renderPaperBitmap(BW, BH, [
+        'Still annoyed about that',
+        'meeting this afternoon.',
+        '',
+        'I am tired of replaying it.',
+        'Not carrying this into',
+        'tomorrow.'
+      ]);
+      shredAsset = renderPaperBitmap(SW, SH, [
+        'Kept comparing myself',
+        'to everyone online again.',
+        '',
+        'Closing the phone early',
+        'and letting it go.'
+      ]);
+    });
+  }
 
   let activeRaf = null;
   function stopRitualRaf() { if (activeRaf !== null) { cancelAnimationFrame(activeRaf); activeRaf = null; } }
