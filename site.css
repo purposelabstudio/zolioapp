@@ -205,7 +205,7 @@ body {
   color: var(--ink);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 680ms var(--ease), color 680ms var(--ease);
+  transition: background-color 780ms var(--ease), color 780ms var(--ease);
   overflow-x: clip;
 }
 
@@ -497,7 +497,7 @@ html.js .reveal.in { opacity: 1; transform: translateY(0); }
 .phone-paper-canvas.paper-swap { opacity: 0.25; }
 .phone-paper-canvas { transition: opacity 520ms var(--ease); }
 
-/* Classy slow transition layer for colour ink-bloom & paper shading */
+/* Subtle slow shading transition layer for colour and paper switches */
 #zolio-fx-layer {
   position: fixed;
   inset: 0;
@@ -505,59 +505,25 @@ html.js .reveal.in { opacity: 1; transform: translateY(0); }
   z-index: 90;
   overflow: hidden;
 }
-.zolio-ink-bloom {
-  position: fixed;
-  inset: 0;
-  will-change: clip-path, opacity;
-  background: radial-gradient(
-    circle at var(--bx) var(--by),
-    var(--bloom-bg) 0%,
-    var(--bloom-bg) 68%,
-    color-mix(in srgb, var(--bloom-accent) 34%, var(--bloom-bg)) 92%,
-    transparent 100%
-  );
-  animation: zolioInkBloom 920ms var(--ease) forwards;
-}
-@keyframes zolioInkBloom {
-  0%   { clip-path: circle(0px at var(--bx) var(--by)); opacity: 0.88; }
-  62%  { clip-path: circle(145vmax at var(--bx) var(--by)); opacity: 0.34; }
-  100% { clip-path: circle(165vmax at var(--bx) var(--by)); opacity: 0; }
-}
-.zolio-ink-ring {
-  position: fixed;
-  left: var(--bx);
-  top: var(--by);
-  width: 24px;
-  height: 24px;
-  margin: -12px 0 0 -12px;
-  border-radius: 50%;
-  border: 1.5px solid var(--bloom-accent);
-  box-shadow: 0 0 32px 6px color-mix(in srgb, var(--bloom-accent) 28%, transparent);
-  animation: zolioInkRing 820ms var(--ease) forwards;
-}
-@keyframes zolioInkRing {
-  0%   { transform: scale(0.4); opacity: 0.72; }
-  100% { transform: scale(62); opacity: 0; }
-}
 .zolio-paper-shade {
   position: fixed;
   inset: -10% -25%;
   will-change: transform, opacity;
   background: linear-gradient(
-    102deg,
+    104deg,
     transparent 0%,
-    transparent 34%,
-    rgba(0, 0, 0, 0.12) 44%,
-    rgba(0, 0, 0, 0.20) 48.5%,
-    color-mix(in srgb, var(--accent-strong) 28%, rgba(255, 255, 255, 0.34)) 50.5%,
-    rgba(255, 255, 255, 0.10) 54%,
+    transparent 36%,
+    rgba(0, 0, 0, 0.08) 45%,
+    rgba(0, 0, 0, 0.13) 49%,
+    color-mix(in srgb, var(--accent-strong) 20%, rgba(255, 255, 255, 0.24)) 51%,
+    rgba(255, 255, 255, 0.07) 55%,
     transparent 66%
   );
-  animation: zolioPaperShade 900ms var(--ease) forwards;
+  animation: zolioPaperShade 940ms var(--ease) forwards;
 }
 @keyframes zolioPaperShade {
-  0%   { transform: translateX(-62%); opacity: 0.90; }
-  78%  { opacity: 0.62; }
+  0%   { transform: translateX(-62%); opacity: 0.85; }
+  76%  { opacity: 0.55; }
   100% { transform: translateX(62%); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -799,7 +765,7 @@ main, .site-footer { position: relative; z-index: 1; }
 .voice-time { font-size: 9px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
 
 /* Privacy manifesto band */
-.manifesto-band { background: var(--ink); color: var(--bg); padding: clamp(58px, 7.5vw, 92px) 0; transition: background-color 680ms var(--ease), color 680ms var(--ease); }
+.manifesto-band { background: var(--ink); color: var(--bg); padding: clamp(58px, 7.5vw, 92px) 0; transition: background-color 780ms var(--ease), color 780ms var(--ease); }
 .manifesto-band .eyebrow { color: color-mix(in srgb, var(--bg) 82%, transparent); }
 .manifesto-band .section-title { color: var(--bg); max-width: 680px; }
 .manifesto-lead { font-size: 16.5px; line-height: 1.65; color: color-mix(in srgb, var(--bg) 82%, transparent); max-width: 580px; margin: 12px 0 0; }

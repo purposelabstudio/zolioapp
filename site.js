@@ -56,41 +56,14 @@
     return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
 
-  function playInkBloom(themeId, originEl, evt) {
-    if (prefersReducedMotion()) return;
-    const layer = getFxLayer();
-    if (!layer) return;
-    const meta = THEME_PAPER_META[themeId] || THEME_PAPER_META.olive;
-    let x = window.innerWidth * 0.5, y = window.innerHeight * 0.5;
-    if (evt && typeof evt.clientX === 'number' && (evt.clientX || evt.clientY)) {
-      x = evt.clientX; y = evt.clientY;
-    } else if (originEl) {
-      const r = originEl.getBoundingClientRect();
-      x = r.left + r.width / 2; y = r.top + r.height / 2;
-    }
-    const bloom = document.createElement('div');
-    bloom.className = 'zolio-ink-bloom';
-    bloom.style.setProperty('--bx', `${x}px`);
-    bloom.style.setProperty('--by', `${y}px`);
-    bloom.style.setProperty('--bloom-bg', meta.bg);
-    bloom.style.setProperty('--bloom-accent', meta.accent);
-    const ring = document.createElement('div');
-    ring.className = 'zolio-ink-ring';
-    ring.style.setProperty('--bx', `${x}px`);
-    ring.style.setProperty('--by', `${y}px`);
-    ring.style.setProperty('--bloom-accent', meta.accent);
-    layer.append(bloom, ring);
-    setTimeout(() => { bloom.remove(); ring.remove(); }, 980);
-  }
-
-  function playPaperShade() {
+  function playSubtleShade() {
     if (prefersReducedMotion()) return;
     const layer = getFxLayer();
     if (!layer) return;
     const shade = document.createElement('div');
     shade.className = 'zolio-paper-shade';
     layer.appendChild(shade);
-    setTimeout(() => shade.remove(), 960);
+    setTimeout(() => shade.remove(), 980);
   }
 
   function seededRng(seed) {
@@ -439,7 +412,7 @@
     const chosen = valid ? name : 'olive';
     const prev = root.dataset.theme;
     if (opts && opts.animate && chosen !== prev) {
-      playInkBloom(chosen, opts.originEl, opts.event);
+      playSubtleShade();
     }
     root.dataset.theme = chosen;
     try { localStorage.setItem('zolio-theme', chosen); } catch {}
@@ -465,7 +438,7 @@
       p.tabIndex = on ? 0 : -1;
     });
     if (animate) {
-      playPaperShade();
+      playSubtleShade();
       ensurePaperCanvases();
       const targets = [sitePaperCanvas, ...document.querySelectorAll('.phone-paper-canvas')].filter(Boolean);
       targets.forEach(c => c.classList.add('paper-swap'));
