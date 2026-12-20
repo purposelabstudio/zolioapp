@@ -113,14 +113,13 @@
     if (paperType === 'dotGrid') {
       const spacing = isPhone ? 18 : 24;
       const r = isPhone ? 1.15 : 1.5;
-      ctx.fillStyle = rgba(line, dark ? 0.85 : 0.9);
-      for (let x = spacing; x < w - 3; x += spacing) {
-        for (let y = spacing; y < h - 3; y += spacing) {
-          ctx.beginPath();
-          ctx.arc(x, y, r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
+      const tile = document.createElement('canvas');
+      tile.width = spacing; tile.height = spacing;
+      const tctx = tile.getContext('2d');
+      tctx.fillStyle = rgba(line, dark ? 0.85 : 0.9);
+      tctx.beginPath(); tctx.arc(spacing / 2, spacing / 2, r, 0, Math.PI * 2); tctx.fill();
+      ctx.fillStyle = ctx.createPattern(tile, 'repeat');
+      ctx.fillRect(0, 0, w, h);
       return;
     }
 
@@ -144,18 +143,17 @@
 
     if (paperType === 'fineLinen') {
       const spacing = 6;
-      ctx.strokeStyle = rgba(line, dark ? 0.42 : 0.45);
-      ctx.lineWidth = 0.45;
-      ctx.beginPath();
-      for (let y = 0; y < h; y += spacing) {
-        ctx.moveTo(0, y);
-        ctx.lineTo(w, y);
-      }
-      for (let x = 0; x < w; x += spacing) {
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, h);
-      }
-      ctx.stroke();
+      const tile = document.createElement('canvas');
+      tile.width = spacing; tile.height = spacing;
+      const tctx = tile.getContext('2d');
+      tctx.strokeStyle = rgba(line, dark ? 0.42 : 0.45);
+      tctx.lineWidth = 0.5;
+      tctx.beginPath();
+      tctx.moveTo(0, 0.25); tctx.lineTo(spacing, 0.25);
+      tctx.moveTo(0.25, 0); tctx.lineTo(0.25, spacing);
+      tctx.stroke();
+      ctx.fillStyle = ctx.createPattern(tile, 'repeat');
+      ctx.fillRect(0, 0, w, h);
       return;
     }
 
@@ -445,7 +443,7 @@
       dot.setAttribute('aria-checked', String(on));
       dot.tabIndex = on ? 0 : -1;
     });
-    renderAllPapers();
+    if (!(opts && opts.skipRender)) renderAllPapers();
     window.dispatchEvent(new CustomEvent('zolio:theme', { detail: { theme: chosen } }));
   }
 
@@ -470,7 +468,7 @@
         renderAllPapers();
         requestAnimationFrame(() => targets.forEach(c => c.classList.remove('paper-swap')));
       }, 160);
-    } else {
+    } else if (!(opts && opts.skipRender)) {
       renderAllPapers();
     }
     window.dispatchEvent(new CustomEvent('zolio:paper', { detail: { paper: chosen } }));
@@ -487,7 +485,7 @@
 
   const page = document.body.dataset.page || '';
   const prefix = document.body.dataset.root || '';
-  const iconSrc = `${prefix}assets/zolio-icon.png`;
+  const iconSrc = `${prefix}assets/zolio-icon-64.png`;
   const qrSrc = `${prefix}assets/zolio-qr.svg`;
 
   const navItems = [
@@ -526,10 +524,10 @@
               <div class="zw-hc-title">A journal you can <i>step inside.</i></div>
               <p class="zw-hc-sub">Try four early interactive worlds and join the waitlist.</p>
               <div class="zw-hc-thumbs">
-                <img src="${prefix}world/media/room.jpg" alt="The Room world" width="64" height="85" loading="lazy">
-                <img src="${prefix}world/media/shoreline.jpg" alt="Shoreline world" width="64" height="85" loading="lazy">
-                <img src="${prefix}world/media/garden.jpg" alt="The Garden world" width="64" height="85" loading="lazy">
-                <img src="${prefix}world/media/home.jpg" alt="The Home world" width="64" height="85" loading="lazy">
+                <img src="${prefix}assets/world-thumbs/room.jpg" alt="The Room world" width="64" height="85" loading="lazy">
+                <img src="${prefix}assets/world-thumbs/shoreline.jpg" alt="Shoreline world" width="64" height="85" loading="lazy">
+                <img src="${prefix}assets/world-thumbs/garden.jpg" alt="The Garden world" width="64" height="85" loading="lazy">
+                <img src="${prefix}assets/world-thumbs/home.jpg" alt="The Home world" width="64" height="85" loading="lazy">
               </div>
               <a class="zw-hc-cta" href="${worldHref}"${homeTabAttr} data-goatcounter-click="zj-${pageSlug}-nav-world-card" data-goatcounter-title="Step into Zolio World from nav preview">Step into Zolio World ↗</a>
             </div>
@@ -593,7 +591,7 @@
             <p>A private daily journal for iPhone and Android, made by two people at <a href="https://purposelabstudio.com/" target="_blank" rel="noopener">PurposeLab Studio</a>.</p>
           </div>
           <div class="footer-col">
-            <h4>Product</h4>
+            <p class="footer-heading">Product</p>
             <ul>
               <li><a href="${prefix}features.html"${homeTabAttr}>Features</a></li>
               <li><a href="${prefix}world/"${homeTabAttr}>Zolio World</a></li>
@@ -603,7 +601,7 @@
             </ul>
           </div>
           <div class="footer-col">
-            <h4>Studio &amp; Reading</h4>
+            <p class="footer-heading">Studio &amp; Reading</p>
             <ul>
               <li><a href="${prefix}story.html"${homeTabAttr}>Story</a></li>
               <li><a href="${prefix}journal.html"${homeTabAttr}>Blog</a></li>
@@ -613,7 +611,7 @@
             </ul>
           </div>
           <div class="footer-col">
-            <h4>Trust &amp; Legal</h4>
+            <p class="footer-heading">Trust &amp; Legal</p>
             <ul>
               <li><a href="${prefix}privacy.html"${homeTabAttr}>Privacy and data</a></li>
               <li><a href="${prefix}privacy-policy.html"${homeTabAttr}>Privacy policy</a></li>
@@ -673,9 +671,10 @@
     dlDialog.addEventListener('click', (e) => { if (e.target === dlDialog) dlDialog.close(); });
   }
 
-  // Sync all theme dots and paper pills on initial load (hero + footer)
-  applySavedTheme(root.dataset.theme || 'olive');
-  applySavedPaper(root.dataset.paper || 'fineLinen');
+  // Sync all theme dots and paper pills on initial load, then paint paper ONCE
+  applySavedTheme(root.dataset.theme || 'olive', { skipRender: true });
+  applySavedPaper(root.dataset.paper || 'fineLinen', { skipRender: true });
+  requestAnimationFrame(renderAllPapers);
 
   // Wire click and keyboard navigation for all theme and paper radiogroups
   document.addEventListener('click', (e) => {

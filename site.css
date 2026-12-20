@@ -465,6 +465,7 @@ html.js .reveal.in { opacity: 1; transform: translateY(0); }
 .phone-shell {
   width: 296px;
   height: 624px;
+  contain: layout style;
   flex: 0 0 auto;
   background: var(--phone-bezel);
   border-radius: 44px;
@@ -731,7 +732,7 @@ main, .site-footer { position: relative; z-index: 1; }
 
 .tour-grid { display: grid; grid-template-columns: 1fr auto; gap: clamp(36px, 5vw, 76px); align-items: start; margin-top: 40px; }
 .tour-steps { display: flex; flex-direction: column; gap: 24px; padding: 12px 0 40px; }
-.tour-tab { text-align: left; background: transparent; border: 1px solid transparent; border-left: 3px solid var(--line); border-radius: 0 18px 18px 0; padding: 26px; min-height: 190px; display: flex; flex-direction: column; justify-content: center; color: var(--ink); opacity: 0.56; transition: opacity 320ms var(--ease), background-color 320ms var(--ease), border-color 320ms var(--ease), box-shadow 320ms var(--ease); }
+.tour-tab { text-align: left; background: transparent; border: 1px solid transparent; border-left: 3px solid var(--line); border-radius: 0 18px 18px 0; padding: 26px; min-height: 190px; display: flex; flex-direction: column; justify-content: center; color: var(--ink); opacity: 0.90; transition: opacity 320ms var(--ease), background-color 320ms var(--ease), border-color 320ms var(--ease), box-shadow 320ms var(--ease); }
 .tour-tab:hover { opacity: 0.88; background: color-mix(in srgb, var(--alt) 60%, transparent); }
 .tour-tab[aria-selected="true"] { opacity: 1; background: var(--card); border-color: var(--paper-edge); border-left-color: var(--accent-strong); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.045); }
 .tour-tab-head { display: flex; align-items: baseline; gap: 12px; }
@@ -1070,7 +1071,7 @@ main, .site-footer { position: relative; z-index: 1; }
 .site-footer { border-top: 1px solid var(--line); padding: 44px 0 48px; font-size: 14px; color: var(--ink-muted); }
 .footer-grid { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr; gap: 32px; }
 .footer-brand p { margin: 12px 0 0; font-size: 14px; line-height: 1.65; max-width: 270px; }
-.footer-col h4 { font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); margin: 0 0 14px; }
+.footer-col .footer-heading, .footer-col h4 { font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); margin: 0 0 14px; }
 .footer-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
 .footer-col a { text-decoration: none; }
 .footer-col a:hover { color: var(--ink); text-decoration: underline; }
@@ -1086,7 +1087,7 @@ main, .site-footer { position: relative; z-index: 1; }
   .hero, .tour-grid, .feature-split, .blog-feature-card { grid-template-columns: 1fr; }
   .mobile-tour-pills { display: flex; }
   .mobile-active-copy { display: block; }
-  .tour-steps { display: none; }
+  .tour-steps-col, .tour-steps { display: none; }
   .tour-grid { margin-top: 0; }
   .tour-stage { position: static; justify-self: center; }
   .impact-grid, .blog-grid, .manifesto-grid, .plans-grid, .proof-grid, .sub-grid, .sub-grid-2, .blog-directory { grid-template-columns: 1fr; }

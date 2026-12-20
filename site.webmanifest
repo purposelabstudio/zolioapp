@@ -1,0 +1,12 @@
+{
+  "name": "Zolio — Private Daily Journal",
+  "short_name": "Zolio",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f5f0",
+  "theme_color": "#4d5e3f",
+  "icons": [
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/assets/zolio-icon.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
