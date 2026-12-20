@@ -181,42 +181,74 @@
     memNext.addEventListener('click', () => { memIdx = (memIdx + 1) % memories.length; renderMemory(); });
   }
 
-  // Auto-sharpening Blurry Week card
+  // Card 1: Clear Before / After memory switch
   const blurStage = document.getElementById('blur-stage');
-  const blurToggle = document.getElementById('blur-toggle');
-  if (blurStage && blurToggle) {
-    let blurAutoDone = false;
+  const blurWithout = document.getElementById('blur-without');
+  const blurWith = document.getElementById('blur-with');
+  const memFoot = document.getElementById('mem-foot');
+  if (blurStage && blurWithout && blurWith) {
     function setBlurState(kept) {
       blurStage.classList.toggle('kept', kept);
-      blurToggle.setAttribute('aria-pressed', String(kept));
-      blurToggle.textContent = kept ? 'Preview: With Zolio' : 'Preview: Without Zolio';
+      blurWith.setAttribute('aria-selected', String(kept));
+      blurWithout.setAttribute('aria-selected', String(!kept));
+      if (memFoot) {
+        memFoot.textContent = kept
+          ? '✓ Two lines saved, whole week still vivid.'
+          : '6 months later: the whole week blurs into one.';
+      }
     }
-    blurToggle.addEventListener('click', () => { blurAutoDone = true; setBlurState(!blurStage.classList.contains('kept')); });
-    if ('IntersectionObserver' in window && !motionOff()) {
-      const blurIO = new IntersectionObserver((entries) => {
-        if (entries[0].isIntersecting && !blurAutoDone) {
-          blurAutoDone = true;
-          setTimeout(() => setBlurState(true), 320);
-          blurIO.disconnect();
-        }
-      }, { threshold: 0.55 });
-      blurIO.observe(blurStage);
-    } else {
-      setBlurState(true);
-    }
+    blurWithout.addEventListener('click', () => setBlurState(false));
+    blurWith.addEventListener('click', () => setBlurState(true));
+    setBlurState(true);
   }
 
-  // Impact Burn note card
+  // Card 2: Interactive Gap Note toggle (no broken streak)
+  const gapStage = document.getElementById('gap-stage');
+  const gapBridge = document.getElementById('gap-bridge');
+  const gapStatus = document.getElementById('gap-status');
+  const gapToggle = document.getElementById('gap-toggle');
+  if (gapStage && gapBridge && gapStatus && gapToggle) {
+    let showNote = true;
+    gapToggle.addEventListener('click', () => {
+      showNote = !showNote;
+      gapStage.classList.toggle('plain-gap', !showNote);
+      gapBridge.innerHTML = showNote
+        ? '<small>Wed - Sat · 4 days away</small><strong>&ldquo;Busy travel week&rdquo;</strong>'
+        : '<small>Wed - Sat · 4 quiet days</small><strong>Nothing broken</strong>';
+      gapStatus.textContent = showNote
+        ? 'Gap saved calmly. Ready for today.'
+        : 'Skipped 4 days? Just open today.';
+      gapToggle.textContent = showNote ? 'Show empty days' : 'Add a gap note';
+    });
+  }
+
+  // Card 3: Real miniature Burn flame & Shred strips interaction
   const burnBox = document.getElementById('burn-box');
-  const burnSheet = document.getElementById('burn-sheet');
   const burnBtn = document.getElementById('burn-btn');
-  if (burnBox && burnSheet && burnBtn) {
-    let burned = false;
-    burnBtn.addEventListener('click', () => {
-      burned = !burned;
-      burnSheet.classList.toggle('burning', burned);
-      burnBox.classList.toggle('released', burned);
-      burnBtn.textContent = burned ? 'Write another note' : 'Try burning this note';
+  const shredBtn = document.getElementById('shred-btn');
+  const releaseReset = document.getElementById('release-reset');
+  const burnAfterTitle = document.getElementById('burn-after-title');
+  if (burnBox && burnBtn && shredBtn && releaseReset) {
+    function runRelease(mode) {
+      burnBox.classList.remove('is-burning', 'is-shredding', 'released');
+      void burnBox.offsetWidth;
+      burnBox.classList.add(mode === 'burn' ? 'is-burning' : 'is-shredding', 'released');
+      if (burnAfterTitle) {
+        burnAfterTitle.textContent = mode === 'burn'
+          ? 'Burned. Not saved anywhere.'
+          : 'Shredded. Off your mind.';
+      }
+      burnBtn.hidden = true;
+      shredBtn.hidden = true;
+      releaseReset.hidden = false;
+    }
+    burnBtn.addEventListener('click', () => runRelease('burn'));
+    shredBtn.addEventListener('click', () => runRelease('shred'));
+    releaseReset.addEventListener('click', () => {
+      burnBox.classList.remove('is-burning', 'is-shredding', 'released');
+      burnBtn.hidden = false;
+      shredBtn.hidden = false;
+      releaseReset.hidden = true;
     });
   }
 

@@ -186,16 +186,26 @@
 
         <div class="impact-grid">
           <article class="impact-card reveal">
-            <div class="visual-box" id="blur-stage">
-              <div class="blur-lines">
-                <div class="blur-line">Mon: meetings, rain, late dinner...</div>
-                <div class="blur-line kept-day">
-                  <small>Wed · Good · Cooking</small>
-                  Bought the wrong pasta again. Dinner worked out anyway.
-                </div>
-                <div class="blur-line">Thu: forgot what happened after lunch...</div>
+            <div class="visual-box mem-box kept" id="blur-stage">
+              <div class="seg-switch" role="tablist" aria-label="Compare remembering a week">
+                <button class="seg-btn" id="blur-without" type="button" role="tab" aria-selected="false">Without Zolio</button>
+                <button class="seg-btn" id="blur-with" type="button" role="tab" aria-selected="true">With Zolio</button>
               </div>
-              <button class="mini-toggle" id="blur-toggle" type="button" aria-pressed="false">Preview: Without Zolio</button>
+              <div class="mem-list">
+                <div class="mem-row blurred-only">
+                  <span class="mem-day">Mon</span>
+                  <span class="mem-fog" style="width:74%"></span>
+                </div>
+                <div class="mem-row mem-clear">
+                  <div class="mem-clear-head"><span>Wed</span><span>Good · Cooking</span></div>
+                  <div class="mem-clear-text">Bought the wrong pasta again. Dinner worked out anyway.</div>
+                </div>
+                <div class="mem-row mem-clear">
+                  <div class="mem-clear-head"><span>Fri</span><span>Calm · Walk</span></div>
+                  <div class="mem-clear-text">Walked home in the rain. Felt lighter.</div>
+                </div>
+              </div>
+              <div class="mem-foot" id="mem-foot">✓ Two lines saved, whole week still vivid.</div>
             </div>
             <div>
               <p class="impact-kicker">Every day</p>
@@ -205,36 +215,66 @@
           </article>
 
           <article class="impact-card reveal">
-            <div class="visual-box" aria-label="Illustrative week with missed days and no broken streak">
-              <ul class="week-strip">
-                <li>Mon<span class="day-dot filled">✓</span></li>
-                <li>Tue<span class="day-dot filled">✓</span></li>
-                <li>Wed<span class="day-dot">·</span></li>
-                <li>Thu<span class="day-dot">·</span></li>
-                <li>Fri<span class="day-dot">·</span></li>
-                <li>Sat<span class="day-dot">·</span></li>
-                <li>Sun<span class="day-dot today">•</span></li>
-              </ul>
-              <div class="calm-note">Missed 4 days? Pick up from today. Nothing broke.</div>
+            <div class="visual-box gap-box" id="gap-stage" aria-label="Illustrative week showing missed days bridged calmly with a gap note and no broken streak">
+              <div class="gap-compare">
+                <span class="gap-strike">✕ Streak lost (0)</span>
+                <span class="gap-ok">✓ No streaks</span>
+              </div>
+              <div class="gap-timeline" id="gap-timeline">
+                <div class="gap-node done"><small>Mon</small><span>✓</span></div>
+                <div class="gap-node done"><small>Tue</small><span>✓</span></div>
+                <div class="gap-bridge" id="gap-bridge">
+                  <small>Wed - Sat · 4 days away</small>
+                  <strong>&ldquo;Busy travel week&rdquo;</strong>
+                </div>
+                <div class="gap-node today"><small>Sun</small><span>✎</span></div>
+              </div>
+              <div class="gap-actions">
+                <span class="gap-status" id="gap-status">Gap saved calmly. Ready for today.</span>
+                <button class="mini-toggle" id="gap-toggle" type="button">Show empty days</button>
+              </div>
             </div>
             <div>
               <p class="impact-kicker">When life gets busy</p>
               <h3>Miss a week. Come back without guilt.</h3>
-              <p>There is no streak to break and no red badge waiting for you. Start with today, or save one short note for the days you were away.</p>
+              <p>There is no streak to break and no red badge waiting for you. Start with today, or save one short gap note for the days you were away.</p>
             </div>
           </article>
 
           <article class="impact-card reveal">
             <div class="visual-box burn-box" id="burn-box">
-              <div class="burn-sheet" id="burn-sheet">
-                &ldquo;Still annoyed about that meeting today. I don't want to carry it into tomorrow.&rdquo;
+              <div class="release-stage">
+                <div class="burn-sheet" id="burn-sheet">
+                  <small class="sheet-tag">Private release note</small>
+                  <p class="sheet-copy">&ldquo;Still annoyed about that meeting today. I don't want to carry it into tomorrow.&rdquo;</p>
+                  <div class="flame-edge" aria-hidden="true"></div>
+                  <div class="ember-sparks" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+                <div class="shred-strips" id="shred-strips" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="burn-after" id="burn-after">
+                  <strong id="burn-after-title">Burned. Not saved anywhere.</strong>
+                  <span>Your notebook stays lighter.</span>
+                </div>
               </div>
-              <div class="burn-after" id="burn-after">Gone. Lighter, one page at a time.</div>
-              <button class="mini-toggle" id="burn-btn" type="button">Try burning this note</button>
+              <div class="release-actions" id="release-actions">
+                <button class="mini-toggle release-btn" id="burn-btn" type="button">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4.4 0 7-3 7-7 0-3.5-2.3-6.5-4.3-8.5-.4 2-1.7 3-2.7 3 0-3-1.5-5.5-3.5-7.5C8 4.8 5 7.5 5 14c0 4.5 2.8 8 7 8Z"/></svg>
+                  <span>Burn page</span>
+                </button>
+                <button class="mini-toggle release-btn" id="shred-btn" type="button">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16M6 11v9M10 11v9M14 11v9M18 11v9M7 11V4h10v7"/></svg>
+                  <span>Shred page</span>
+                </button>
+                <button class="mini-toggle" id="release-reset" type="button" hidden>Write another note</button>
+              </div>
             </div>
             <div>
               <p class="impact-kicker">On heavier days</p>
-              <h3>Write it out, then watch it burn.</h3>
+              <h3>Write it out, then let it go.</h3>
               <p>Some thoughts aren't meant to be kept. Write what is weighing on you, burn or shred the page away, and put the weight down.</p>
             </div>
           </article>
