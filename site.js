@@ -526,10 +526,10 @@
               <div class="zw-hc-title">A journal you can <i>step inside.</i></div>
               <p class="zw-hc-sub">Try four early interactive worlds and join the waitlist.</p>
               <div class="zw-hc-thumbs">
-                <img src="${prefix}world/media/room.jpg" alt="The Room world" loading="lazy">
-                <img src="${prefix}world/media/shoreline.jpg" alt="Shoreline world" loading="lazy">
-                <img src="${prefix}world/media/garden.jpg" alt="The Garden world" loading="lazy">
-                <img src="${prefix}world/media/home.jpg" alt="The Home world" loading="lazy">
+                <img src="${prefix}world/media/room.jpg" alt="The Room world" width="64" height="85" loading="lazy">
+                <img src="${prefix}world/media/shoreline.jpg" alt="Shoreline world" width="64" height="85" loading="lazy">
+                <img src="${prefix}world/media/garden.jpg" alt="The Garden world" width="64" height="85" loading="lazy">
+                <img src="${prefix}world/media/home.jpg" alt="The Home world" width="64" height="85" loading="lazy">
               </div>
               <a class="zw-hc-cta" href="${worldHref}"${homeTabAttr} data-goatcounter-click="zj-${pageSlug}-nav-world-card" data-goatcounter-title="Step into Zolio World from nav preview">Step into Zolio World ↗</a>
             </div>
