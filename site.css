@@ -355,7 +355,7 @@ html.js .reveal.in { opacity: 1; transform: translateY(0); }
 /* ============================================================
    LANDING PAGE (HOME) BANDS
    ============================================================ */
-.hero { padding: clamp(28px, 4vw, 54px) 0 clamp(44px, 6vw, 72px); display: grid; grid-template-columns: 1.08fr 0.92fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
+.hero { padding-block: clamp(28px, 4vw, 54px) clamp(44px, 6vw, 72px); display: grid; grid-template-columns: 1.08fr 0.92fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
 .award-pill {
   display: inline-flex;
   align-items: center;
@@ -893,7 +893,7 @@ html.js .reveal.in { opacity: 1; transform: translateY(0); }
   .nav { display: none; }
   .mobile-menu-btn { display: inline-flex; }
   .header-inner { min-height: 60px; }
-  .hero { padding: 24px 0 36px; gap: 28px; }
+  .hero { padding-block: 24px 36px; gap: 28px; }
   .hero h1 { font-size: 38px; margin-bottom: 14px; }
   .hero-lead { font-size: 16.5px; margin-bottom: 20px; }
   .band, .blog-band { padding: 42px 0; }
@@ -905,14 +905,14 @@ html.js .reveal.in { opacity: 1; transform: translateY(0); }
   .site-footer { padding: 34px 0 38px; }
 }
 @media (max-width: 520px) {
-  .hero { padding: 18px 0 32px; gap: 22px; }
+  .hero { padding-block: 18px 32px; gap: 22px; }
   .award-pill { margin-bottom: 12px; font-size: 11.5px; padding: 6px 12px; }
   .hero h1 { font-size: 35px; margin-bottom: 10px; }
   .hero-lead { font-size: 15.5px; margin-bottom: 16px; line-height: 1.58; }
   .cta-row { flex-direction: column; align-items: stretch; gap: 8px; }
   .cta-row .btn-primary { width: 100%; min-height: 50px; }
   .cta-row .btn-secondary { width: auto; align-self: center; min-height: 38px; padding: 4px 12px; border: 0; background: transparent; color: var(--ink-muted); font-size: 13.5px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
-  .trust-micro { gap: 8px 12px; font-size: 12.5px; margin-top: 12px; justify-content: center; }
+  .trust-micro { gap: 8px 14px; font-size: 12.5px; margin: 12px auto 0; max-width: 300px; justify-content: center; }
   .phone-shell { width: 282px; height: 590px; border-radius: 40px; padding: 9px; }
   .phone-screen { border-radius: 32px; }
   .customize-bar { width: 282px; }
