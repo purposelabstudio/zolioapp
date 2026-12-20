@@ -32,9 +32,10 @@
   const paperPills = [...document.querySelectorAll('.paper-pill')];
   const themeStatus = document.getElementById('theme-status');
   const livePaperTag = document.getElementById('live-paper-tag');
-  const themeLabels = { olive: 'Olive', parchment: 'Parchment', rose: 'Rose', lavender: 'Lavender', evening: 'Evening' };
+  const themeLabels = { olive: 'Olive', parchment: 'Parchment', rose: 'Rose', lavender: 'Lavender', evening: 'Evening', pine: 'Midnight Pine', indigo: 'Fountain Indigo', plum: 'Plum Velvet' };
+  const paperLabels = { plain: 'Plain', lined: 'Lined', dotted: 'Dotted' };
   let currentThemeLabel = themeLabels[root.dataset.theme] || 'Olive';
-  let currentPaperLabel = 'Plain';
+  let currentPaperLabel = paperLabels[root.dataset.paper] || 'Plain';
 
   function updateStyleLabels() {
     if (themeStatus) themeStatus.textContent = `${currentThemeLabel} · ${currentPaperLabel}`;
@@ -44,29 +45,9 @@
     currentThemeLabel = themeLabels[e.detail?.theme] || 'Olive';
     updateStyleLabels();
   });
-  function setPaper(name) {
-    root.dataset.paper = name;
-    currentPaperLabel = name[0].toUpperCase() + name.slice(1);
-    paperPills.forEach(p => {
-      const on = p.dataset.paper === name;
-      p.setAttribute('aria-checked', String(on));
-      p.tabIndex = on ? 0 : -1;
-    });
+  window.addEventListener('zolio:paper', (e) => {
+    currentPaperLabel = paperLabels[e.detail?.paper] || 'Plain';
     updateStyleLabels();
-  }
-  paperPills.forEach((p, idx) => {
-    p.addEventListener('click', () => setPaper(p.dataset.paper));
-    p.addEventListener('keydown', (e) => {
-      let next = idx;
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (idx + 1) % paperPills.length;
-      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (idx - 1 + paperPills.length) % paperPills.length;
-      else if (e.key === 'Home') next = 0;
-      else if (e.key === 'End') next = paperPills.length - 1;
-      else return;
-      e.preventDefault();
-      setPaper(paperPills[next].dataset.paper);
-      paperPills[next].focus();
-    });
   });
   updateStyleLabels();
 

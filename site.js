@@ -12,7 +12,15 @@
     ['parchment', 'Parchment', '#c4a87c'],
     ['rose', 'Rose', '#b08a9e'],
     ['lavender', 'Lavender', '#8a80b8'],
-    ['evening', 'Evening', '#26222b']
+    ['evening', 'Evening', '#26222b'],
+    ['pine', 'Midnight Pine', '#234131'],
+    ['indigo', 'Fountain Indigo', '#243456'],
+    ['plum', 'Plum Velvet', '#452942']
+  ];
+  const PAPERS = [
+    ['plain', 'Plain'],
+    ['lined', 'Lined'],
+    ['dotted', 'Dotted']
   ];
 
   // Restore saved theme across pages
@@ -29,9 +37,27 @@
     window.dispatchEvent(new CustomEvent('zolio:theme', { detail: { theme: chosen } }));
   }
 
+  function applySavedPaper(name) {
+    const valid = PAPERS.some(([id]) => id === name);
+    const chosen = valid ? name : 'plain';
+    root.dataset.paper = chosen;
+    try { localStorage.setItem('zolio-paper', chosen); } catch {}
+    document.querySelectorAll('.paper-pill').forEach(p => {
+      const on = p.dataset.paper === chosen;
+      p.setAttribute('aria-checked', String(on));
+      p.tabIndex = on ? 0 : -1;
+    });
+    window.dispatchEvent(new CustomEvent('zolio:paper', { detail: { paper: chosen } }));
+  }
+
   let savedTheme = 'olive';
-  try { savedTheme = localStorage.getItem('zolio-theme') || 'olive'; } catch {}
+  let savedPaper = 'plain';
+  try {
+    savedTheme = localStorage.getItem('zolio-theme') || 'olive';
+    savedPaper = localStorage.getItem('zolio-paper') || 'plain';
+  } catch {}
   if (THEMES.some(([id]) => id === savedTheme)) root.dataset.theme = savedTheme;
+  if (PAPERS.some(([id]) => id === savedPaper)) root.dataset.paper = savedPaper;
 
   const page = document.body.dataset.page || '';
   const prefix = document.body.dataset.root || '';
@@ -46,18 +72,21 @@
     ['questions', 'FAQ', `${prefix}questions.html`]
   ];
 
+  const homeTabAttr = page === 'home' ? ' target="_blank" rel="noopener"' : '';
+  const linkAttrs = (href) => (page === 'home' && !href.startsWith('#')) ? ' target="_blank" rel="noopener"' : '';
+
   const headerEl = document.getElementById('site-header');
   if (headerEl) {
     headerEl.innerHTML = `
       <div class="wrap header-inner">
-        <a class="brand" href="${prefix}index.html" aria-label="Zolio home">
+        <a class="brand" href="${page === 'home' ? '#main' : `${prefix}index.html`}" aria-label="Zolio home">
           <img class="brand-icon" src="${iconSrc}" width="28" height="28" alt="" aria-hidden="true">
           <span>zolio</span>
         </a>
         <nav class="nav" aria-label="Primary">
           ${navItems.map(([id, label, href]) => {
             const current = page === id || (page === 'article' && id === 'journal');
-            return `<a href="${href}"${current ? ' aria-current="page"' : ''}>${label}</a>`;
+            return `<a href="${href}"${current ? ' aria-current="page"' : ''}${linkAttrs(href)}>${label}</a>`;
           }).join('')}
         </nav>
         <div class="header-actions">
@@ -66,13 +95,13 @@
         </div>
       </div>
       <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile menu" hidden>
-        <a href="${prefix}features.html">Features <span>↗</span></a>
-        <a href="${prefix}privacy.html">Privacy <span>↗</span></a>
-        <a href="${page === 'home' ? '#plans' : `${prefix}questions.html#plans`}">Free &amp; Plus <span>↗</span></a>
-        <a href="${prefix}journal.html">Blog <span>↗</span></a>
-        <a href="${prefix}questions.html">FAQ <span>↗</span></a>
-        <a href="${prefix}story.html">Story <span>↗</span></a>
-        <a href="${prefix}contact.html">Contact <span>↗</span></a>
+        <a href="${prefix}features.html"${homeTabAttr}>Features <span>↗</span></a>
+        <a href="${prefix}privacy.html"${homeTabAttr}>Privacy <span>↗</span></a>
+        <a href="${page === 'home' ? '#plans' : `${prefix}questions.html#plans`}"${linkAttrs(page === 'home' ? '#plans' : `${prefix}questions.html#plans`)}>Free &amp; Plus <span>↗</span></a>
+        <a href="${prefix}journal.html"${homeTabAttr}>Blog <span>↗</span></a>
+        <a href="${prefix}questions.html"${homeTabAttr}>FAQ <span>↗</span></a>
+        <a href="${prefix}story.html"${homeTabAttr}>Story <span>↗</span></a>
+        <a href="${prefix}contact.html"${homeTabAttr}>Contact <span>↗</span></a>
       </nav>
       <div class="scroll-hairline" id="scroll-hairline" aria-hidden="true"></div>
     `;
@@ -91,8 +120,8 @@
       </div>
       <p>Free to start on iPhone and Android. Core writing works offline with no account to set up.</p>
       <div class="dl-stack os-cta-group">
-        <a class="btn btn-primary btn-ios" href="${IOS_URL}" rel="noopener">${APPLE_SVG}<span>App Store</span></a>
-        <a class="btn btn-primary btn-android" href="${ANDROID_URL}" rel="noopener">${PLAY_SVG}<span>Google Play</span></a>
+        <a class="btn btn-primary btn-ios" href="${IOS_URL}" target="_blank" rel="noopener">${APPLE_SVG}<span>App Store</span></a>
+        <a class="btn btn-primary btn-android" href="${ANDROID_URL}" target="_blank" rel="noopener">${PLAY_SVG}<span>Google Play</span></a>
       </div>
       <div class="dl-qr-row">
         <div class="qr-box"><img src="${qrSrc}" width="80" height="80" alt="QR code to open Zolio download page on your phone"></div>
@@ -114,43 +143,50 @@
               <img class="brand-icon" src="${iconSrc}" width="28" height="28" alt="" aria-hidden="true">
               <span>zolio</span>
             </a>
-            <p>A private daily journal for iPhone and Android, made by two people at <a href="https://purposelabstudio.com/" rel="noopener">PurposeLab Studio</a>.</p>
+            <p>A private daily journal for iPhone and Android, made by two people at <a href="https://purposelabstudio.com/" target="_blank" rel="noopener">PurposeLab Studio</a>.</p>
           </div>
           <div class="footer-col">
             <h4>Product</h4>
             <ul>
-              <li><a href="${prefix}features.html">Features</a></li>
-              <li><a href="${prefix}community.html#updates">Updates</a></li>
-              <li><a href="${prefix}questions.html">FAQs</a></li>
-              <li><a href="${prefix}collections/">Collections</a></li>
+              <li><a href="${prefix}features.html"${homeTabAttr}>Features</a></li>
+              <li><a href="${prefix}community.html#updates"${homeTabAttr}>Updates</a></li>
+              <li><a href="${prefix}questions.html"${homeTabAttr}>FAQs</a></li>
+              <li><a href="${prefix}collections/"${homeTabAttr}>Collections</a></li>
             </ul>
           </div>
           <div class="footer-col">
             <h4>Studio &amp; Reading</h4>
             <ul>
-              <li><a href="${prefix}story.html">Story</a></li>
-              <li><a href="${prefix}journal.html">Blog</a></li>
-              <li><a href="${prefix}recognition.html">Recognition</a></li>
-              <li><a href="${prefix}press.html">Press</a></li>
-              <li><a href="${prefix}contact.html">Contact</a></li>
+              <li><a href="${prefix}story.html"${homeTabAttr}>Story</a></li>
+              <li><a href="${prefix}journal.html"${homeTabAttr}>Blog</a></li>
+              <li><a href="${prefix}recognition.html"${homeTabAttr}>Recognition</a></li>
+              <li><a href="${prefix}press.html"${homeTabAttr}>Press</a></li>
+              <li><a href="${prefix}contact.html"${homeTabAttr}>Contact</a></li>
             </ul>
           </div>
           <div class="footer-col">
             <h4>Trust &amp; Legal</h4>
             <ul>
-              <li><a href="${prefix}privacy.html">Privacy and data</a></li>
-              <li><a href="https://purposelabstudio.com/privacy-policies/folio.html" rel="noopener">Privacy policy</a></li>
-              <li><a href="https://purposelabstudio.com/privacy-policies/folio-terms.html" rel="noopener">Terms</a></li>
+              <li><a href="${prefix}privacy.html"${homeTabAttr}>Privacy and data</a></li>
+              <li><a href="https://purposelabstudio.com/privacy-policies/folio.html" target="_blank" rel="noopener">Privacy policy</a></li>
+              <li><a href="https://purposelabstudio.com/privacy-policies/folio-terms.html" target="_blank" rel="noopener">Terms</a></li>
             </ul>
           </div>
         </div>
         <div class="footer-bottom">
           <span>© 2026 PurposeLab Studio. All rights reserved.</span>
-          <div class="footer-theme-bar" role="radiogroup" aria-label="Website colour theme">
-            <span class="ft-label">Theme</span>
-            ${THEMES.map(([id, label, swatch]) => `
-              <button class="theme-dot" type="button" role="radio" aria-checked="${cur === id}" tabindex="${cur === id ? 0 : -1}" data-theme="${id}" data-label="${label}" aria-label="${label} theme" title="${label}"><span style="background:${swatch}"></span></button>
-            `).join('')}
+          <div class="footer-theme-bar">
+            <div class="theme-pills" role="radiogroup" aria-label="Website colour theme">
+              <span class="ft-label">Theme</span>
+              ${THEMES.map(([id, label, swatch]) => `
+                <button class="theme-dot" type="button" role="radio" aria-checked="${cur === id}" tabindex="${cur === id ? 0 : -1}" data-theme="${id}" data-label="${label}" aria-label="${label} theme" title="${label}"><span style="background:${swatch}"></span></button>
+              `).join('')}
+            </div>
+            <div class="paper-pills" role="radiogroup" aria-label="Website paper texture">
+              ${PAPERS.map(([id, label]) => `
+                <button class="paper-pill" type="button" role="radio" aria-checked="${(root.dataset.paper || 'plain') === id}" tabindex="${(root.dataset.paper || 'plain') === id ? 0 : -1}" data-paper="${id}">${label}</button>
+              `).join('')}
+            </div>
           </div>
         </div>
       </div>
@@ -189,31 +225,36 @@
     dlDialog.addEventListener('click', (e) => { if (e.target === dlDialog) dlDialog.close(); });
   }
 
-  // Sync all theme dots on initial load (including static hero dots on index.html)
+  // Sync all theme dots and paper pills on initial load (hero + footer)
   applySavedTheme(root.dataset.theme || 'olive');
+  applySavedPaper(root.dataset.paper || 'plain');
 
-  // Wire click and keyboard navigation for all theme radiogroups (hero and footer)
+  // Wire click and keyboard navigation for all theme and paper radiogroups
   document.addEventListener('click', (e) => {
     const dot = e.target.closest('.theme-dot');
-    if (dot && dot.dataset.theme) applySavedTheme(dot.dataset.theme);
+    if (dot && dot.dataset.theme) { applySavedTheme(dot.dataset.theme); return; }
+    const pill = e.target.closest('.paper-pill');
+    if (pill && pill.dataset.paper) applySavedPaper(pill.dataset.paper);
   });
   document.addEventListener('keydown', (e) => {
-    const dot = e.target.closest('.theme-dot');
-    if (!dot) return;
-    const group = dot.closest('[role="radiogroup"]');
+    const control = e.target.closest('.theme-dot, .paper-pill');
+    if (!control) return;
+    const isTheme = control.classList.contains('theme-dot');
+    const group = control.closest('[role="radiogroup"]');
     if (!group) return;
-    const dots = [...group.querySelectorAll('.theme-dot')];
-    const idx = dots.indexOf(dot);
+    const items = [...group.querySelectorAll(isTheme ? '.theme-dot' : '.paper-pill')];
+    const idx = items.indexOf(control);
     if (idx < 0) return;
     let next = idx;
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (idx + 1) % dots.length;
-    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (idx - 1 + dots.length) % dots.length;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (idx + 1) % items.length;
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (idx - 1 + items.length) % items.length;
     else if (e.key === 'Home') next = 0;
-    else if (e.key === 'End') next = dots.length - 1;
+    else if (e.key === 'End') next = items.length - 1;
     else return;
     e.preventDefault();
-    applySavedTheme(dots[next].dataset.theme);
-    dots[next].focus();
+    if (isTheme) applySavedTheme(items[next].dataset.theme);
+    else applySavedPaper(items[next].dataset.paper);
+    items[next].focus();
   });
 
   // Reading progress hairline
@@ -274,5 +315,5 @@
     reveals.forEach(el => el.classList.add('in'));
   }
 
-  window.ZolioSite = { applySavedTheme };
+  window.ZolioSite = { applySavedTheme, applySavedPaper };
 })();
