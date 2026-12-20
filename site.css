@@ -507,24 +507,22 @@ html.js .reveal.in { opacity: 1; transform: translateY(0); }
 }
 .zolio-paper-shade {
   position: fixed;
-  inset: -10% -25%;
+  inset: -25% 0;
   will-change: transform, opacity;
   background: linear-gradient(
-    104deg,
-    transparent 0%,
-    transparent 36%,
-    rgba(0, 0, 0, 0.08) 45%,
-    rgba(0, 0, 0, 0.13) 49%,
-    color-mix(in srgb, var(--accent-strong) 20%, rgba(255, 255, 255, 0.24)) 51%,
-    rgba(255, 255, 255, 0.07) 55%,
-    transparent 66%
+    180deg,
+    transparent 28%,
+    rgba(0, 0, 0, 0.08) 44%,
+    color-mix(in srgb, var(--accent-strong) 22%, rgba(255, 255, 255, 0.22)) 50%,
+    rgba(255, 255, 255, 0.06) 56%,
+    transparent 72%
   );
-  animation: zolioPaperShade 940ms var(--ease) forwards;
+  animation: zolioPaperShade 980ms var(--ease) forwards;
 }
 @keyframes zolioPaperShade {
-  0%   { transform: translateX(-62%); opacity: 0.85; }
-  76%  { opacity: 0.55; }
-  100% { transform: translateX(62%); opacity: 0; }
+  0%   { transform: translateY(-60%); opacity: 0.90; }
+  75%  { opacity: 0.52; }
+  100% { transform: translateY(60%); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   #zolio-fx-layer { display: none !important; }
