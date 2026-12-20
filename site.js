@@ -28,15 +28,70 @@
     ['rainyWindow', 'Rainy Window']
   ];
   const THEME_PAPER_META = {
-    olive:     { line: [190, 198, 178], dark: false },
-    parchment: { line: [204, 189, 166], dark: false },
-    rose:      { line: [206, 184, 196], dark: false },
-    lavender:  { line: [190, 184, 214], dark: false },
-    evening:   { line: [62, 56, 82],    dark: true  },
-    pine:      { line: [44, 68, 56],    dark: true  },
-    indigo:    { line: [46, 60, 94],    dark: true  },
-    plum:      { line: [64, 46, 72],    dark: true  }
+    olive:     { line: [190, 198, 178], dark: false, bg: '#f4f5f0', accent: '#6d805c' },
+    parchment: { line: [204, 189, 166], dark: false, bg: '#f8f3eb', accent: '#b29263' },
+    rose:      { line: [206, 184, 196], dark: false, bg: '#f8f4f6', accent: '#a67d92' },
+    lavender:  { line: [190, 184, 214], dark: false, bg: '#f4f3fa', accent: '#7f74b0' },
+    evening:   { line: [62, 56, 82],    dark: true,  bg: '#15141a', accent: '#d0b183' },
+    pine:      { line: [44, 68, 56],    dark: true,  bg: '#0f1814', accent: '#95be8e' },
+    indigo:    { line: [46, 60, 94],    dark: true,  bg: '#101624', accent: '#9bb5e8' },
+    plum:      { line: [64, 46, 72],    dark: true,  bg: '#1a121c', accent: '#d59eb4' }
   };
+
+  let fxLayer = null;
+  function getFxLayer() {
+    if (!fxLayer && document.body) {
+      fxLayer = document.getElementById('zolio-fx-layer');
+      if (!fxLayer) {
+        fxLayer = document.createElement('div');
+        fxLayer.id = 'zolio-fx-layer';
+        fxLayer.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(fxLayer);
+      }
+    }
+    return fxLayer;
+  }
+
+  function prefersReducedMotion() {
+    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  function playInkBloom(themeId, originEl, evt) {
+    if (prefersReducedMotion()) return;
+    const layer = getFxLayer();
+    if (!layer) return;
+    const meta = THEME_PAPER_META[themeId] || THEME_PAPER_META.olive;
+    let x = window.innerWidth * 0.5, y = window.innerHeight * 0.5;
+    if (evt && typeof evt.clientX === 'number' && (evt.clientX || evt.clientY)) {
+      x = evt.clientX; y = evt.clientY;
+    } else if (originEl) {
+      const r = originEl.getBoundingClientRect();
+      x = r.left + r.width / 2; y = r.top + r.height / 2;
+    }
+    const bloom = document.createElement('div');
+    bloom.className = 'zolio-ink-bloom';
+    bloom.style.setProperty('--bx', `${x}px`);
+    bloom.style.setProperty('--by', `${y}px`);
+    bloom.style.setProperty('--bloom-bg', meta.bg);
+    bloom.style.setProperty('--bloom-accent', meta.accent);
+    const ring = document.createElement('div');
+    ring.className = 'zolio-ink-ring';
+    ring.style.setProperty('--bx', `${x}px`);
+    ring.style.setProperty('--by', `${y}px`);
+    ring.style.setProperty('--bloom-accent', meta.accent);
+    layer.append(bloom, ring);
+    setTimeout(() => { bloom.remove(); ring.remove(); }, 980);
+  }
+
+  function playPaperShade() {
+    if (prefersReducedMotion()) return;
+    const layer = getFxLayer();
+    if (!layer) return;
+    const shade = document.createElement('div');
+    shade.className = 'zolio-paper-shade';
+    layer.appendChild(shade);
+    setTimeout(() => shade.remove(), 960);
+  }
 
   function seededRng(seed) {
     let s = seed >>> 0;
@@ -378,10 +433,14 @@
     paperResizeTimer = setTimeout(renderAllPapers, 120);
   }, { passive: true });
 
-  // Restore saved theme across pages
-  function applySavedTheme(name) {
+  // Restore or switch theme across pages (optional classy ink-bloom on user interaction)
+  function applySavedTheme(name, opts) {
     const valid = THEMES.some(([id]) => id === name);
     const chosen = valid ? name : 'olive';
+    const prev = root.dataset.theme;
+    if (opts && opts.animate && chosen !== prev) {
+      playInkBloom(chosen, opts.originEl, opts.event);
+    }
     root.dataset.theme = chosen;
     try { localStorage.setItem('zolio-theme', chosen); } catch {}
     document.querySelectorAll('.theme-dot').forEach(dot => {
@@ -393,9 +452,11 @@
     window.dispatchEvent(new CustomEvent('zolio:theme', { detail: { theme: chosen } }));
   }
 
-  function applySavedPaper(name) {
+  function applySavedPaper(name, opts) {
     const valid = PAPERS.some(([id]) => id === name);
     const chosen = valid ? name : 'plain';
+    const prev = root.dataset.paper;
+    const animate = Boolean(opts && opts.animate && chosen !== prev);
     root.dataset.paper = chosen;
     try { localStorage.setItem('zolio-paper', chosen); } catch {}
     document.querySelectorAll('.paper-pill').forEach(p => {
@@ -403,7 +464,18 @@
       p.setAttribute('aria-checked', String(on));
       p.tabIndex = on ? 0 : -1;
     });
-    renderAllPapers();
+    if (animate) {
+      playPaperShade();
+      ensurePaperCanvases();
+      const targets = [sitePaperCanvas, ...document.querySelectorAll('.phone-paper-canvas')].filter(Boolean);
+      targets.forEach(c => c.classList.add('paper-swap'));
+      setTimeout(() => {
+        renderAllPapers();
+        requestAnimationFrame(() => targets.forEach(c => c.classList.remove('paper-swap')));
+      }, 160);
+    } else {
+      renderAllPapers();
+    }
     window.dispatchEvent(new CustomEvent('zolio:paper', { detail: { paper: chosen } }));
   }
 
@@ -589,9 +661,9 @@
   // Wire click and keyboard navigation for all theme and paper radiogroups
   document.addEventListener('click', (e) => {
     const dot = e.target.closest('.theme-dot');
-    if (dot && dot.dataset.theme) { applySavedTheme(dot.dataset.theme); return; }
+    if (dot && dot.dataset.theme) { applySavedTheme(dot.dataset.theme, { animate: true, originEl: dot, event: e }); return; }
     const pill = e.target.closest('.paper-pill');
-    if (pill && pill.dataset.paper) applySavedPaper(pill.dataset.paper);
+    if (pill && pill.dataset.paper) applySavedPaper(pill.dataset.paper, { animate: true, originEl: pill, event: e });
   });
   document.addEventListener('keydown', (e) => {
     const control = e.target.closest('.theme-dot, .paper-pill');
@@ -609,8 +681,8 @@
     else if (e.key === 'End') next = items.length - 1;
     else return;
     e.preventDefault();
-    if (isTheme) applySavedTheme(items[next].dataset.theme);
-    else applySavedPaper(items[next].dataset.paper);
+    if (isTheme) applySavedTheme(items[next].dataset.theme, { animate: true, originEl: items[next] });
+    else applySavedPaper(items[next].dataset.paper, { animate: true, originEl: items[next] });
     items[next].focus();
   });
 

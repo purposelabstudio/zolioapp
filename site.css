@@ -205,7 +205,7 @@ body {
   color: var(--ink);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 420ms var(--ease), color 420ms var(--ease);
+  transition: background-color 680ms var(--ease), color 680ms var(--ease);
   overflow-x: clip;
 }
 
@@ -491,6 +491,77 @@ html.js .reveal.in { opacity: 1; transform: translateY(0); }
   height: 100%;
   pointer-events: none;
   z-index: 0;
+  transition: opacity 520ms var(--ease);
+}
+#site-paper-canvas.paper-swap,
+.phone-paper-canvas.paper-swap { opacity: 0.25; }
+.phone-paper-canvas { transition: opacity 520ms var(--ease); }
+
+/* Classy slow transition layer for colour ink-bloom & paper shading */
+#zolio-fx-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  overflow: hidden;
+}
+.zolio-ink-bloom {
+  position: fixed;
+  inset: 0;
+  will-change: clip-path, opacity;
+  background: radial-gradient(
+    circle at var(--bx) var(--by),
+    var(--bloom-bg) 0%,
+    var(--bloom-bg) 68%,
+    color-mix(in srgb, var(--bloom-accent) 34%, var(--bloom-bg)) 92%,
+    transparent 100%
+  );
+  animation: zolioInkBloom 920ms var(--ease) forwards;
+}
+@keyframes zolioInkBloom {
+  0%   { clip-path: circle(0px at var(--bx) var(--by)); opacity: 0.88; }
+  62%  { clip-path: circle(145vmax at var(--bx) var(--by)); opacity: 0.34; }
+  100% { clip-path: circle(165vmax at var(--bx) var(--by)); opacity: 0; }
+}
+.zolio-ink-ring {
+  position: fixed;
+  left: var(--bx);
+  top: var(--by);
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--bloom-accent);
+  box-shadow: 0 0 32px 6px color-mix(in srgb, var(--bloom-accent) 28%, transparent);
+  animation: zolioInkRing 820ms var(--ease) forwards;
+}
+@keyframes zolioInkRing {
+  0%   { transform: scale(0.4); opacity: 0.72; }
+  100% { transform: scale(62); opacity: 0; }
+}
+.zolio-paper-shade {
+  position: fixed;
+  inset: -10% -25%;
+  will-change: transform, opacity;
+  background: linear-gradient(
+    102deg,
+    transparent 0%,
+    transparent 34%,
+    rgba(0, 0, 0, 0.12) 44%,
+    rgba(0, 0, 0, 0.20) 48.5%,
+    color-mix(in srgb, var(--accent-strong) 28%, rgba(255, 255, 255, 0.34)) 50.5%,
+    rgba(255, 255, 255, 0.10) 54%,
+    transparent 66%
+  );
+  animation: zolioPaperShade 900ms var(--ease) forwards;
+}
+@keyframes zolioPaperShade {
+  0%   { transform: translateX(-62%); opacity: 0.90; }
+  78%  { opacity: 0.62; }
+  100% { transform: translateX(62%); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #zolio-fx-layer { display: none !important; }
 }
 main, .site-footer { position: relative; z-index: 1; }
 .phone-paper-canvas {
@@ -553,7 +624,7 @@ main, .site-footer { position: relative; z-index: 1; }
 .todo-row.done .todo-box { background: var(--accent); border-color: var(--accent); color: var(--button-text); }
 .todo-row.done .todo-text { text-decoration: line-through; color: var(--ink-muted); }
 
-.customize-bar { background: var(--paper); border: 1px solid var(--paper-edge); border-radius: 18px; padding: 10px 14px; display: flex; flex-direction: column; gap: 8px; width: 296px; transition: background-color 420ms var(--ease), border-color 420ms var(--ease); }
+.customize-bar { background: var(--paper); border: 1px solid var(--paper-edge); border-radius: 18px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; width: 316px; max-width: 100%; transition: background-color 680ms var(--ease), border-color 680ms var(--ease); }
 .customize-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .theme-pills { display: flex; align-items: center; gap: 2px; flex-wrap: nowrap; }
 .theme-dot { width: 25px; height: 25px; border-radius: 50%; border: 2px solid transparent; background: transparent; padding: 2px; display: inline-flex; align-items: center; justify-content: center; transition: transform 200ms var(--ease), border-color 200ms ease; }
@@ -562,7 +633,7 @@ main, .site-footer { position: relative; z-index: 1; }
 .theme-dot span { width: 100%; height: 100%; border-radius: 50%; display: block; border: 1px solid rgba(0, 0, 0, 0.14); }
 .paper-pills { display: flex; flex-wrap: wrap; gap: 4px; }
 .customize-bar .paper-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; width: 100%; }
-.customize-bar .paper-pill { padding: 3px 8px; font-size: 10.5px; min-height: 26px; white-space: nowrap; }
+.customize-bar .paper-pill { padding: 3px 7px; font-size: 10px; min-height: 26px; white-space: nowrap; }
 .paper-pill { background: transparent; border: 1px solid var(--paper-edge); color: var(--ink-muted); border-radius: 999px; padding: 4px 9px; font-size: 11px; min-height: 28px; }
 .paper-pill[aria-checked="true"] { background: var(--card); border-color: var(--ink); color: var(--ink); font-weight: 600; }
 .play-icon-btn { background: transparent; border: 1px solid var(--paper-edge); color: var(--ink-muted); border-radius: 999px; width: 32px; height: 28px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; }
@@ -728,7 +799,7 @@ main, .site-footer { position: relative; z-index: 1; }
 .voice-time { font-size: 9px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
 
 /* Privacy manifesto band */
-.manifesto-band { background: var(--ink); color: var(--bg); padding: clamp(58px, 7.5vw, 92px) 0; transition: background-color 420ms var(--ease), color 420ms var(--ease); }
+.manifesto-band { background: var(--ink); color: var(--bg); padding: clamp(58px, 7.5vw, 92px) 0; transition: background-color 680ms var(--ease), color 680ms var(--ease); }
 .manifesto-band .eyebrow { color: color-mix(in srgb, var(--bg) 82%, transparent); }
 .manifesto-band .section-title { color: var(--bg); max-width: 680px; }
 .manifesto-lead { font-size: 16.5px; line-height: 1.65; color: color-mix(in srgb, var(--bg) 82%, transparent); max-width: 580px; margin: 12px 0 0; }
