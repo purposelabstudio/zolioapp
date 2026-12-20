@@ -33,7 +33,7 @@
   const themeStatus = document.getElementById('theme-status');
   const livePaperTag = document.getElementById('live-paper-tag');
   const themeLabels = { olive: 'Olive', parchment: 'Parchment', rose: 'Rose', lavender: 'Lavender', evening: 'Evening', pine: 'Midnight Pine', indigo: 'Fountain Indigo', plum: 'Plum Velvet' };
-  const paperLabels = { plain: 'Plain', lined: 'Lined', dotted: 'Dotted' };
+  const paperLabels = { plain: 'Plain', aged: 'Aged', parchment: 'Parchment', waveLines: 'Wave Lines', dotGrid: 'Dot Grid', fineLinen: 'Fine Linen', washiSilk: 'Washi Silk', rainyWindow: 'Rainy Window' };
   let currentThemeLabel = themeLabels[root.dataset.theme] || 'Olive';
   let currentPaperLabel = paperLabels[root.dataset.paper] || 'Plain';
 

@@ -484,22 +484,24 @@ html.js .reveal.in { opacity: 1; transform: translateY(0); }
   position: relative;
   transition: background-color 420ms var(--ease);
 }
-:root[data-paper="lined"] body,
-:root[data-paper="lined"] .blog-band {
-  background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, var(--paper-line) 31px, var(--paper-line) 32px);
+#site-paper-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
 }
-:root[data-paper="dotted"] body,
-:root[data-paper="dotted"] .blog-band {
-  background-image: radial-gradient(var(--paper-line) 1.35px, transparent 1.35px);
-  background-size: 20px 20px;
+main, .site-footer { position: relative; z-index: 1; }
+.phone-paper-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
 }
-:root[data-paper="lined"] .phone-screen {
-  background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 25px, var(--paper-line) 25px, var(--paper-line) 26px);
-}
-:root[data-paper="dotted"] .phone-screen {
-  background-image: radial-gradient(var(--paper-line) 1.25px, transparent 1.25px);
-  background-size: 16px 16px;
-}
+.phone-screen > :not(.phone-paper-canvas) { position: relative; z-index: 1; }
 .phone-statusbar { height: 34px; flex: 0 0 34px; padding: 9px 20px 0; display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 600; color: var(--ink); position: relative; }
 .phone-island { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 74px; height: 19px; border-radius: 999px; background: var(--phone-bezel); }
 .status-icons { display: flex; align-items: center; gap: 5px; opacity: 0.78; }
@@ -558,8 +560,10 @@ html.js .reveal.in { opacity: 1; transform: translateY(0); }
 .theme-dot:hover { transform: scale(1.08); }
 .theme-dot[aria-checked="true"] { border-color: var(--ink); }
 .theme-dot span { width: 100%; height: 100%; border-radius: 50%; display: block; border: 1px solid rgba(0, 0, 0, 0.14); }
-.paper-pills { display: flex; gap: 4px; }
-.paper-pill { background: transparent; border: 1px solid var(--paper-edge); color: var(--ink-muted); border-radius: 999px; padding: 4px 10px; font-size: 11px; min-height: 28px; }
+.paper-pills { display: flex; flex-wrap: wrap; gap: 4px; }
+.customize-bar .paper-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; width: 100%; }
+.customize-bar .paper-pill { padding: 3px 8px; font-size: 10.5px; min-height: 26px; white-space: nowrap; }
+.paper-pill { background: transparent; border: 1px solid var(--paper-edge); color: var(--ink-muted); border-radius: 999px; padding: 4px 9px; font-size: 11px; min-height: 28px; }
 .paper-pill[aria-checked="true"] { background: var(--card); border-color: var(--ink); color: var(--ink); font-weight: 600; }
 .play-icon-btn { background: transparent; border: 1px solid var(--paper-edge); color: var(--ink-muted); border-radius: 999px; width: 32px; height: 28px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; }
 .play-icon-btn:hover { border-color: var(--ink); color: var(--ink); }
@@ -756,7 +760,7 @@ html.js .reveal.in { opacity: 1; transform: translateY(0); }
 .proof-card p { margin: 0; font-size: 14px; color: var(--ink-muted); }
 
 /* Dedicated Blog section on Home */
-.blog-band { background: var(--alt); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: clamp(56px, 7vw, 88px) 0; transition: background-color 420ms var(--ease), border-color 420ms var(--ease); }
+.blog-band { background: color-mix(in srgb, var(--alt) 68%, transparent); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: clamp(56px, 7vw, 88px) 0; transition: background-color 420ms var(--ease), border-color 420ms var(--ease); }
 .blog-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 30px; }
 .blog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .blog-card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; text-decoration: none; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; transition: transform 220ms var(--ease), border-color 220ms ease; }

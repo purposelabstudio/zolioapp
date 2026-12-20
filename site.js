@@ -19,9 +19,364 @@
   ];
   const PAPERS = [
     ['plain', 'Plain'],
-    ['lined', 'Lined'],
-    ['dotted', 'Dotted']
+    ['aged', 'Aged'],
+    ['parchment', 'Parchment'],
+    ['waveLines', 'Wave Lines'],
+    ['dotGrid', 'Dot Grid'],
+    ['fineLinen', 'Fine Linen'],
+    ['washiSilk', 'Washi Silk'],
+    ['rainyWindow', 'Rainy Window']
   ];
+  const THEME_PAPER_META = {
+    olive:     { line: [190, 198, 178], dark: false },
+    parchment: { line: [204, 189, 166], dark: false },
+    rose:      { line: [206, 184, 196], dark: false },
+    lavender:  { line: [190, 184, 214], dark: false },
+    evening:   { line: [62, 56, 82],    dark: true  },
+    pine:      { line: [44, 68, 56],    dark: true  },
+    indigo:    { line: [46, 60, 94],    dark: true  },
+    plum:      { line: [64, 46, 72],    dark: true  }
+  };
+
+  function seededRng(seed) {
+    let s = seed >>> 0;
+    return () => {
+      s = (Math.imul(1664525, s) + 1013904223) >>> 0;
+      return s / 4294967296;
+    };
+  }
+  function mixRgb(a, b, t) {
+    return [
+      Math.round(a[0] + (b[0] - a[0]) * t),
+      Math.round(a[1] + (b[1] - a[1]) * t),
+      Math.round(a[2] + (b[2] - a[2]) * t)
+    ];
+  }
+  function rgba(rgb, a) {
+    return `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${a.toFixed(4)})`;
+  }
+
+  // Exact ports of the 8 app paper textures from lib/shared/widgets/paper_background.dart
+  function drawPaperOnCanvas(canvas, paperType, themeId, isPhone) {
+    if (!canvas) return;
+    const w = Math.max(1, Math.round(canvas.clientWidth || window.innerWidth));
+    const h = Math.max(1, Math.round(canvas.clientHeight || window.innerHeight));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+    }
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    if (!paperType || paperType === 'plain') return;
+
+    const meta = THEME_PAPER_META[themeId] || THEME_PAPER_META.olive;
+    const line = meta.line;
+    const dark = meta.dark;
+
+    if (paperType === 'dotGrid') {
+      const spacing = isPhone ? 18 : 24;
+      const r = isPhone ? 1.15 : 1.5;
+      ctx.fillStyle = rgba(line, dark ? 0.85 : 0.9);
+      for (let x = spacing; x < w - 3; x += spacing) {
+        for (let y = spacing; y < h - 3; y += spacing) {
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      return;
+    }
+
+    if (paperType === 'waveLines') {
+      const spacing = isPhone ? 22 : 28;
+      const step = isPhone ? 14 : 20;
+      const freq = 0.02;
+      const amp = isPhone ? 9 : 12;
+      ctx.strokeStyle = rgba(line, dark ? 0.82 : 0.85);
+      ctx.lineWidth = 0.65;
+      for (let offset = -h; offset < w + h; offset += spacing) {
+        ctx.beginPath();
+        ctx.moveTo(offset, 0);
+        for (let t = 0; t <= h; t += step) {
+          ctx.lineTo(offset + t + Math.sin(t * freq) * amp, t);
+        }
+        ctx.stroke();
+      }
+      return;
+    }
+
+    if (paperType === 'fineLinen') {
+      const spacing = 6;
+      ctx.strokeStyle = rgba(line, dark ? 0.42 : 0.45);
+      ctx.lineWidth = 0.45;
+      ctx.beginPath();
+      for (let y = 0; y < h; y += spacing) {
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+      }
+      for (let x = 0; x < w; x += spacing) {
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, h);
+      }
+      ctx.stroke();
+      return;
+    }
+
+    if (paperType === 'aged') {
+      const rng = seededRng(42);
+      const count = Math.min(340, Math.max(28, Math.round((w * h) / 2600)));
+      for (let i = 0; i < count; i++) {
+        const x = rng() * w;
+        const y = rng() * h;
+        const r = 1.2 + rng() * 3.0;
+        const alpha = (dark ? 0.09 : 0.10) * (0.55 + rng() * 0.45);
+        ctx.fillStyle = `rgba(150,108,60,${alpha.toFixed(4)})`;
+        ctx.beginPath();
+        ctx.ellipse(x, y, r, r * 0.7, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      return;
+    }
+
+    if (paperType === 'parchment') {
+      const baseTone = mixRgb(line, dark ? [10, 8, 6] : [140, 119, 92], dark ? 0.55 : 0.22);
+      const edgeDeep = rgba(baseTone, dark ? 0.30 : 0.16);
+      const edgeMid = rgba(baseTone, dark ? 0.10 : 0.055);
+      const edgeClear = rgba(baseTone, 0);
+      const maxDim = Math.max(w, h);
+      const minDim = Math.min(w, h);
+      const clouds = [
+        [0, 0, maxDim * 0.44],
+        [w, 0, maxDim * 0.42],
+        [0, h, maxDim * 0.43],
+        [w, h, maxDim * 0.48],
+        [w * 0.5, 0, minDim * 0.36],
+        [w * 0.5, h, minDim * 0.38],
+        [0, h * 0.5, w * 0.30],
+        [w, h * 0.5, w * 0.30]
+      ];
+      for (const [cx, cy, r] of clouds) {
+        const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+        g.addColorStop(0, edgeDeep);
+        g.addColorStop(0.52, edgeMid);
+        g.addColorStop(1, edgeClear);
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      const rng = seededRng(81);
+      const patches = isPhone ? 10 : 16;
+      for (let i = 0; i < patches; i++) {
+        const cx = rng() * w;
+        const cy = rng() * h;
+        const rx = (isPhone ? 30 : 56) + rng() * (isPhone ? 52 : 110);
+        const ry = rx * (0.62 + rng() * 0.6);
+        const darker = i % 2 === 0;
+        const c = dark
+          ? (darker ? rgba(baseTone, 0.14) : rgba(line, 0.09))
+          : (darker ? rgba(baseTone, 0.085) : 'rgba(255,255,255,0.09)');
+        const cm = dark
+          ? (darker ? rgba(baseTone, 0.05) : rgba(line, 0.03))
+          : (darker ? rgba(baseTone, 0.03) : 'rgba(255,255,255,0.03)');
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.scale(1, ry / rx);
+        const g = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
+        g.addColorStop(0, c);
+        g.addColorStop(0.65, cm);
+        g.addColorStop(1, edgeClear);
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(0, 0, rx, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.fillStyle = rgba(baseTone, dark ? 0.08 : 0.09);
+      const grains = Math.min(160, Math.max(24, Math.round((w * h) / 1800)));
+      for (let i = 0; i < grains; i++) {
+        ctx.beginPath();
+        ctx.arc(rng() * w, rng() * h, 0.5 + rng() * 0.95, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      return;
+    }
+
+    if (paperType === 'washiSilk') {
+      const rng = seededRng(108);
+      const area = w * h;
+      const baseTone = mixRgb(line, dark ? [221, 200, 164] : [158, 135, 98], 0.45);
+      const clouds = Math.min(26, Math.max(6, Math.round(area / 18000)));
+      for (let i = 0; i < clouds; i++) {
+        const cx = rng() * w;
+        const cy = rng() * h;
+        const rx = (isPhone ? 45 : 75) + rng() * (isPhone ? 65 : 120);
+        const ry = rx * (0.20 + rng() * 0.16);
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.scale(1, ry / rx);
+        const g = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
+        g.addColorStop(0, rgba(baseTone, dark ? 0.06 : 0.07));
+        g.addColorStop(0.7, rgba(baseTone, dark ? 0.022 : 0.025));
+        g.addColorStop(1, rgba(baseTone, 0));
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(0, 0, rx, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      const threads = Math.min(220, Math.max(36, Math.round(area / 1650)));
+      ctx.lineCap = 'round';
+      for (let i = 0; i < threads; i++) {
+        const x = rng() * w;
+        const y = rng() * h;
+        const len = (isPhone ? 18 : 24) + rng() * (isPhone ? 24 : 34);
+        const ang = (rng() - 0.5) * Math.PI * 0.85;
+        const bend = (rng() - 0.5) * (isPhone ? 12 : 18);
+        const cx = x + Math.cos(ang) * len * 0.5 - Math.sin(ang) * bend;
+        const cy = y + Math.sin(ang) * len * 0.5 + Math.cos(ang) * bend;
+        const alpha = dark ? 0.12 + rng() * 0.09 : 0.17 + rng() * 0.14;
+        ctx.strokeStyle = rgba(baseTone, alpha);
+        ctx.lineWidth = 0.65 + rng() * 0.6;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.quadraticCurveTo(cx, cy, x + Math.cos(ang) * len, y + Math.sin(ang) * len);
+        ctx.stroke();
+      }
+      ctx.fillStyle = dark ? 'rgba(218,185,117,0.30)' : 'rgba(184,145,58,0.28)';
+      const flecks = Math.min(64, Math.max(14, Math.round(area / 6200)));
+      for (let i = 0; i < flecks; i++) {
+        const fx = rng() * w;
+        const fy = rng() * h;
+        const fw = 1.8 + rng() * 1.8;
+        const fh = 1.2 + rng() * 1.2;
+        ctx.save();
+        ctx.translate(fx, fy);
+        ctx.rotate(rng() * Math.PI);
+        ctx.fillRect(-fw / 2, -fh / 2, fw, fh);
+        ctx.restore();
+      }
+      return;
+    }
+
+    if (paperType === 'rainyWindow') {
+      const rng = seededRng(719);
+      const mistShadow = dark ? 'rgba(0,0,0,0.125)' : 'rgba(50,46,41,0.086)';
+      const mistFill = dark ? 'rgba(255,255,255,0.15)' : 'rgba(255,255,255,0.55)';
+      const cell = isPhone ? 46 : 66;
+      const cols = Math.max(2, Math.ceil(w / cell));
+      const rows = Math.max(2, Math.ceil(h / cell));
+      const cw = w / cols;
+      const ch = h / rows;
+
+      for (let row = 0; row < rows; row++) {
+        for (let col = 0; col < cols; col++) {
+          for (let m = 0; m < 2; m++) {
+            const mx = (col + 0.1 + rng() * 0.8) * cw;
+            const my = (row + 0.1 + rng() * 0.8) * ch;
+            const mr = 0.85 + rng() * 0.95;
+            ctx.fillStyle = mistShadow;
+            ctx.beginPath();
+            ctx.arc(mx + 0.3, my + 0.4, mr, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = mistFill;
+            ctx.beginPath();
+            ctx.arc(mx, my, mr, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          if (rng() > 0.68) continue;
+          const x = (col + 0.16 + rng() * 0.68) * cw;
+          const y = (row + 0.16 + rng() * 0.68) * ch;
+          const inBand = x > w * 0.14 && x < w * 0.86;
+          const intensity = inBand ? 0.72 : 1.0;
+          const isHero = rng() < 0.24;
+          const r = isHero ? 4.2 + rng() * 1.8 : 2.1 + rng() * 1.7;
+          const stretch = isHero ? 0.45 + rng() * 0.55 : 0.15;
+          const rx = r * 0.90;
+          const ry = r * (1.02 + stretch * 0.22);
+
+          ctx.fillStyle = dark
+            ? `rgba(0,0,0,${(0.22 * intensity).toFixed(4)})`
+            : `rgba(44,41,37,${(0.14 * intensity).toFixed(4)})`;
+          ctx.beginPath();
+          ctx.ellipse(x + r * 0.22, y + r * 0.34, rx * 0.96, ry * 0.94, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.scale(1, ry / rx);
+          const g = ctx.createRadialGradient(rx * 0.10, rx * 0.42, 0, 0, 0, rx * 0.98);
+          if (dark) {
+            g.addColorStop(0, `rgba(255,255,255,${(0.25 * intensity).toFixed(4)})`);
+            g.addColorStop(0.52, `rgba(255,255,255,${(0.09 * intensity).toFixed(4)})`);
+            g.addColorStop(0.86, `rgba(0,0,0,${(0.16 * intensity).toFixed(4)})`);
+            g.addColorStop(1, `rgba(0,0,0,${(0.28 * intensity).toFixed(4)})`);
+          } else {
+            g.addColorStop(0, `rgba(255,255,255,${(0.80 * intensity).toFixed(4)})`);
+            g.addColorStop(0.52, `rgba(244,241,236,${(0.25 * intensity).toFixed(4)})`);
+            g.addColorStop(0.86, `rgba(102,96,88,${(0.20 * intensity).toFixed(4)})`);
+            g.addColorStop(1, `rgba(74,69,62,${(0.28 * intensity).toFixed(4)})`);
+          }
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(0, 0, rx, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          ctx.strokeStyle = `rgba(255,255,255,${((dark ? 0.28 : 0.66) * intensity).toFixed(4)})`;
+          ctx.lineWidth = Math.max(0.5, r * 0.14);
+          ctx.beginPath();
+          ctx.ellipse(x, y, Math.max(0.5, rx - 0.4), Math.max(0.5, ry - 0.4), 0, 0.35, 2.75);
+          ctx.stroke();
+
+          ctx.fillStyle = `rgba(255,255,255,${((dark ? 0.55 : 0.94) * intensity).toFixed(4)})`;
+          ctx.beginPath();
+          ctx.arc(x - rx * 0.30, y - ry * 0.32, Math.max(0.55, r * 0.20), 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+  }
+
+  let sitePaperCanvas = null;
+  function ensurePaperCanvases() {
+    if (!sitePaperCanvas) {
+      sitePaperCanvas = document.getElementById('site-paper-canvas');
+      if (!sitePaperCanvas && document.body) {
+        sitePaperCanvas = document.createElement('canvas');
+        sitePaperCanvas.id = 'site-paper-canvas';
+        sitePaperCanvas.setAttribute('aria-hidden', 'true');
+        document.body.prepend(sitePaperCanvas);
+      }
+    }
+    document.querySelectorAll('.phone-screen').forEach(screen => {
+      if (!screen.querySelector('.phone-paper-canvas')) {
+        const c = document.createElement('canvas');
+        c.className = 'phone-paper-canvas';
+        c.setAttribute('aria-hidden', 'true');
+        screen.prepend(c);
+      }
+    });
+  }
+
+  function renderAllPapers() {
+    ensurePaperCanvases();
+    const paper = root.dataset.paper || 'plain';
+    const theme = root.dataset.theme || 'olive';
+    drawPaperOnCanvas(sitePaperCanvas, paper, theme, false);
+    document.querySelectorAll('.phone-paper-canvas').forEach(c => {
+      drawPaperOnCanvas(c, paper, theme, true);
+    });
+  }
+
+  let paperResizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(paperResizeTimer);
+    paperResizeTimer = setTimeout(renderAllPapers, 120);
+  }, { passive: true });
 
   // Restore saved theme across pages
   function applySavedTheme(name) {
@@ -34,6 +389,7 @@
       dot.setAttribute('aria-checked', String(on));
       dot.tabIndex = on ? 0 : -1;
     });
+    renderAllPapers();
     window.dispatchEvent(new CustomEvent('zolio:theme', { detail: { theme: chosen } }));
   }
 
@@ -47,6 +403,7 @@
       p.setAttribute('aria-checked', String(on));
       p.tabIndex = on ? 0 : -1;
     });
+    renderAllPapers();
     window.dispatchEvent(new CustomEvent('zolio:paper', { detail: { paper: chosen } }));
   }
 
