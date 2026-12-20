@@ -588,8 +588,8 @@
             <h4>Trust &amp; Legal</h4>
             <ul>
               <li><a href="${prefix}privacy.html"${homeTabAttr}>Privacy and data</a></li>
-              <li><a href="https://purposelabstudio.com/privacy-policies/folio.html" target="_blank" rel="noopener">Privacy policy</a></li>
-              <li><a href="https://purposelabstudio.com/privacy-policies/folio-terms.html" target="_blank" rel="noopener">Terms</a></li>
+              <li><a href="${prefix}privacy-policy.html"${homeTabAttr}>Privacy policy</a></li>
+              <li><a href="${prefix}terms.html"${homeTabAttr}>Terms</a></li>
             </ul>
           </div>
         </div>

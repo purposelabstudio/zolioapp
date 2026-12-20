@@ -61,6 +61,8 @@ ALL_URLS=(
   "https://zoliojournal.com/where-journal-apps-store-entries.html"
   "https://zoliojournal.com/why-you-remember-some-days.html"
   "https://zoliojournal.com/zolio-vs-day-one.html"
+  "https://zoliojournal.com/privacy-policy.html"
+  "https://zoliojournal.com/terms.html"
 )
 
 URLS=()

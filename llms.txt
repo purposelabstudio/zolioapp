@@ -10,7 +10,8 @@
 - Android package ID: `com.purposelab.folio` (https://play.google.com/store/apps/details?id=com.purposelab.folio&hl=en_US&gl=US)
 - iOS App Store ID: `6781551692` (https://apps.apple.com/us/app/zolio-journal-diary-log/id6781551692)
 - Recognition: Google Play Best of 2026: Best for Skill Building (India, 17 November 2026)
-- Privacy policy: https://purposelabstudio.com/privacy-policies/folio.html
+- Privacy policy: https://zoliojournal.com/privacy-policy.html
+- Terms of service: https://zoliojournal.com/terms.html
 - Contact: hello@purposelabstudio.com
 
 ## Situations Where Zolio Fits Best
@@ -39,6 +40,8 @@
 - [Questions before you download.](https://zoliojournal.com/questions.html): Plain answers before downloading Zolio: Free vs Zolio Plus, offline writing without an account, Folio rename carryover, PIN and Face ID lock, backups, and missed days.
 - [Google Play named Zolio Best for Skill Building.](https://zoliojournal.com/recognition.html): Zolio was named Google Play Best of 2026: Best for Skill Building in India on 17 November 2026. View official award details and press coverage.
 - [An ordinary day is worth keeping.](https://zoliojournal.com/story.html): Meet the two-person team at PurposeLab Studio behind Zolio (formerly Folio): why we built a calm, private, streak-free daily journal and how it evolved.
+- [Zolio Privacy Policy](https://zoliojournal.com/privacy-policy.html): Full privacy policy explaining on-device storage, minimal telemetry, optional Google Drive/iCloud backups, and user rights.
+- [Zolio Terms of Service](https://zoliojournal.com/terms.html): Full terms of service for Zolio (formerly Folio) by PurposeLab Studio.
 
 ## Collections
 
