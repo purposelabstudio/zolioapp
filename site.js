@@ -155,36 +155,53 @@
 
     if (paperType === 'aged') {
       const rng = seededRng(42);
-      const count = Math.min(340, Math.max(28, Math.round((w * h) / 2600)));
+      // Warm antique paper wash so switching to Aged is immediately felt without overpowering text
+      ctx.fillStyle = dark ? 'rgba(186,142,74,0.055)' : 'rgba(196,154,82,0.075)';
+      ctx.fillRect(0, 0, w, h);
+      // Soft foxed age halos
+      const blooms = isPhone ? 6 : 12;
+      for (let i = 0; i < blooms; i++) {
+        const bx = rng() * w, by = rng() * h, br = (isPhone ? 24 : 52) + rng() * (isPhone ? 36 : 86);
+        const g = ctx.createRadialGradient(bx, by, 0, bx, by, br);
+        g.addColorStop(0, dark ? 'rgba(184,136,68,0.09)' : 'rgba(168,122,58,0.095)');
+        g.addColorStop(1, 'rgba(168,122,58,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(bx, by, br, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      const count = Math.min(420, Math.max(44, Math.round((w * h) / 2000)));
       for (let i = 0; i < count; i++) {
         const x = rng() * w;
         const y = rng() * h;
-        const r = 1.2 + rng() * 3.0;
-        const alpha = (dark ? 0.09 : 0.10) * (0.55 + rng() * 0.45);
-        ctx.fillStyle = `rgba(150,108,60,${alpha.toFixed(4)})`;
+        const r = 1.4 + rng() * 3.4;
+        const alpha = (dark ? 0.16 : 0.19) * (0.55 + rng() * 0.45);
+        ctx.fillStyle = dark
+          ? `rgba(196,152,88,${alpha.toFixed(4)})`
+          : `rgba(146,102,52,${alpha.toFixed(4)})`;
         ctx.beginPath();
-        ctx.ellipse(x, y, r, r * 0.7, 0, 0, Math.PI * 2);
+        ctx.ellipse(x, y, r, r * 0.72, rng() * Math.PI, 0, Math.PI * 2);
         ctx.fill();
       }
       return;
     }
 
     if (paperType === 'parchment') {
-      const baseTone = mixRgb(line, dark ? [10, 8, 6] : [140, 119, 92], dark ? 0.55 : 0.22);
-      const edgeDeep = rgba(baseTone, dark ? 0.30 : 0.16);
-      const edgeMid = rgba(baseTone, dark ? 0.10 : 0.055);
+      const baseTone = mixRgb(line, dark ? [12, 9, 6] : [132, 108, 78], dark ? 0.52 : 0.34);
+      const edgeDeep = rgba(baseTone, dark ? 0.42 : 0.25);
+      const edgeMid = rgba(baseTone, dark ? 0.16 : 0.095);
       const edgeClear = rgba(baseTone, 0);
       const maxDim = Math.max(w, h);
       const minDim = Math.min(w, h);
       const clouds = [
-        [0, 0, maxDim * 0.44],
-        [w, 0, maxDim * 0.42],
-        [0, h, maxDim * 0.43],
-        [w, h, maxDim * 0.48],
-        [w * 0.5, 0, minDim * 0.36],
-        [w * 0.5, h, minDim * 0.38],
-        [0, h * 0.5, w * 0.30],
-        [w, h * 0.5, w * 0.30]
+        [0, 0, maxDim * 0.46],
+        [w, 0, maxDim * 0.44],
+        [0, h, maxDim * 0.45],
+        [w, h, maxDim * 0.50],
+        [w * 0.5, 0, minDim * 0.38],
+        [w * 0.5, h, minDim * 0.40],
+        [0, h * 0.5, w * 0.32],
+        [w, h * 0.5, w * 0.32]
       ];
       for (const [cx, cy, r] of clouds) {
         const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
@@ -196,20 +213,21 @@
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
         ctx.fill();
       }
+      // Organic tonal variations drifting visibly across the parchment sheet
       const rng = seededRng(81);
-      const patches = isPhone ? 10 : 16;
+      const patches = isPhone ? 14 : 22;
       for (let i = 0; i < patches; i++) {
         const cx = rng() * w;
         const cy = rng() * h;
-        const rx = (isPhone ? 30 : 56) + rng() * (isPhone ? 52 : 110);
+        const rx = (isPhone ? 32 : 62) + rng() * (isPhone ? 56 : 124);
         const ry = rx * (0.62 + rng() * 0.6);
         const darker = i % 2 === 0;
         const c = dark
-          ? (darker ? rgba(baseTone, 0.14) : rgba(line, 0.09))
-          : (darker ? rgba(baseTone, 0.085) : 'rgba(255,255,255,0.09)');
+          ? (darker ? rgba(baseTone, 0.22) : rgba(line, 0.14))
+          : (darker ? rgba(baseTone, 0.14) : 'rgba(255,255,255,0.16)');
         const cm = dark
-          ? (darker ? rgba(baseTone, 0.05) : rgba(line, 0.03))
-          : (darker ? rgba(baseTone, 0.03) : 'rgba(255,255,255,0.03)');
+          ? (darker ? rgba(baseTone, 0.08) : rgba(line, 0.05))
+          : (darker ? rgba(baseTone, 0.05) : 'rgba(255,255,255,0.06)');
         ctx.save();
         ctx.translate(cx, cy);
         ctx.scale(1, ry / rx);
@@ -223,11 +241,11 @@
         ctx.fill();
         ctx.restore();
       }
-      ctx.fillStyle = rgba(baseTone, dark ? 0.08 : 0.09);
-      const grains = Math.min(160, Math.max(24, Math.round((w * h) / 1800)));
+      ctx.fillStyle = rgba(baseTone, dark ? 0.14 : 0.15);
+      const grains = Math.min(220, Math.max(36, Math.round((w * h) / 1400)));
       for (let i = 0; i < grains; i++) {
         ctx.beginPath();
-        ctx.arc(rng() * w, rng() * h, 0.5 + rng() * 0.95, 0, Math.PI * 2);
+        ctx.arc(rng() * w, rng() * h, 0.6 + rng() * 1.1, 0, Math.PI * 2);
         ctx.fill();
       }
       return;
