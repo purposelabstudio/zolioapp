@@ -33,7 +33,8 @@
   border-block: 1px solid var(--line);
 }
 
-.collections-nav a { text-decoration: none; }
+.collections-nav a { text-decoration: none; border-bottom: 0; min-height: 44px; display: inline-flex; align-items: center; padding: 8px 0; }
+.motion-control summary, .more-frames summary { cursor: pointer; min-height: 44px; padding: 10px 0; line-height: 1.6; }
 .collections-nav a:is(:hover, [aria-current]) { text-decoration: underline; }
 .collections-nav a[aria-current] { font-weight: 650; }
 
@@ -62,8 +63,8 @@
 }
 
 .format-list a:hover strong { text-decoration: underline; }
-.format-list strong { font: 400 1.5rem/1.2 Georgia, serif; }
-.format-list small { color: #50584b; }
+.format-list strong { font: 400 1.5rem/1.2 var(--serif); }
+.format-list small { color: var(--ink-muted); }
 .format-list .format-description { grid-column: 1 / -1; margin-top: .2rem; }
 .featured-piece { max-width: 380px; }
 .featured-piece .eyebrow { margin-top: 0; }
@@ -84,14 +85,14 @@
   --piece-panel: #fff8ec;
   min-width: 0;
   border-top: 1px solid var(--line);
-  scroll-margin-top: 18px;
+  scroll-margin-top: 88px;
 }
 
 .piece:target { border-top: 2px solid #57664c; }
 
 .piece-heading {
   margin: 0 0 .45rem;
-  font: 400 1.4rem/1.2 Georgia, serif;
+  font: 400 1.4rem/1.2 var(--serif);
   letter-spacing: -.025em;
 }
 
@@ -149,18 +150,18 @@
 }
 
 .art-headline {
-  font: 400 clamp(1.38rem, 9.5cqw, 2.2rem)/1.13 Georgia, serif;
+  font: 400 clamp(1.38rem, 9.5cqw, 2.2rem)/1.13 var(--serif);
   letter-spacing: -.026em;
   text-wrap: pretty;
 }
 
-.art-detail { white-space: pre-line; font: 400 clamp(.98rem, 5.2cqw, 1.16rem)/1.3 Georgia, serif; }
+.art-detail { white-space: pre-line; font: 400 clamp(.98rem, 5.2cqw, 1.16rem)/1.3 var(--serif); }
 .art-action { font-size: clamp(.86rem, 4.65cqw, 1rem); line-height: 1.35; }
 
 .art-wordmark {
   align-self: flex-end;
   color: var(--piece-muted, #615344);
-  font: 400 1rem/1 Georgia, serif;
+  font: 400 1rem/1 var(--serif);
   letter-spacing: -.05em;
 }
 
@@ -210,7 +211,7 @@
 
 .post-notes div { padding: .32rem .45rem; border-inline-start: 1px solid var(--piece-rule); background: var(--piece-panel); }
 .post-notes dt { color: var(--piece-muted); font: 650 .67rem/1.3 system-ui, sans-serif; }
-.post-notes dd { margin: .12rem 0 0; font: 400 .86rem/1.24 Georgia, serif; }
+.post-notes dd { margin: .12rem 0 0; font: 400 .86rem/1.24 var(--serif); }
 
 .story-art .art-layout {
   align-items: center;
@@ -304,3 +305,5 @@
   .motion-control { display: none; }
   .motion-reduced { display: block; }
 }
+
+.frame-number { color: var(--ink-muted); }

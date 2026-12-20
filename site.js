@@ -1,62 +1,282 @@
 (() => {
- document.documentElement.classList.add('js');
- const page=document.body.dataset.page;
- const themes=[['olive','Olive','#7a8c6a'],['parchment','Parchment','#c4a87c'],['rose','Rose','#b08a9e'],['lavender','Lavender','#8a80b8'],['evening','Evening','#d0b183']];
- const navigation=[['features','Features','features.html'],['story','Story','story.html'],['journal','Blog','journal.html'],['press','Press','press.html'],['recognition','Recognition','recognition.html']];
- document.getElementById('site-header').innerHTML=`
-  <a class="brand" href="index.html" aria-label="Zolio home">zolio</a>
-  <nav class="nav" aria-label="Main">${navigation.map(([id,label,href])=>`<a href="${href}" ${page===id||(page==='article'&&id==='journal')?'aria-current="page"':''}>${label}</a>`).join('')}</nav>
-  <div class="colour-discovery"><button class="colour-toggle" id="colour-toggle" aria-expanded="false" aria-controls="colour-popover"><span class="ink-play" aria-hidden="true"></span>Try a colour <span aria-hidden="true">⌄</span></button>
-   <div class="colour-popover" id="colour-popover" hidden><p id="colour-question">What colour feels like today?</p><div class="theme-group" role="radiogroup" aria-labelledby="colour-question">${themes.map(([id,name,colour])=>`<button class="theme-choice" data-theme="${id}" role="radio" aria-checked="${id==='olive'}" tabindex="${id==='olive'?0:-1}"><span class="swatch" style="--swatch:${colour}" aria-hidden="true"></span>${name}<span class="check" aria-hidden="true">✓</span></button>`).join('')}</div><button class="popover-close" id="colour-close">Done with colours</button></div>
-  </div>`;
- document.getElementById('site-footer').innerHTML=`
-  <div class="footer-top"><span>Zolio · Made by <a href="https://purposelabstudio.com/" rel="noopener">PurposeLab Studio</a>.</span><div class="footer-links">${navigation.map(([,label,href])=>`<a href="${href}">${label}</a>`).join('')}</div></div>
-  <div class="footer-links"><a href="questions.html">FAQ</a><a href="privacy.html">Privacy and data</a><a href="community.html">Around Zolio</a><a href="community.html#updates">Updates</a><a href="https://purposelabstudio.com/privacy-policies/folio.html" rel="noopener">Privacy policy</a><a href="https://purposelabstudio.com/privacy-policies/folio-terms.html" rel="noopener">Terms</a></div>
-  <p class="footer-note">© 2026 PurposeLab Studio. All rights reserved.</p>
-  `;
- const toggle=document.getElementById('colour-toggle'),popover=document.getElementById('colour-popover'),choices=[...document.querySelectorAll('.theme-choice')];
- function closeColour(restore=false){popover.hidden=true;toggle.setAttribute('aria-expanded','false');if(restore)toggle.focus()}
- toggle.addEventListener('click',()=>{const open=popover.hidden;popover.hidden=!open;toggle.setAttribute('aria-expanded',String(open));if(open)choices.find(e=>e.getAttribute('aria-checked')==='true').focus()});
- document.getElementById('colour-close').addEventListener('click',()=>closeColour(true));
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!popover.hidden){e.preventDefault();closeColour(true)}});
- document.addEventListener('click',e=>{if(!popover.hidden&&!document.querySelector('.colour-discovery').contains(e.target)){const restore=popover.contains(document.activeElement)||document.activeElement===document.body;closeColour(restore)}});
- function chooseTheme(name){document.documentElement.dataset.theme=name;choices.forEach(e=>{const selected=e.dataset.theme===name;e.setAttribute('aria-checked',String(selected));e.tabIndex=selected?0:-1})}
- choices.forEach((choice,index)=>{
-  choice.addEventListener('click',()=>chooseTheme(choice.dataset.theme));
-  choice.addEventListener('keydown',event=>{let next=index;if(['ArrowRight','ArrowDown'].includes(event.key))next=(index+1)%choices.length;else if(['ArrowLeft','ArrowUp'].includes(event.key))next=(index+choices.length-1)%choices.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=choices.length-1;else return;event.preventDefault();chooseTheme(choices[next].dataset.theme);choices[next].focus()});
- });
- const carousel=document.getElementById('showcase');
- if(!carousel)return;
- const slides=[...carousel.querySelectorAll('.slide')],rotation=document.getElementById('rotation-toggle'),controls=carousel.querySelector('.showcase-controls'),position=document.getElementById('position'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
- let current=0,userPaused=false,focusPaused=false,hover=false,ignoreHover=false,visible=false,timer=null,pointerAction=null;
- function render(){
-  const all=reduce.matches;
-  carousel.classList.toggle('is-static',all);
-  if(all)carousel.removeAttribute('aria-roledescription');else carousel.setAttribute('aria-roledescription','carousel');
-  controls.hidden=all;position.hidden=all;
-  slides.forEach((slide,index)=>{const active=index===current;slide.classList.toggle('active',active);slide.inert=!all&&!active;slide.setAttribute('aria-hidden',String(!all&&!active))});
-  position.textContent=String(current+1).padStart(2,'0')+' / 03';
- }
- function running(){return !reduce.matches&&!userPaused&&!focusPaused&&(!hover||ignoreHover)&&!document.hidden&&visible}
- function sync(){
-  clearTimeout(timer);timer=null;
-  const paused=userPaused||focusPaused;
-  rotation.textContent=paused?'Resume':'Pause';
-  rotation.setAttribute('aria-label',paused?'Resume automatic examples':'Pause automatic examples');
-  rotation.setAttribute('aria-pressed',String(paused));
-  if(running())timer=setTimeout(()=>{current=(current+1)%slides.length;render();sync()},9000);
- }
- rotation.addEventListener('pointerdown',()=>{pointerAction=userPaused||focusPaused?'resume':'pause'});
- rotation.addEventListener('click',()=>{
-  const action=pointerAction||(userPaused||focusPaused?'resume':'pause');pointerAction=null;
-  if(action==='resume'){userPaused=false;focusPaused=false;ignoreHover=hover}else userPaused=true;
-  sync();
- });
- carousel.addEventListener('pointermove',event=>{if((event.movementX||event.movementY)&&!hover){hover=true;ignoreHover=false;sync()}});
- carousel.addEventListener('pointerleave',()=>{hover=false;ignoreHover=false;sync()});
- carousel.addEventListener('focusin',event=>{if(!carousel.contains(event.relatedTarget)){focusPaused=true;sync()}});
- document.addEventListener('visibilitychange',sync);
- new IntersectionObserver(entries=>{const next=entries[0].isIntersecting&&entries[0].intersectionRatio>=.25;if(next!==visible){visible=next;sync()}},{threshold:[0,.25]}).observe(carousel);
- reduce.addEventListener('change',()=>{render();sync()});
- render();sync();
+  const root = document.documentElement;
+  root.classList.add('js');
+
+  const IOS_URL = 'https://apps.apple.com/us/app/zolio-journal-diary-log/id6781551692';
+  const ANDROID_URL = 'https://play.google.com/store/apps/details?id=com.purposelab.folio&hl=en_US&gl=US';
+  const APPLE_SVG = '<svg class="store-ico" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M16.37 12.64c-.02-2.06 1.68-3.05 1.76-3.1-.96-1.4-2.45-1.59-2.98-1.61-1.26-.13-2.47.74-3.11.74-.64 0-1.64-.72-2.7-.7-1.39.02-2.67.81-3.39 2.05-1.45 2.51-.37 6.23 1.04 8.27.69 1 1.51 2.12 2.59 2.08 1.04-.04 1.43-.67 2.69-.67 1.25 0 1.61.67 2.7.65 1.12-.02 1.83-1.01 2.51-2.01.79-1.15 1.12-2.27 1.14-2.33-.03-.01-2.23-.86-2.25-3.37ZM14.3 6.53c.57-.69.96-1.65.85-2.61-.82.03-1.82.55-2.41 1.24-.53.61-.99 1.59-.86 2.53.92.07 1.85-.47 2.42-1.16Z"/></svg>';
+  const PLAY_SVG = '<svg class="store-ico" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M3.6 2.4a1.5 1.5 0 0 0-.6 1.22v16.76a1.5 1.5 0 0 0 .6 1.22l9.28-9.6L3.6 2.4Zm10.42 8.43 2.86-2.96L5.58 1.57l8.44 9.26Zm0 2.34-8.44 9.26 11.3-6.3-2.86-2.96Zm4.05-2.25-2.92 1.63 2.92 1.63 2.38-1.33a1.35 1.35 0 0 0 0-2.36l-2.38-1.33Z"/></svg>';
+
+  const THEMES = [
+    ['olive', 'Olive', '#7a8c6a'],
+    ['parchment', 'Parchment', '#c4a87c'],
+    ['rose', 'Rose', '#b08a9e'],
+    ['lavender', 'Lavender', '#8a80b8'],
+    ['evening', 'Evening', '#26222b']
+  ];
+
+  // Restore saved theme across pages
+  function applySavedTheme(name) {
+    const valid = THEMES.some(([id]) => id === name);
+    const chosen = valid ? name : 'olive';
+    root.dataset.theme = chosen;
+    try { localStorage.setItem('zolio-theme', chosen); } catch {}
+    document.querySelectorAll('.theme-dot').forEach(dot => {
+      const on = dot.dataset.theme === chosen;
+      dot.setAttribute('aria-checked', String(on));
+      dot.tabIndex = on ? 0 : -1;
+    });
+    window.dispatchEvent(new CustomEvent('zolio:theme', { detail: { theme: chosen } }));
+  }
+
+  let savedTheme = 'olive';
+  try { savedTheme = localStorage.getItem('zolio-theme') || 'olive'; } catch {}
+  if (THEMES.some(([id]) => id === savedTheme)) root.dataset.theme = savedTheme;
+
+  const page = document.body.dataset.page || '';
+  const prefix = document.body.dataset.root || '';
+  const iconSrc = `${prefix}assets/zolio-icon.png`;
+  const qrSrc = `${prefix}assets/zolio-qr.svg`;
+
+  const navItems = [
+    ['features', 'Features', `${prefix}features.html`],
+    ['privacy', 'Privacy', `${prefix}privacy.html`],
+    ['plans', 'Free & Plus', page === 'home' ? '#plans' : `${prefix}questions.html#plans`],
+    ['journal', 'Blog', `${prefix}journal.html`],
+    ['questions', 'FAQ', `${prefix}questions.html`]
+  ];
+
+  const headerEl = document.getElementById('site-header');
+  if (headerEl) {
+    headerEl.innerHTML = `
+      <div class="wrap header-inner">
+        <a class="brand" href="${prefix}index.html" aria-label="Zolio home">
+          <img class="brand-icon" src="${iconSrc}" width="28" height="28" alt="" aria-hidden="true">
+          <span>zolio</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          ${navItems.map(([id, label, href]) => {
+            const current = page === id || (page === 'article' && id === 'journal');
+            return `<a href="${href}"${current ? ' aria-current="page"' : ''}>${label}</a>`;
+          }).join('')}
+        </nav>
+        <div class="header-actions">
+          <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+          <button class="header-cta" id="open-dl-dialog" type="button">Get Zolio</button>
+        </div>
+      </div>
+      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile menu" hidden>
+        <a href="${prefix}features.html">Features <span>↗</span></a>
+        <a href="${prefix}privacy.html">Privacy <span>↗</span></a>
+        <a href="${page === 'home' ? '#plans' : `${prefix}questions.html#plans`}">Free &amp; Plus <span>↗</span></a>
+        <a href="${prefix}journal.html">Blog <span>↗</span></a>
+        <a href="${prefix}questions.html">FAQ <span>↗</span></a>
+        <a href="${prefix}story.html">Story <span>↗</span></a>
+        <a href="${prefix}contact.html">Contact <span>↗</span></a>
+      </nav>
+      <div class="scroll-hairline" id="scroll-hairline" aria-hidden="true"></div>
+    `;
+  }
+
+  // Inject Download Modal once
+  if (!document.getElementById('dl-dialog')) {
+    const dlg = document.createElement('dialog');
+    dlg.className = 'dl-dialog';
+    dlg.id = 'dl-dialog';
+    dlg.setAttribute('aria-labelledby', 'dl-title');
+    dlg.innerHTML = `
+      <div class="dl-head">
+        <h2 id="dl-title">Get Zolio on your phone</h2>
+        <button class="dl-close" id="close-dl-dialog" type="button" aria-label="Close download dialog">✕</button>
+      </div>
+      <p>Free to start on iPhone and Android. Core writing works offline with no account to set up.</p>
+      <div class="dl-stack os-cta-group">
+        <a class="btn btn-primary btn-ios" href="${IOS_URL}" rel="noopener">${APPLE_SVG}<span>Download for iPhone</span></a>
+        <a class="btn btn-secondary btn-android" href="${ANDROID_URL}" rel="noopener">${PLAY_SVG}<span>Get it on Android</span></a>
+      </div>
+      <div class="dl-qr-row">
+        <div class="qr-box"><img src="${qrSrc}" width="80" height="80" alt="QR code to open Zolio download page on your phone"></div>
+        <p><strong>Scan with your phone</strong><br>Point your camera here to open the download page directly on your phone.</p>
+      </div>
+    `;
+    document.body.appendChild(dlg);
+  }
+
+  // Render 3-Column Footer with all 12 pages + Theme Switcher
+  const footerEl = document.getElementById('site-footer');
+  if (footerEl) {
+    const cur = root.dataset.theme || 'olive';
+    footerEl.innerHTML = `
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="${prefix}index.html" aria-label="Zolio home">
+              <img class="brand-icon" src="${iconSrc}" width="28" height="28" alt="" aria-hidden="true">
+              <span>zolio</span>
+            </a>
+            <p>A private daily journal for iPhone and Android, made by two people at <a href="https://purposelabstudio.com/" rel="noopener">PurposeLab Studio</a>.</p>
+          </div>
+          <div class="footer-col">
+            <h4>Product</h4>
+            <ul>
+              <li><a href="${prefix}features.html">Features</a></li>
+              <li><a href="${prefix}community.html#updates">Updates</a></li>
+              <li><a href="${prefix}questions.html">FAQs</a></li>
+              <li><a href="${prefix}collections/">Collections</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Studio &amp; Reading</h4>
+            <ul>
+              <li><a href="${prefix}story.html">Story</a></li>
+              <li><a href="${prefix}journal.html">Blog</a></li>
+              <li><a href="${prefix}recognition.html">Recognition</a></li>
+              <li><a href="${prefix}press.html">Press</a></li>
+              <li><a href="${prefix}contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Trust &amp; Legal</h4>
+            <ul>
+              <li><a href="${prefix}privacy.html">Privacy and data</a></li>
+              <li><a href="https://purposelabstudio.com/privacy-policies/folio.html" rel="noopener">Privacy policy</a></li>
+              <li><a href="https://purposelabstudio.com/privacy-policies/folio-terms.html" rel="noopener">Terms</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 PurposeLab Studio. All rights reserved.</span>
+          <div class="footer-theme-bar" role="radiogroup" aria-label="Website colour theme">
+            <span class="ft-label">Theme</span>
+            ${THEMES.map(([id, label, swatch]) => `
+              <button class="theme-dot" type="button" role="radio" aria-checked="${cur === id}" tabindex="${cur === id ? 0 : -1}" data-theme="${id}" data-label="${label}" aria-label="${label} theme" title="${label}"><span style="background:${swatch}"></span></button>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // Mobile Menu Drawer
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  const mobileNav = document.getElementById('mobile-nav');
+  function closeMobileNav() {
+    if (!mobileNav || !mobileMenuBtn) return;
+    mobileNav.hidden = true;
+    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    mobileMenuBtn.textContent = 'Menu';
+  }
+  if (mobileMenuBtn && mobileNav) {
+    mobileMenuBtn.addEventListener('click', () => {
+      const open = mobileNav.hidden;
+      mobileNav.hidden = !open;
+      mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      mobileMenuBtn.textContent = open ? 'Close' : 'Menu';
+    });
+    mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobileNav));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !mobileNav.hidden) { closeMobileNav(); mobileMenuBtn.focus(); }
+    });
+  }
+
+  // Download Dialog controls
+  const dlDialog = document.getElementById('dl-dialog');
+  const openDlBtn = document.getElementById('open-dl-dialog');
+  const closeDlBtn = document.getElementById('close-dl-dialog');
+  if (dlDialog && openDlBtn) {
+    openDlBtn.addEventListener('click', () => { closeMobileNav(); dlDialog.showModal(); });
+    if (closeDlBtn) closeDlBtn.addEventListener('click', () => dlDialog.close());
+    dlDialog.addEventListener('click', (e) => { if (e.target === dlDialog) dlDialog.close(); });
+  }
+
+  // Sync all theme dots on initial load (including static hero dots on index.html)
+  applySavedTheme(root.dataset.theme || 'olive');
+
+  // Wire click and keyboard navigation for all theme radiogroups (hero and footer)
+  document.addEventListener('click', (e) => {
+    const dot = e.target.closest('.theme-dot');
+    if (dot && dot.dataset.theme) applySavedTheme(dot.dataset.theme);
+  });
+  document.addEventListener('keydown', (e) => {
+    const dot = e.target.closest('.theme-dot');
+    if (!dot) return;
+    const group = dot.closest('[role="radiogroup"]');
+    if (!group) return;
+    const dots = [...group.querySelectorAll('.theme-dot')];
+    const idx = dots.indexOf(dot);
+    if (idx < 0) return;
+    let next = idx;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (idx + 1) % dots.length;
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (idx - 1 + dots.length) % dots.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = dots.length - 1;
+    else return;
+    e.preventDefault();
+    applySavedTheme(dots[next].dataset.theme);
+    dots[next].focus();
+  });
+
+  // Reading progress hairline
+  const hairline = document.getElementById('scroll-hairline');
+  if (hairline) {
+    let rafTick = false;
+    function updateHairline() {
+      rafTick = false;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      hairline.style.transform = `scaleX(${ratio})`;
+    }
+    window.addEventListener('scroll', () => {
+      if (!rafTick) { rafTick = true; requestAnimationFrame(updateHairline); }
+    }, { passive: true });
+    updateHairline();
+  }
+
+  // OS-aware CTA emphasis on Android devices
+  const ua = navigator.userAgent || '';
+  if (/Android/i.test(ua)) {
+    document.querySelectorAll('.os-cta-group').forEach(group => {
+      const iosBtn = group.querySelector('.btn-ios');
+      const andBtn = group.querySelector('.btn-android');
+      if (iosBtn && andBtn) {
+        andBtn.classList.remove('btn-secondary');
+        andBtn.classList.add('btn-primary');
+        iosBtn.classList.remove('btn-primary');
+        iosBtn.classList.add('btn-secondary');
+        group.insertBefore(andBtn, iosBtn);
+      }
+    });
+  }
+
+  // Blog category filter pills (journal.html)
+  const blogDir = document.getElementById('blog-directory');
+  if (blogDir) {
+    const btns = [...document.querySelectorAll('.blog-filter-btn')];
+    const cards = [...blogDir.querySelectorAll('.blog-dir-card')];
+    btns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.cat;
+        btns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        cards.forEach(card => {
+          card.hidden = !(cat === 'all' || card.dataset.cat === cat);
+        });
+      });
+    });
+  }
+
+  // Quiet scroll reveal
+  const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !prefersReduced.matches) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => io.observe(el));
+  } else {
+    reveals.forEach(el => el.classList.add('in'));
+  }
+
+  window.ZolioSite = { applySavedTheme };
 })();

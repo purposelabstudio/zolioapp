@@ -36,11 +36,11 @@
   gap: .35rem;
   padding: 0 .45rem .45rem;
   border-bottom: 1px solid var(--line);
-  color: #4b5445;
+  color: var(--ink-muted);
   font-size: .75rem;
 }
 
-.carousel-phone-label strong { color: var(--ink); font: 400 1rem Georgia, serif; }
+.carousel-phone-label strong { color: var(--ink); font: 400 1rem var(--serif); }
 .carousel-viewport { min-width: 0; }
 .carousel-viewport img { display: block; width: 100%; height: auto; background: var(--alt); }
 
@@ -58,7 +58,7 @@
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 1px solid #bec8b6;
+  border: 1px solid var(--paper-edge);
   border-radius: 50%;
   background: var(--card);
   color: var(--ink);
@@ -76,11 +76,11 @@
 
 .carousel-arrow:first-child::after { transform: translateX(1px) rotate(135deg); }
 .carousel-arrow:hover:not([aria-disabled="true"]) { background: var(--alt); }
-.carousel-arrow[aria-disabled="true"] { color: #737e6d; cursor: default; }
+.carousel-arrow[aria-disabled="true"] { color: var(--ink-muted); opacity: 0.45; cursor: default; }
 .carousel-arrow:focus-visible { outline-offset: 2px; }
 
 .carousel-progress { display: grid; justify-items: center; gap: .25rem; }
 .carousel-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
-.carousel-dots span { width: 7px; height: 7px; border: 1px solid #717d68; border-radius: 50%; }
-.carousel-dots .is-current { border-color: #3d4c36; background: #3d4c36; }
-.carousel-position { margin: 0; color: #4b5445; font-size: .75rem; text-align: center; }
+.carousel-dots span { width: 7px; height: 7px; border: 1px solid var(--paper-edge); border-radius: 50%; }
+.carousel-dots .is-current { border-color: var(--accent-strong); background: var(--accent-strong); }
+.carousel-position { margin: 0; color: var(--ink-muted); font-size: .75rem; text-align: center; }
