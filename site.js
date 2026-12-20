@@ -489,7 +489,8 @@
     ['privacy', 'Privacy', `${prefix}privacy.html`],
     ['plans', 'Free & Plus', page === 'home' ? '#plans' : `${prefix}questions.html#plans`],
     ['journal', 'Blog', `${prefix}journal.html`],
-    ['questions', 'FAQ', `${prefix}questions.html`]
+    ['questions', 'FAQ', `${prefix}questions.html`],
+    ['world', 'Zolio World', `${prefix}world/`]
   ];
 
   const homeTabAttr = page === 'home' ? ' target="_blank" rel="noopener"' : '';
@@ -520,6 +521,7 @@
         <a href="${page === 'home' ? '#plans' : `${prefix}questions.html#plans`}"${linkAttrs(page === 'home' ? '#plans' : `${prefix}questions.html#plans`)}>Free &amp; Plus <span>↗</span></a>
         <a href="${prefix}journal.html"${homeTabAttr}>Blog <span>↗</span></a>
         <a href="${prefix}questions.html"${homeTabAttr}>FAQ <span>↗</span></a>
+        <a href="${prefix}world/"${homeTabAttr}>Zolio World <span>↗</span></a>
         <a href="${prefix}story.html"${homeTabAttr}>Story <span>↗</span></a>
         <a href="${prefix}contact.html"${homeTabAttr}>Contact <span>↗</span></a>
       </nav>
@@ -569,6 +571,7 @@
             <h4>Product</h4>
             <ul>
               <li><a href="${prefix}features.html"${homeTabAttr}>Features</a></li>
+              <li><a href="${prefix}world/"${homeTabAttr}>Zolio World</a></li>
               <li><a href="${prefix}community.html#updates"${homeTabAttr}>Updates</a></li>
               <li><a href="${prefix}questions.html"${homeTabAttr}>FAQs</a></li>
               <li><a href="${prefix}collections/"${homeTabAttr}>Collections</a></li>

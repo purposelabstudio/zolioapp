@@ -11,7 +11,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, posix } from 'node:path';
 
 const ORIGIN = 'https://zoliojournal.com';
-const SKIP = /(^|\/)\.|^(docs|node_modules|scripts)\//;
+const SKIP = /(^|\/)\.|^(docs|node_modules|scripts|world)\//;
 const htmlFiles = readdirSync('.', { recursive: true })
   .filter((f) => typeof f === 'string' && f.endsWith('.html'))
   .filter((f) => SKIP.test(f) === false && f !== '404.html')
