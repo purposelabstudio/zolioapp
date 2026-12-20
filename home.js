@@ -35,7 +35,7 @@
   const themeLabels = { olive: 'Olive', parchment: 'Parchment', rose: 'Rose', lavender: 'Lavender', evening: 'Evening', pine: 'Midnight Pine', indigo: 'Fountain Indigo', plum: 'Plum Velvet' };
   const paperLabels = { plain: 'Plain', aged: 'Aged', parchment: 'Parchment', waveLines: 'Wave Lines', dotGrid: 'Dot Grid', fineLinen: 'Fine Linen', washiSilk: 'Washi Silk', rainyWindow: 'Rainy Window' };
   let currentThemeLabel = themeLabels[root.dataset.theme] || 'Olive';
-  let currentPaperLabel = paperLabels[root.dataset.paper] || 'Plain';
+  let currentPaperLabel = paperLabels[root.dataset.paper] || 'Fine Linen';
 
   function updateStyleLabels() {
     if (themeStatus) themeStatus.textContent = `${currentThemeLabel} · ${currentPaperLabel}`;
@@ -46,7 +46,7 @@
     updateStyleLabels();
   });
   window.addEventListener('zolio:paper', (e) => {
-    currentPaperLabel = paperLabels[e.detail?.paper] || 'Plain';
+    currentPaperLabel = paperLabels[e.detail?.paper] || 'Fine Linen';
     updateStyleLabels();
   });
   updateStyleLabels();

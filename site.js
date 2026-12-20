@@ -410,7 +410,7 @@
 
   function renderAllPapers() {
     ensurePaperCanvases();
-    const paper = root.dataset.paper || 'plain';
+    const paper = root.dataset.paper || 'fineLinen';
     const theme = root.dataset.theme || 'olive';
     drawPaperOnCanvas(sitePaperCanvas, paper, theme, false);
     document.querySelectorAll('.phone-paper-canvas').forEach(c => {
@@ -445,7 +445,7 @@
 
   function applySavedPaper(name, opts) {
     const valid = PAPERS.some(([id]) => id === name);
-    const chosen = valid ? name : 'plain';
+    const chosen = valid ? name : 'fineLinen';
     const prev = root.dataset.paper;
     const animate = Boolean(opts && opts.animate && chosen !== prev);
     root.dataset.paper = chosen;
@@ -471,10 +471,10 @@
   }
 
   let savedTheme = 'olive';
-  let savedPaper = 'plain';
+  let savedPaper = 'fineLinen';
   try {
     savedTheme = localStorage.getItem('zolio-theme') || 'olive';
-    savedPaper = localStorage.getItem('zolio-paper') || 'plain';
+    savedPaper = localStorage.getItem('zolio-paper') || 'fineLinen';
   } catch {}
   if (THEMES.some(([id]) => id === savedTheme)) root.dataset.theme = savedTheme;
   if (PAPERS.some(([id]) => id === savedPaper)) root.dataset.paper = savedPaper;
@@ -607,7 +607,7 @@
             </div>
             <div class="paper-pills" role="radiogroup" aria-label="Website paper texture">
               ${PAPERS.map(([id, label]) => `
-                <button class="paper-pill" type="button" role="radio" aria-checked="${(root.dataset.paper || 'plain') === id}" tabindex="${(root.dataset.paper || 'plain') === id ? 0 : -1}" data-paper="${id}">${label}</button>
+                <button class="paper-pill" type="button" role="radio" aria-checked="${(root.dataset.paper || 'fineLinen') === id}" tabindex="${(root.dataset.paper || 'fineLinen') === id ? 0 : -1}" data-paper="${id}">${label}</button>
               `).join('')}
             </div>
           </div>
@@ -650,7 +650,7 @@
 
   // Sync all theme dots and paper pills on initial load (hero + footer)
   applySavedTheme(root.dataset.theme || 'olive');
-  applySavedPaper(root.dataset.paper || 'plain');
+  applySavedPaper(root.dataset.paper || 'fineLinen');
 
   // Wire click and keyboard navigation for all theme and paper radiogroups
   document.addEventListener('click', (e) => {
