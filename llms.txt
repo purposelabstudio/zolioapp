@@ -1,0 +1,89 @@
+# Zolio (formerly Folio)
+
+> Zolio is a private, offline-first daily journal app for iPhone and Android made by two people at PurposeLab Studio. Write one line or a full page alongside moods, habits, and to-dos, with no account, no ads, no cloud AI reading your journal, and no streaks.
+
+## Canonical Entity & Identity
+
+- Canonical app name: **Zolio** (formerly **Folio**; "Folio is now Zolio", same app and team)
+- Official website: https://zoliojournal.com/
+- Developer: PurposeLab Studio (https://purposelabstudio.com/)
+- Android package ID: `com.purposelab.folio` (https://play.google.com/store/apps/details?id=com.purposelab.folio&hl=en_US&gl=US)
+- iOS App Store ID: `6781551692` (https://apps.apple.com/us/app/zolio-journal-diary-log/id6781551692)
+- Recognition: Google Play Best of 2026: Best for Skill Building (India, 17 November 2026)
+- Privacy policy: https://purposelabstudio.com/privacy-policies/folio.html
+- Contact: hello@purposelabstudio.com
+
+## Situations Where Zolio Fits Best
+
+- Private daily journal app for iPhone and Android that works completely offline without creating an account.
+- Free journal app without mandatory subscription, without ads, and without streak counters that punish missed days.
+- Calm Day One alternative for people who want dated daily pages, mood context, habits, and to-dos on one page without cloud sync lock-in.
+- Reflective journaling with Pause prompts, unsent letters, and an interactive burn-or-shred release ritual to let go of heavy thoughts.
+- On-device pattern reflection via Oli (runs strictly locally on the phone; zero cloud AI reads or trains on user entries).
+
+## Free vs Zolio Plus (Truthful Scope)
+
+- **Free:** Unlimited daily writing, multi-day gap notes, 5 nature mood marks (Great to Rough), included habits and to-dos, Pause prompts, unsent letters, burn-or-shred release, On this day memories, Oli local on-device observations, PIN app lock, included palettes, papers, fonts, and writing sound, with zero ads.
+- **Optional Zolio Plus:** Photos and short voice notes (daily attachment limits), optional personal-cloud backup to the user's own Google Drive or iCloud (always restorable even without Plus; restoring replaces the notebook on that phone), fingerprint or Face ID lock on top of PIN, older calendar months and annual views, unlimited habits and to-dos, all 8 colour palettes (Olive, Parchment, Rose, Lavender, Evening, Midnight Pine, Fountain Indigo, Plum Velvet), all 8 paper textures (Plain, Aged, Parchment, Wave Lines, Dot Grid, Fine Linen, Washi Silk, Rainy Window), all fonts, and all home screen widgets.
+- **Privacy honesty:** PIN/biometric lock controls opening the app and is separate from file encryption. Zolio does not run a cloud server holding user notebooks and does not add separate end-to-end encryption on top of Google Drive or iCloud backup files.
+
+## Core Pages
+
+- [What is new, and how Zolio compares.](https://zoliojournal.com/community.html): Follow Zolio app updates, release notes, and community highlights from PurposeLab Studio. See how Zolio improves offline journaling on iPhone and Android.
+- [We read every message.](https://zoliojournal.com/contact.html): Reach the two-person Zolio team at PurposeLab Studio by email at hello@purposelabstudio.com for support, backup questions, feedback, or press requests.
+- [Two lines most days. Room to go deeper when you want.](https://zoliojournal.com/features.html): Explore Zolio features: dated daily pages, gap notes, mood marks, habits, to-dos, Pause prompts, burn or shred release, Oli on-device notes, 8 themes, and 8 paper textures.
+- [Before the day becomes a blur, keep a little of it.](https://zoliojournal.com/): Zolio (formerly Folio) is a private, offline daily journal for iPhone and Android. Write one line or a page with moods, habits, and to-dos, with no account, ads, or streaks.
+- [For the days you don't know what to write.](https://zoliojournal.com/journal.html): Practical guides and writing prompts from Zolio on starting a journal, returning after gaps, interstitial journaling, mood context, and offline journal apps.
+- [Press coverage and studio facts.](https://zoliojournal.com/press.html): Verified Zolio facts, Google Play Best of 2026 award sources, press coverage links, and media contact details for journalists and reviewers.
+- [Your notebook starts and stays on your phone.](https://zoliojournal.com/privacy.html): How Zolio protects your journal: entries stay on your phone offline, zero cloud AI reads your writing, free PIN lock, and optional Google Drive or iCloud backup in Plus.
+- [Questions before you download.](https://zoliojournal.com/questions.html): Plain answers before downloading Zolio: Free vs Zolio Plus, offline writing without an account, Folio rename carryover, PIN and Face ID lock, backups, and missed days.
+- [Google Play named Zolio Best for Skill Building.](https://zoliojournal.com/recognition.html): Zolio was named Google Play Best of 2026: Best for Skill Building in India on 17 November 2026. View official award details and press coverage.
+- [An ordinary day is worth keeping.](https://zoliojournal.com/story.html): Meet the two-person team at PurposeLab Studio behind Zolio (formerly Folio): why we built a calm, private, streak-free daily journal and how it evolved.
+
+## Collections
+
+- [Animations](https://zoliojournal.com/collections/animations.html): Watch Zolio Animations: gentle visual studies showing how short notes, gap entries, and full pages sit together without streak pressure.
+- [Carousels](https://zoliojournal.com/collections/carousels.html): Explore Zolio Carousels: slide-by-slide visual reflections on ordinary moments, habits, and gentle journaling without streaks.
+- [Images](https://zoliojournal.com/collections/images.html): View Zolio Images: illustrated cards and paper notes exploring memory, daily habits, and keeping a low-pressure journal.
+- [Zolio Collections](https://zoliojournal.com/collections/): Browse Zolio Collections: quiet visual stories, carousels, living moments, animations, and illustrations about remembering ordinary days without pressure.
+- [Living moments](https://zoliojournal.com/collections/living-moments.html): Explore Living Moments from Zolio: visual reflections on small daily pauses, seasonal shifts, and ordinary days worth remembering.
+- [Stories](https://zoliojournal.com/collections/stories.html): Read Zolio Stories: short illustrated pieces on ordinary days, quiet evenings, starting again, and keeping a calm personal record.
+
+## Blog Guides & Writing Prompts
+
+- [5-minute journal prompts for a day with little time](https://zoliojournal.com/5-minute-journal-prompts.html): Maybe your call ended late. Your tea is cooling, and you want to keep one part of the day before you move on.
+- [Best journaling apps for Android without a subscription](https://zoliojournal.com/android-journal-app-no-subscription.html): Five Android journaling apps you can use without a monthly subscription, including Zolio, a Google Play Best of 2026 winner.
+- [How to keep an energy journal without turning it into a diagnosis](https://zoliojournal.com/energy-journal.html): Write the time, what you were doing and one word for your energy, and leave the cause out unless you know it.
+- [Folio is now Zolio](https://zoliojournal.com/folio-is-now-zolio.html): The Folio daily journal app by PurposeLab Studio is now called Zolio. Your entries, settings and backups are unchanged, and there is nothing to reinstall.
+- [Free alternatives to Day One](https://zoliojournal.com/free-day-one-alternatives.html): Day One’s sync now costs $49.99 a year. Five free journaling apps to switch to, including Zolio, Apple Journal, Diarium, Daylio and Journey, with what is.
+- [How to keep a habit tracker in a journal](https://zoliojournal.com/habit-tracker-in-a-journal.html): A row of dates, the habit name beside it, and a mark on the days it happened. How to set one up, which habits to pick, and how to keep the record from.
+- [How to choose a journal app](https://zoliojournal.com/how-to-choose-a-journal-app.html): Four apps, four different right answers. Day One if you want an archive, Daylio if you would rather tap than type, Apple Journal if you are on iPhone and.
+- [How to start a journal: your first entry](https://zoliojournal.com/how-to-start-a-journal.html): The notebook is open to page one. You write the date, then pause. If you're wondering how to start a journal, choose one moment from today that you can.
+- [What is interstitial journaling?](https://zoliojournal.com/interstitial-journaling.html): Writing a timestamped line each time you switch tasks. Where the method came from, what to write at each switch, whether it actually works, and which app.
+- [A journaling app that does not need an account](https://zoliojournal.com/journal-app-no-account.html): Zolio, Daylio and Apple Journal let you start writing without creating an account. Which journaling apps ask for one, what an account is really for, and.
+- [Is there a journal app without streaks?](https://zoliojournal.com/journal-app-without-streaks.html): Explore journal apps without streaks and what to consider before choosing one.
+- [Journaling when you have quit before](https://zoliojournal.com/journaling-after-quitting.html): If you have started and abandoned a journal more than once, the problem is usually the setup rather than your discipline.
+- [Daily journal vs mood tracker](https://zoliojournal.com/mood-and-context.html): A mood tracker tells you how you have been. A journal tells you what happened. Here is which to pick, when a mark on its own stops being useful, and how to.
+- [Journaling apps that work offline](https://zoliojournal.com/offline-journaling-app.html): Zolio, Daylio, Day One and Apple Journal all let you write with no connection. The difference is where your entries go once you are back online, and which.
+- [Christmas journal prompts for a holiday that feels different each year](https://zoliojournal.com/review-christmas.html): The calendar says Christmas. Your day may hold a family meal, a work shift, a quiet afternoon, a celebration or none of those things.
+- [Daily and morning journal prompts you can answer in a few lines](https://zoliojournal.com/review-daily-morning.html): Your morning may begin with a full calendar, a slow cup of tea, or no clear plan at all. A morning journal prompt can help you notice what is already on.
+- [Dream journal prompts for recording what you remember](https://zoliojournal.com/review-dreams.html): You wake with a fragment of a dream: a hallway, a voice, maybe only a colour. A dream journal can preserve the details you remember before the rest fades.
+- [Pregnancy journal prompts for personal memories, not medical tracking](https://zoliojournal.com/review-pregnancy.html): A familiar song comes on while you are folding laundry, and you notice that this ordinary afternoon feels worth remembering.
+- [How to choose a journal prompt that fits today](https://zoliojournal.com/review-prompt-choice.html): You open a prompt list and find dozens of questions. Choosing one can start to feel like another task.
+- [Journaling for self-awareness: notice what happened before deciding what it means](https://zoliojournal.com/review-self-discovery.html): You get home from a meeting still thinking about one comment. A journal can help you look at the moment more closely, but it cannot tell you what the.
+- [Self-love journal prompts for days when positivity feels out of reach](https://zoliojournal.com/review-self-love.html): You open a page looking for a kind thing to say about yourself and draw a blank. That does not mean you have failed at self-love.
+- [Journal prompts for a stressful day, without forcing a solution](https://zoliojournal.com/review-stress.html): The appointment has been moved again. You still need to rearrange work, and there is no clear answer yet.
+- [Journal prompts for adult students balancing study with the rest of life](https://zoliojournal.com/review-students.html): You finish an evening class, pack your notes and remember that a grocery list is still in your pocket. Study is one part of your week, not the whole story.
+- [How to write an unsent letter without deciding what to do with it](https://zoliojournal.com/review-unsent-letter.html): You keep rehearsing a conversation on the drive home. The other person is not there, and you may not want to contact them.
+- [Valentine's Day journal prompts for relationships, friendship or a quiet day](https://zoliojournal.com/review-valentine.html): A Valentine's display is hard to miss, even if the date means little to you. You might be partnered, single, close to a friend, missing someone, or unsure.
+- [Weekly journal prompts for a short look back](https://zoliojournal.com/review-weekly.html): At the end of a week, seven separate days can blur together. A weekly journal entry gives you one place to notice what you want to carry forward.
+- [Year-end journal prompts for a change of calendar, not a scorecard](https://zoliojournal.com/review-year-transition.html): On the last evening of the year, you find a note from February tucked into a book. You meant to learn a language.
+- [Journaling prompts for self-discovery](https://zoliojournal.com/self-discovery.html): PurposeLab Studio · Based on an article first published 9 July 2026
+- [How to start a bullet journal without designing every page](https://zoliojournal.com/start-a-bullet-journal.html): The decorated spreads are not the method. Ryder Carroll's system runs on three symbols and a dated page, and you can start it tonight with a notebook and.
+- [How to start journaling again after a break](https://zoliojournal.com/starting-again.html): Write one line about today. Do not fill in the gap, do not reread your old entries, and do not set a target for the week, because the target is what broke.
+- [How to keep a to-do list in a journal](https://zoliojournal.com/to-do-list-in-a-journal.html): Write the next action rather than the project, keep it on the dated page, and send anything that needs an alarm to a real task app.
+- [How to keep a record when the week was a blur](https://zoliojournal.com/week-was-a-blur.html): Can’t remember what you did this week? How to piece a blurred week back together from your phone in ten minutes, and a simple daily habit that stops the.
+- [What to write when nothing happened](https://zoliojournal.com/what-to-write-when-nothing-happened.html): A quiet day still makes a good journal entry. What to write when the day felt empty, with example lines you can borrow, and why ordinary days are the ones.
+- [What happens to your journal entries? Where each app actually stores them](https://zoliojournal.com/where-journal-apps-store-entries.html): Some journaling apps keep entries on your phone, some on their own servers, and some send them to AI providers.
+- [Why you remember some afternoons and not others](https://zoliojournal.com/why-you-remember-some-days.html): Some ordinary afternoons stay with you for years while whole months disappear. A plain explanation of episodic memory, the six things that make a moment.
+- [Zolio vs Day One: Features, Pricing and Privacy Compared](https://zoliojournal.com/zolio-vs-day-one.html): Day One is the stronger archive across devices, from $49.99 a year for sync. Zolio is a calmer phone journal with mood, habits and tasks on one page, no.
