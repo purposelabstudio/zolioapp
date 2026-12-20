@@ -905,14 +905,13 @@ html.js .reveal.in { opacity: 1; transform: translateY(0); }
   .site-footer { padding: 34px 0 38px; }
 }
 @media (max-width: 520px) {
-  .hero { padding-block: 18px 32px; gap: 22px; }
-  .award-pill { margin-bottom: 12px; font-size: 11.5px; padding: 6px 12px; }
-  .hero h1 { font-size: 35px; margin-bottom: 10px; }
-  .hero-lead { font-size: 15.5px; margin-bottom: 16px; line-height: 1.58; }
-  .cta-row { flex-direction: column; align-items: stretch; gap: 8px; }
-  .cta-row .btn-primary { width: 100%; min-height: 50px; }
-  .cta-row .btn-secondary { width: auto; align-self: center; min-height: 38px; padding: 4px 12px; border: 0; background: transparent; color: var(--ink-muted); font-size: 13.5px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
-  .trust-micro { gap: 8px 14px; font-size: 12.5px; margin: 12px auto 0; max-width: 300px; justify-content: center; }
+  .hero { padding-block: 26px 40px; gap: 36px; }
+  .award-pill { margin-bottom: 18px; font-size: 11.5px; padding: 6px 13px; white-space: nowrap; }
+  .hero h1 { font-size: 38px; line-height: 1.08; margin-bottom: 16px; }
+  .hero-lead { font-size: 16px; margin-bottom: 24px; line-height: 1.62; }
+  .cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+  .cta-row .btn { width: 100%; min-height: 48px; padding: 0 12px; font-size: 13.5px; }
+  .trust-micro { gap: 8px 14px; font-size: 12.5px; margin-top: 18px; justify-content: flex-start; }
   .phone-shell { width: 282px; height: 590px; border-radius: 40px; padding: 9px; }
   .phone-screen { border-radius: 32px; }
   .customize-bar { width: 282px; }

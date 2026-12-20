@@ -91,8 +91,8 @@
       </div>
       <p>Free to start on iPhone and Android. Core writing works offline with no account to set up.</p>
       <div class="dl-stack os-cta-group">
-        <a class="btn btn-primary btn-ios" href="${IOS_URL}" rel="noopener">${APPLE_SVG}<span>Download for iPhone</span></a>
-        <a class="btn btn-secondary btn-android" href="${ANDROID_URL}" rel="noopener">${PLAY_SVG}<span>Get it on Android</span></a>
+        <a class="btn btn-primary btn-ios" href="${IOS_URL}" rel="noopener">${APPLE_SVG}<span>App Store</span></a>
+        <a class="btn btn-primary btn-android" href="${ANDROID_URL}" rel="noopener">${PLAY_SVG}<span>Google Play</span></a>
       </div>
       <div class="dl-qr-row">
         <div class="qr-box"><img src="${qrSrc}" width="80" height="80" alt="QR code to open Zolio download page on your phone"></div>
@@ -239,10 +239,6 @@
       const iosBtn = group.querySelector('.btn-ios');
       const andBtn = group.querySelector('.btn-android');
       if (iosBtn && andBtn) {
-        andBtn.classList.remove('btn-secondary');
-        andBtn.classList.add('btn-primary');
-        iosBtn.classList.remove('btn-primary');
-        iosBtn.classList.add('btn-secondary');
         group.insertBefore(andBtn, iosBtn);
       }
     });
