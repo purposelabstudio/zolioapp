@@ -235,6 +235,7 @@ section[id], div[id], details[id], article[id] { scroll-margin-top: 88px; }
   position: sticky;
   top: 0;
   z-index: 50;
+  min-height: 67px;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   background: color-mix(in srgb, var(--bg) 86%, transparent);
