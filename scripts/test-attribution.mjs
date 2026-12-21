@@ -3,7 +3,7 @@
 // carries valid Play referrer=utm_source=zoliojournal... and Apple pt=129054116&ct=zj_...&mt=8.
 import { readFileSync, readdirSync } from 'node:fs';
 
-const SKIP = /(^|\/)\.|^(docs|node_modules|scripts|world)\//;
+const SKIP = /(^|\/)\.|^(node_modules|scripts|world)\//;
 const files = readdirSync('.', { recursive: true })
   .filter((f) => typeof f === 'string' && f.endsWith('.html'))
   .filter((f) => !SKIP.test(f) && f !== '404.html')

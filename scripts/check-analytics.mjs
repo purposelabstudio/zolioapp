@@ -8,7 +8,7 @@ const EXPECTED_CLARITY_ID = 'xjkggf7dd9';
 // Privacy-sensitive pages where visitors type private free text: keep cookie-free GoatCounter,
 // never load Microsoft Clarity session replay.
 const CLARITY_EXEMPT = new Set(['burn-a-thought.html']);
-const SKIP = /(^|\/)\.|^(docs|node_modules|scripts)\//;
+const SKIP = /(^|\/)\.|^(node_modules|scripts)\//;
 const allHtml = readdirSync('.', { recursive: true })
   .filter((f) => typeof f === 'string' && f.endsWith('.html'))
   .filter((f) => !SKIP.test(f) && f !== '404.html')

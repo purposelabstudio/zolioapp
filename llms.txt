@@ -43,6 +43,7 @@
 - [Zolio Privacy Policy](https://zoliojournal.com/privacy-policy.html): Full privacy policy explaining on-device storage, minimal telemetry, optional Google Drive/iCloud backups, and user rights.
 - [Zolio Terms of Service](https://zoliojournal.com/terms.html): Full terms of service for Zolio (formerly Folio) by PurposeLab Studio.
 - [Zolio World](https://zoliojournal.com/world/): Early interactive journal worlds (The Room, Shoreline, The Garden, The Home) and waitlist from the makers of Zolio.
+- [Zolio Documentation & Product Facts](https://zoliojournal.com/docs/): Verified reference on offline SQLite storage, Free vs Zolio Plus, Google Drive/iCloud backup & restore, app lock boundaries, and Folio migration.
 
 ## Free Browser Tools
 

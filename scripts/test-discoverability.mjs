@@ -11,7 +11,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, posix } from 'node:path';
 
 const ORIGIN = 'https://zoliojournal.com';
-const SKIP = /(^|\/)\.|^(docs|node_modules|scripts|world)\//;
+const SKIP = /(^|\/)\.|^(node_modules|scripts|world)\//;
 const htmlFiles = readdirSync('.', { recursive: true })
   .filter((f) => typeof f === 'string' && f.endsWith('.html'))
   .filter((f) => SKIP.test(f) === false && f !== '404.html')
@@ -88,7 +88,7 @@ for (const p of pages) {
 }
 if (existsSync('site.js')) {
   const sjs = readFileSync('site.js', 'utf8');
-  for (const m of sjs.matchAll(/['"`](?:\$\{prefix\})?([a-z0-9_-]+\.html|collections\/)(?:#[^'"`]*)?['"`]/g)) {
+  for (const m of sjs.matchAll(/['"`](?:\$\{prefix\})?([a-z0-9_-]+\.html|docs\/|world\/)(?:#[^'"`]*)?['"`]/g)) {
     addLink('index.html', m[1]);
   }
 }

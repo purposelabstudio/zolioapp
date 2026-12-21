@@ -65,6 +65,7 @@ ALL_URLS=(
   "https://zoliojournal.com/zolio-vs-apple-journal.html"
   "https://zoliojournal.com/zolio-vs-stoic.html"
   "https://zoliojournal.com/burn-or-shred-journal-app.html"
+  "https://zoliojournal.com/docs/"
 )
 
 URLS=()
@@ -79,7 +80,8 @@ else
     grep -qi 'noindex' "$f" && continue
     if [[ "$f" == "index.html" ]]; then
       URLS+=("https://${HOST}/")
-    elif [[ "$f" == "collections/index.html" ]]; then
+    elif [[ "$f" == */index.html ]]; then
+      URLS+=("https://${HOST}/${f%index.html}")
     else
       URLS+=("https://${HOST}/${f}")
     fi

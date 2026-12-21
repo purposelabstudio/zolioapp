@@ -311,17 +311,22 @@
   }
 
   const BW = 156, BH = 186;
-  let burnAsset = renderPaperBitmap(BW, BH, [
-    'Still annoyed about that',
-    'meeting this afternoon.',
-    '',
-    'I am tired of replaying it.',
-    'Not carrying this into',
-    'tomorrow.'
-  ]);
-  const burnIgn = new Float32Array(BW * BH);
-  const burnCr = new Float32Array(BW * BH);
-  (() => {
+  const SW = 152, SH = 132;
+  let burnAsset = null, burnIgn = null, burnCr = null, burnOff = null, burnOffCtx = null, burnOutImg = null;
+  let shredAsset = null;
+
+  function ensureBurnAssets() {
+    if (burnAsset) return;
+    burnAsset = renderPaperBitmap(BW, BH, [
+      'Still annoyed about that',
+      'meeting this afternoon.',
+      '',
+      'I am tired of replaying it.',
+      'Not carrying this into',
+      'tomorrow.'
+    ]);
+    burnIgn = new Float32Array(BW * BH);
+    burnCr = new Float32Array(BW * BH);
     const ix = BW * 0.88, iy = BH * 1.03;
     const maxD = Math.sqrt(BW * BW + (BH * 0.72) * (BH * 0.72));
     let mn = 1e9, mx = -1e9;
@@ -337,39 +342,21 @@
       }
     }
     for (let i = 0; i < burnIgn.length; i++) burnIgn[i] = (burnIgn[i] - mn) / (mx - mn);
-  })();
-  const burnOff = document.createElement('canvas');
-  burnOff.width = BW; burnOff.height = BH;
-  const burnOffCtx = burnOff.getContext('2d');
-  const burnOutImg = burnOffCtx.createImageData(BW, BH);
+    burnOff = document.createElement('canvas');
+    burnOff.width = BW; burnOff.height = BH;
+    burnOffCtx = burnOff.getContext('2d');
+    burnOutImg = burnOffCtx.createImageData(BW, BH);
+  }
 
-  const SW = 152, SH = 132;
-  let shredAsset = renderPaperBitmap(SW, SH, [
-    'Kept comparing myself',
-    'to everyone online again.',
-    '',
-    'Closing the phone early',
-    'and letting it go.'
-  ]);
-
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(() => {
-      burnAsset = renderPaperBitmap(BW, BH, [
-        'Still annoyed about that',
-        'meeting this afternoon.',
-        '',
-        'I am tired of replaying it.',
-        'Not carrying this into',
-        'tomorrow.'
-      ]);
-      shredAsset = renderPaperBitmap(SW, SH, [
-        'Kept comparing myself',
-        'to everyone online again.',
-        '',
-        'Closing the phone early',
-        'and letting it go.'
-      ]);
-    });
+  function ensureShredAsset() {
+    if (shredAsset) return;
+    shredAsset = renderPaperBitmap(SW, SH, [
+      'Kept comparing myself',
+      'to everyone online again.',
+      '',
+      'Closing the phone early',
+      'and letting it go.'
+    ]);
   }
 
   let activeRaf = null;
@@ -377,6 +364,7 @@
 
   function startBurnCanvas(onDone) {
     if (!burnCanvas) return;
+    ensureBurnAssets();
     stopRitualRaf();
     burnDoneMsg.classList.remove('show');
     const ctx = burnCanvas.getContext('2d');
@@ -470,6 +458,7 @@
 
   function startShredCanvas(onDone) {
     if (!shredCanvas) return;
+    ensureShredAsset();
     stopRitualRaf();
     shredDoneMsg.classList.remove('show');
     const ctx = shredCanvas.getContext('2d');
