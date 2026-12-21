@@ -1,0 +1,27 @@
+name: SEO, GEO, Analytics & Attribution Gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check JS syntax
+        run: |
+          node --check site.js
+          node --check home.js
+      - name: Discoverability, sitemap, RSS & llms.txt parity
+        run: node scripts/test-discoverability.mjs
+      - name: FAQPage schema visibility (verbatim match, zero hidden answers)
+        run: node scripts/test-schema-visibility.mjs
+      - name: Analytics & privacy exemptions (GoatCounter + Clarity, zero trackers on /world/)
+        run: node scripts/check-analytics.mjs
+      - name: Store install attribution (Play referrer + Apple pt=129054116)
+        run: node scripts/test-attribution.mjs

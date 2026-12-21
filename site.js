@@ -595,6 +595,8 @@
             <ul>
               <li><a href="${prefix}features.html"${homeTabAttr}>Features</a></li>
               <li><a href="${prefix}world/"${homeTabAttr}>Zolio World</a></li>
+              <li><a href="${prefix}prompt-generator.html"${homeTabAttr}>Prompt generator</a></li>
+              <li><a href="${prefix}burn-a-thought.html"${homeTabAttr}>Burn a thought</a></li>
               <li><a href="${prefix}community.html#updates"${homeTabAttr}>Updates</a></li>
               <li><a href="${prefix}questions.html"${homeTabAttr}>FAQs</a></li>
               <li><a href="${prefix}collections/"${homeTabAttr}>Collections</a></li>

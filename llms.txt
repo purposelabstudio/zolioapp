@@ -44,6 +44,19 @@
 - [Zolio Terms of Service](https://zoliojournal.com/terms.html): Full terms of service for Zolio (formerly Folio) by PurposeLab Studio.
 - [Zolio World](https://zoliojournal.com/world/): Early interactive journal worlds (The Room, Shoreline, The Garden, The Home) and waitlist from the makers of Zolio.
 
+## Free Browser Tools
+
+- [Journaling Prompt Generator](https://zoliojournal.com/prompt-generator.html): Free interactive journaling prompt generator with 48 calm writing prompts by mood.
+- [Burn or Shred a Thought Online](https://zoliojournal.com/burn-a-thought.html): Free local-only browser tool to write out a heavy thought and watch it burn or shred.
+
+## High-Intent App Comparisons
+
+- [How to choose the best free journal app with a lock](https://zoliojournal.com/best-free-journal-app.html): Six practical checks for a private, offline, streak-free journal app with a lock.
+- [Zolio vs Daylio: daily journal vs mood tracker](https://zoliojournal.com/zolio-vs-daylio.html): Honest comparison between Zolio daily journal and Daylio tap-first mood tracker.
+- [Zolio vs Apple Journal: cross-platform comparison](https://zoliojournal.com/zolio-vs-apple-journal.html): Comparing Zolio (iPhone and Android) with Apple Journal across habits, papers, and release pages.
+- [Zolio vs Stoic: calm daily notebook comparison](https://zoliojournal.com/zolio-vs-stoic.html): Comparing offline-first Zolio with Stoic guided mental-health routines.
+- [A journal app where you can burn or shred an entry](https://zoliojournal.com/burn-or-shred-journal-app.html): How release journaling works offline and free in Zolio, plus a free browser tool.
+
 ## Collections
 
 - [Animations](https://zoliojournal.com/collections/animations.html): Watch Zolio Animations: gentle visual studies showing how short notes, gap entries, and full pages sit together without streak pressure.

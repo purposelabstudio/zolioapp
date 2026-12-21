@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en" data-theme="olive" data-paper="fineLinen">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" href="assets/zolio-icon-64.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <title>Journaling Prompt Generator | Free Daily Prompts | Zolio</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="description" content="Free journaling prompt generator with 48 calm writing prompts for quiet evenings, overthinking, hard days, gratitude, and self-discovery. No sign-up required.">
+  <link rel="canonical" href="https://zoliojournal.com/prompt-generator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zolio">
+  <meta property="og:title" content="Journaling Prompt Generator | Free Daily Prompts | Zolio">
+  <meta property="og:description" content="Free journaling prompt generator with 48 calm writing prompts for quiet evenings, overthinking, hard days, gratitude, and self-discovery. No sign-up required.">
+  <meta property="og:url" content="https://zoliojournal.com/prompt-generator.html">
+  <meta property="og:image" content="https://zoliojournal.com/assets/og-zolio.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Zolio private daily journal for iPhone and Android">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Journaling Prompt Generator | Free Daily Prompts | Zolio">
+  <meta name="twitter:description" content="Tap for a calm journaling prompt to get past the blank page. Free, runs locally in your browser.">
+  <meta name="twitter:image" content="https://zoliojournal.com/assets/og-zolio.png">
+  <link rel="alternate" type="application/rss+xml" title="Zolio Blog" href="https://zoliojournal.com/feed.xml">
+  <meta name="author" content="PurposeLab Studio">
+  <meta property="article:published_time" content="2026-12-21">
+  <meta property="article:modified_time" content="2026-12-21">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Zolio Journaling Prompt Generator","url":"https://zoliojournal.com/prompt-generator.html","applicationCategory":"LifestyleApplication","operatingSystem":"Any (web)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"datePublished":"2026-12-21","dateModified":"2026-12-21","publisher":{"@type":"Organization","name":"PurposeLab Studio","url":"https://purposelabstudio.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What should I write about when I feel stuck staring at a blank page?","acceptedAnswer":{"@type":"Answer","text":"Start with one small, concrete detail from today rather than a big life question: a conversation that stayed with you, a moment you felt lighter, or one thing that drained your energy. A focused prompt removes the pressure of deciding where to start."}},{"@type":"Question","name":"How long does a daily journal entry need to be?","acceptedAnswer":{"@type":"Answer","text":"One honest sentence is enough. Short daily notes are far easier to keep up on busy weekdays than long essays, and reading a month of one-line entries still brings back the shape of your weeks."}},{"@type":"Question","name":"Does this prompt generator use AI or save anything I do?","acceptedAnswer":{"@type":"Answer","text":"No. Every prompt comes from a fixed pool of 48 hand-written questions stored inside this page, and picking or copying a prompt runs completely in your browser with no account and no server request."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://zoliojournal.com/"},{"@type":"ListItem","position":2,"name":"Journaling Prompt Generator","item":"https://zoliojournal.com/prompt-generator.html"}]}]}</script>
+  <script data-goatcounter="https://purposelabstudio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","xjkggf7dd9");</script>
+  <style>
+    .tool-card { background: var(--paper); border: 1px solid var(--paper-edge); border-radius: 26px; padding: clamp(24px, 4vw, 42px); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px; margin: 24px 0 36px; }
+    .cat-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; }
+    .cat-pill { min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--paper-edge); background: var(--card); color: var(--ink-muted); font-size: 13px; font-weight: 500; transition: all 180ms var(--ease); }
+    .cat-pill[aria-pressed="true"] { background: var(--button); color: var(--button-text); border-color: var(--button); font-weight: 600; }
+    .prompt-stage { min-height: 118px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; max-width: 620px; }
+    .prompt-cat-tag { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-strong); font-weight: 700; }
+    .prompt-display { font-family: var(--serif); font-size: clamp(24px, 3.2vw, 34px); line-height: 1.3; letter-spacing: -0.02em; color: var(--ink); margin: 0; transition: opacity 220ms ease; }
+    .tool-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+    .prompt-count { font-size: 12.5px; color: var(--ink-muted); }
+    .faq-visible { display: grid; gap: 14px; margin-top: 18px; }
+    .faq-visible-item { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+    .faq-visible-item h3 { font-family: var(--serif); font-size: 18px; margin: 0 0 6px; color: var(--ink); }
+    .faq-visible-item p { margin: 0; font-size: 14.5px; line-height: 1.65; color: var(--ink-muted); }
+  </style>
+</head>
+<body data-page="prompt-generator">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header"></header>
+  <main id="main">
+    <div class="page">
+      <header class="page-hero">
+        <p class="eyebrow">Free browser tool</p>
+        <h1 class="page-title">Journaling Prompt Generator</h1>
+        <p class="intro">A journaling prompt is a single, concrete question that helps you get past a blank page in under a minute. Pick a mood below and tap for a fresh question from our 48 hand-written prompts. Nothing is saved or sent anywhere.</p>
+        <p class="article-byline"><span>By PurposeLab Studio</span><span>·</span><span>Updated <time datetime="2026-12-21">Dec 21, 2026</time></span></p>
+      </header>
+
+      <section class="tool-card" aria-label="Interactive prompt generator">
+        <div class="cat-pills" id="cat-pills" role="group" aria-label="Filter prompts by mood">
+          <button class="cat-pill" type="button" data-cat="all" aria-pressed="true">All (48)</button>
+          <button class="cat-pill" type="button" data-cat="evening" aria-pressed="false">Quiet evening</button>
+          <button class="cat-pill" type="button" data-cat="overthinking" aria-pressed="false">Overthinking</button>
+          <button class="cat-pill" type="button" data-cat="restart" aria-pressed="false">Starting again</button>
+          <button class="cat-pill" type="button" data-cat="discovery" aria-pressed="false">Self-discovery</button>
+          <button class="cat-pill" type="button" data-cat="heavy" aria-pressed="false">Hard day</button>
+          <button class="cat-pill" type="button" data-cat="gratitude" aria-pressed="false">Small good things</button>
+        </div>
+
+        <div class="prompt-stage" aria-live="polite">
+          <span class="prompt-cat-tag" id="prompt-tag">Quiet evening</span>
+          <p class="prompt-display" id="prompt-text">What small moment today would you like to remember a year from now?</p>
+        </div>
+
+        <div class="tool-actions">
+          <button class="btn btn-primary" id="next-prompt" type="button" data-goatcounter-click="zj-tool-prompt-next" data-goatcounter-title="Generate next journaling prompt">Give me another prompt</button>
+          <button class="btn btn-secondary" id="copy-prompt" type="button" data-goatcounter-click="zj-tool-prompt-copy" data-goatcounter-title="Copy journaling prompt">Copy prompt</button>
+        </div>
+        <span class="prompt-count" id="prompt-meta">48 hand-written prompts · Runs 100% offline in your browser</span>
+      </section>
+
+      <section class="prose-section">
+        <h2>How to use a daily prompt without turning it into homework</h2>
+        <p>The goal of a prompt is to lower the effort of opening your notebook, not to produce a polished essay. Answer in one or two honest lines if you are tired, and write longer only when the thought keeps pulling you forward. If a question does not fit your day, skip it immediately and tap for another.</p>
+        <p>If a thought feels too heavy to keep in your notebook, you can also try our <a href="/burn-a-thought.html">free Burn or Shred a Thought tool</a> right in your browser, or browse curated sets in <a href="/5-minute-journal-prompts.html">5-minute journal prompts</a>, <a href="/self-discovery.html">self-discovery prompts</a>, and <a href="/what-to-write-when-nothing-happened.html">what to write when nothing happened</a>.</p>
+
+        <h2>Common questions about journaling prompts</h2>
+        <div class="faq-visible">
+          <div class="faq-visible-item">
+            <h3>What should I write about when I feel stuck staring at a blank page?</h3>
+            <p>Start with one small, concrete detail from today rather than a big life question: a conversation that stayed with you, a moment you felt lighter, or one thing that drained your energy. A focused prompt removes the pressure of deciding where to start.</p>
+          </div>
+          <div class="faq-visible-item">
+            <h3>How long does a daily journal entry need to be?</h3>
+            <p>One honest sentence is enough. Short daily notes are far easier to keep up on busy weekdays than long essays, and reading a month of one-line entries still brings back the shape of your weeks.</p>
+          </div>
+          <div class="faq-visible-item">
+            <h3>Does this prompt generator use AI or save anything I do?</h3>
+            <p>No. Every prompt comes from a fixed pool of 48 hand-written questions stored inside this page, and picking or copying a prompt runs completely in your browser with no account and no server request.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="inline-links" style="margin-top:28px;">
+        <a href="/burn-a-thought.html">Try Burn or Shred a Thought ↗</a>
+        <a href="/features.html">Explore Zolio features ↗</a>
+        <a href="/journal.html">Browse all journaling guides ↗</a>
+        <a href="/best-free-journal-app.html">Best free journal app with a lock ↗</a>
+      </div>
+    </div>
+
+    <section class="closing-band" id="get-zolio" aria-labelledby="closing-title">
+      <div class="wrap">
+        <div class="final-cta reveal">
+          <p class="eyebrow">Keep your answer privately</p>
+          <h2 id="closing-title">Write your answer tonight in Zolio.</h2>
+          <p>Offline daily journal for iPhone and Android with Pause reflection prompts, mood marks, habits, and zero ads or account walls.</p>
+          <div class="cta-row os-cta-group" style="justify-content:center;">
+            <a class="btn btn-primary btn-ios" href="https://apps.apple.com/us/app/zolio-journal-diary-log/id6781551692?pt=129054116&amp;ct=zj_prompt_generator&amp;mt=8" target="_blank" rel="noopener" data-goatcounter-click="zj-prompt_generator-ios" data-goatcounter-title="Open Zolio on App Store (prompt generator)">App Store</a>
+            <a class="btn btn-primary btn-android" href="https://play.google.com/store/apps/details?id=com.purposelab.folio&amp;referrer=utm_source%3Dzoliojournal%26utm_medium%3Dwebsite%26utm_campaign%3Dprompt_generator" target="_blank" rel="noopener" data-goatcounter-click="zj-prompt_generator-play" data-goatcounter-title="Open Zolio on Google Play (prompt generator)">Google Play</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer" id="site-footer"></footer>
+  <script>
+    (function () {
+      const PROMPTS = [
+        ['evening', 'Quiet evening', 'What small moment today would you like to remember a year from now?'],
+        ['evening', 'Quiet evening', 'What part of today felt genuinely like yours?'],
+        ['evening', 'Quiet evening', 'Who crossed your mind today, and why?'],
+        ['evening', 'Quiet evening', 'What sounded, tasted, or looked unexpectedly good today?'],
+        ['evening', 'Quiet evening', 'If today were a chapter in a book, what plain title would you give it?'],
+        ['evening', 'Quiet evening', 'When did your shoulders drop a little today?'],
+        ['evening', 'Quiet evening', 'What did you put off today, and does it actually matter tomorrow?'],
+        ['evening', 'Quiet evening', 'Write three ordinary details from today before they blur.'],
+        ['overthinking', 'Overthinking', 'What thought keeps looping right now, and what is the smallest next step inside your control?'],
+        ['overthinking', 'Overthinking', 'If a close friend told you this exact worry, what calm thing would you say back?'],
+        ['overthinking', 'Overthinking', 'What part of this situation is a fact, and what part is a story you are rehearsing?'],
+        ['overthinking', 'Overthinking', 'Will this still feel urgent one month from today?'],
+        ['overthinking', 'Overthinking', 'What are you trying to protect yourself from by worrying about this?'],
+        ['overthinking', 'Overthinking', 'Name one thing you can stop solving tonight and leave until morning.'],
+        ['overthinking', 'Overthinking', 'What did you say yes to recently that you wish you had paused on?'],
+        ['overthinking', 'Overthinking', 'Write down everything crowding your head in rough bullet points with zero editing.'],
+        ['restart', 'Starting again', 'What happened in the days since you last opened a journal, in two plain sentences?'],
+        ['restart', 'Starting again', 'What has been taking up most of your energy lately?'],
+        ['restart', 'Starting again', 'What is one thing that feels different about your week right now?'],
+        ['restart', 'Starting again', 'If you only had twenty seconds to summarize today, what would you write?'],
+        ['restart', 'Starting again', 'What is one quiet habit you would like to return to without pressure?'],
+        ['restart', 'Starting again', 'Where did you feel most at ease over the past week?'],
+        ['restart', 'Starting again', 'What are you looking forward to, even if it is very small?'],
+        ['restart', 'Starting again', 'Finish this line: Right now, life mostly feels like...'],
+        ['discovery', 'Self-discovery', 'What kind of conversation always leaves you with more energy than you started with?'],
+        ['discovery', 'Self-discovery', 'What have you quietly outgrown over the past year?'],
+        ['discovery', 'Self-discovery', 'When do you feel most like yourself, without performing for anyone?'],
+        ['discovery', 'Self-discovery', 'What boundary has protected your peace the most lately?'],
+        ['discovery', 'Self-discovery', 'What do you keep postponing even though it matters to you?'],
+        ['discovery', 'Self-discovery', 'Which ordinary routine actually anchors your best days?'],
+        ['discovery', 'Self-discovery', 'What is something you changed your mind about in the last twelve months?'],
+        ['discovery', 'Self-discovery', 'What would an unhurried, genuinely good Sunday look like for you?'],
+        ['heavy', 'Hard day', 'What felt heavier than it should have today?'],
+        ['heavy', 'Hard day', 'What do you wish someone had understood about your day without you having to explain?'],
+        ['heavy', 'Hard day', 'What drained you most today, and what do you need tonight to recover?'],
+        ['heavy', 'Hard day', 'Write the honest sentence you kept polite all day.'],
+        ['heavy', 'Hard day', 'What are you ready to stop carrying into tomorrow?'],
+        ['heavy', 'Hard day', 'What is one gentle thing you can do for yourself in the next hour?'],
+        ['heavy', 'Hard day', 'Even on a rough day, what did you handle better than your past self would have?'],
+        ['heavy', 'Hard day', 'If you could write an unsent note about today and never send it, what would line one say?'],
+        ['gratitude', 'Small good things', 'What tiny kindness did someone show you this week?'],
+        ['gratitude', 'Small good things', 'What went smoothly today that you almost did not notice?'],
+        ['gratitude', 'Small good things', 'Name one everyday comfort you would really miss if it were gone tomorrow.'],
+        ['gratitude', 'Small good things', 'What made you smile or laugh recently, even briefly?'],
+        ['gratitude', 'Small good things', 'Who makes ordinary days easier just by being around?'],
+        ['gratitude', 'Small good things', 'What part of your home or surroundings felt good to come back to today?'],
+        ['gratitude', 'Small good things', 'What skill or quiet effort of your own helped you today?'],
+        ['gratitude', 'Small good things', 'Write down one small win from this week that nobody else saw.']
+      ];
+
+      let activeCat = 'all';
+      let lastIdx = 0;
+      const tagEl = document.getElementById('prompt-tag');
+      const textEl = document.getElementById('prompt-text');
+      const nextBtn = document.getElementById('next-prompt');
+      const copyBtn = document.getElementById('copy-prompt');
+      const catBtns = [...document.querySelectorAll('.cat-pill')];
+
+      function pool() {
+        return activeCat === 'all' ? PROMPTS : PROMPTS.filter(p => p[0] === activeCat);
+      }
+      function showRandom() {
+        const list = pool();
+        let idx = Math.floor(Math.random() * list.length);
+        if (list.length > 1 && idx === lastIdx) idx = (idx + 1) % list.length;
+        lastIdx = idx;
+        const item = list[idx];
+        textEl.style.opacity = '0.25';
+        setTimeout(() => {
+          tagEl.textContent = item[1];
+          textEl.textContent = item[2];
+          textEl.style.opacity = '1';
+          copyBtn.textContent = 'Copy prompt';
+        }, 120);
+      }
+      catBtns.forEach(b => b.addEventListener('click', () => {
+        activeCat = b.dataset.cat;
+        catBtns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+        showRandom();
+      }));
+      nextBtn.addEventListener('click', showRandom);
+      copyBtn.addEventListener('click', () => {
+        const txt = textEl.textContent.trim();
+        if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+        copyBtn.textContent = 'Copied ✓';
+        setTimeout(() => { copyBtn.textContent = 'Copy prompt'; }, 1600);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+name: IndexNow submission
+
+# Follows PurposeLab's anti-spam rule: on push, submit only changed indexable URLs;
+# on weekly schedule (Monday 03:25 UTC) or manual dispatch, run a full safety-net sync.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.html'
+      - 'sitemap.xml'
+  schedule:
+    - cron: '25 3 * * 1'
+  workflow_dispatch:
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Submit to IndexNow
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = "push" ]; then
+            bash submit-indexnow.sh
+          else
+            bash submit-indexnow.sh --all
+          fi

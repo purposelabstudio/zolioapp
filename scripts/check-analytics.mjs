@@ -5,6 +5,9 @@
 import { readFileSync, readdirSync } from 'node:fs';
 
 const EXPECTED_CLARITY_ID = 'xjkggf7dd9';
+// Privacy-sensitive pages where visitors type private free text: keep cookie-free GoatCounter,
+// never load Microsoft Clarity session replay.
+const CLARITY_EXEMPT = new Set(['burn-a-thought.html']);
 const SKIP = /(^|\/)\.|^(docs|node_modules|scripts)\//;
 const allHtml = readdirSync('.', { recursive: true })
   .filter((f) => typeof f === 'string' && f.endsWith('.html'))
@@ -25,11 +28,13 @@ for (const f of coreIndexable) {
   if (!html.includes('data-goatcounter="https://purposelabstudio.goatcounter.com/count"')) {
     fails.push(`missing GoatCounter :: ${f}`);
   }
-  if (!html.includes('clarity.ms/tag')) {
-    fails.push(`missing Clarity :: ${f}`);
-  }
-  for (const m of html.matchAll(/"clarity",\s*"script",\s*"([a-z0-9]+)"/g)) {
-    clarityIds.add(m[1]);
+  if (CLARITY_EXEMPT.has(f)) {
+    if (html.includes('clarity.ms')) fails.push(`Clarity found on privacy-exempt page :: ${f}`);
+  } else {
+    if (!html.includes('clarity.ms/tag')) fails.push(`missing Clarity :: ${f}`);
+    for (const m of html.matchAll(/"clarity",\s*"script",\s*"([a-z0-9]+)"/g)) {
+      clarityIds.add(m[1]);
+    }
   }
 }
 

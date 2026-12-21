@@ -64,6 +64,13 @@ ALL_URLS=(
   "https://zoliojournal.com/privacy-policy.html"
   "https://zoliojournal.com/terms.html"
   "https://zoliojournal.com/world/"
+  "https://zoliojournal.com/prompt-generator.html"
+  "https://zoliojournal.com/burn-a-thought.html"
+  "https://zoliojournal.com/best-free-journal-app.html"
+  "https://zoliojournal.com/zolio-vs-daylio.html"
+  "https://zoliojournal.com/zolio-vs-apple-journal.html"
+  "https://zoliojournal.com/zolio-vs-stoic.html"
+  "https://zoliojournal.com/burn-or-shred-journal-app.html"
 )
 
 URLS=()

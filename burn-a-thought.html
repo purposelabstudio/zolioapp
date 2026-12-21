@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en" data-theme="olive" data-paper="fineLinen">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" href="assets/zolio-icon-64.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <title>Burn or Shred a Thought Online | Private Release | Zolio</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="description" content="Write out a heavy thought, frustration, or unsent letter and watch it burn to ash or shred into strips right in your browser. Nothing is saved or sent anywhere.">
+  <link rel="canonical" href="https://zoliojournal.com/burn-a-thought.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zolio">
+  <meta property="og:title" content="Burn or Shred a Thought Online | Private Release | Zolio">
+  <meta property="og:description" content="Write out what is weighing on you and watch it burn or shred right in your browser. Private, free, and nothing is ever saved.">
+  <meta property="og:url" content="https://zoliojournal.com/burn-a-thought.html">
+  <meta property="og:image" content="https://zoliojournal.com/assets/og-zolio.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Zolio private daily journal for iPhone and Android">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Burn or Shred a Thought Online | Private Release | Zolio">
+  <meta name="twitter:description" content="Write out a heavy thought and watch it burn or shred in your browser. Nothing is saved or uploaded.">
+  <meta name="twitter:image" content="https://zoliojournal.com/assets/og-zolio.png">
+  <link rel="alternate" type="application/rss+xml" title="Zolio Blog" href="https://zoliojournal.com/feed.xml">
+  <meta name="author" content="PurposeLab Studio">
+  <meta property="article:published_time" content="2026-12-21">
+  <meta property="article:modified_time" content="2026-12-21">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Zolio Burn or Shred a Thought","url":"https://zoliojournal.com/burn-a-thought.html","applicationCategory":"LifestyleApplication","operatingSystem":"Any (web)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"datePublished":"2026-12-21","dateModified":"2026-12-21","publisher":{"@type":"Organization","name":"PurposeLab Studio","url":"https://purposelabstudio.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is anything I type on this Burn or Shred page saved or recorded?","acceptedAnswer":{"@type":"Answer","text":"No. Whatever you type stays only in temporary browser memory while the page is open, is never transmitted to any server, and session replay scripts are deliberately disabled on this page. Once you burn, shred, or close the tab, the text is gone."}},{"@type":"Question","name":"Why does writing down a thought and destroying the page help?","acceptedAnswer":{"@type":"Answer","text":"Putting an anxious or frustrating thought into words moves it out of a repeating mental loop, and watching the page visibly burn or shred gives your brain a clear physical ending instead of saving the rumination to reread later."}},{"@type":"Question","name":"Can I use burn and shred release offline on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Zolio includes Pause reflection prompts, unsent letters, and interactive burn-or-shred release completely free and offline on iPhone and Android, with no account required."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://zoliojournal.com/"},{"@type":"ListItem","position":2,"name":"Burn or Shred a Thought","item":"https://zoliojournal.com/burn-a-thought.html"}]}]}</script>
+  <script data-goatcounter="https://purposelabstudio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <!-- Microsoft Clarity is intentionally excluded from this page because visitors type private free text. -->
+  <style>
+    .release-wrap { background: var(--paper); border: 1px solid var(--paper-edge); border-radius: 26px; padding: clamp(22px, 4vw, 38px); margin: 24px 0 36px; display: flex; flex-direction: column; gap: 18px; }
+    .release-canvas-box { position: relative; min-height: 250px; border-radius: 18px; overflow: hidden; background: var(--card); border: 1px solid var(--paper-edge); }
+    .release-input { width: 100%; min-height: 250px; border: 0; background: transparent; padding: 22px 24px; resize: vertical; font-family: var(--hand); font-weight: 300; font-size: 18px; line-height: 1.75; color: var(--ink); display: block; }
+    .release-input:focus { outline: none; }
+    .release-input::placeholder { color: var(--ink-muted); opacity: 0.72; }
+    #ritual-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: none; pointer-events: none; }
+    .ritual-done { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 24px; background: var(--paper); }
+    .ritual-done h2 { font-family: var(--serif); font-size: 28px; margin: 0; color: var(--ink); }
+    .ritual-done p { margin: 0; color: var(--ink-muted); font-size: 15px; }
+    .release-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .release-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .privacy-badge { font-size: 12.5px; color: var(--accent-strong); font-weight: 600; }
+    .faq-visible { display: grid; gap: 14px; margin-top: 18px; }
+    .faq-visible-item { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+    .faq-visible-item h3 { font-family: var(--serif); font-size: 18px; margin: 0 0 6px; color: var(--ink); }
+    .faq-visible-item p { margin: 0; font-size: 14.5px; line-height: 1.65; color: var(--ink-muted); }
+  </style>
+</head>
+<body data-page="burn-a-thought">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header"></header>
+  <main id="main">
+    <div class="page">
+      <header class="page-hero">
+        <p class="eyebrow">Free private release tool</p>
+        <h1 class="page-title">Burn or Shred a Thought Online</h1>
+        <p class="intro">Some thoughts are meant to be put into words once and then let go, not archived forever. Type whatever is weighing on you below and burn or shred the page right inside your browser. Nothing is saved, uploaded, or recorded.</p>
+        <p class="article-byline"><span>By PurposeLab Studio</span><span>·</span><span>Updated <time datetime="2026-12-21">Dec 21, 2026</time></span></p>
+      </header>
+
+      <section class="release-wrap" aria-label="Burn or shred a thought">
+        <div class="release-canvas-box" id="ritual-box">
+          <textarea class="release-input" id="thought-input" placeholder="Write the frustration, worry, or unsent letter you do not want to carry into tomorrow..."></textarea>
+          <canvas id="ritual-canvas" aria-hidden="true"></canvas>
+          <div class="ritual-done" id="ritual-done" aria-live="polite">
+            <h2 id="ritual-done-title">Burned. Not saved anywhere.</h2>
+            <p>Your browser cleared the text completely. Take a quiet breath.</p>
+            <button class="btn btn-secondary" id="write-again" type="button" style="margin-top:8px;">Write another note</button>
+          </div>
+        </div>
+        <div class="release-bar">
+          <span class="privacy-badge">✓ Local only · Zero storage · Session replay disabled on this page</span>
+          <div class="release-btns">
+            <button class="btn btn-primary" id="do-burn" type="button" data-goatcounter-click="zj-tool-burn" data-goatcounter-title="Burn thought in browser">Burn this page</button>
+            <button class="btn btn-secondary" id="do-shred" type="button" data-goatcounter-click="zj-tool-shred" data-goatcounter-title="Shred thought in browser">Shred this page</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="prose-section">
+        <h2>Why letting go matters as much as keeping</h2>
+        <p>Most journaling advice assumes every entry should be kept forever. In real life, a lot of honest writing is venting: anger after a hard meeting, a 2 a.m. worry loop, or an unsent letter you never want to reread. Giving yourself permission to destroy the page right after writing makes it easier to be completely honest on the page.</p>
+        <p>Inside the <a href="/features.html">Zolio app</a>, Pause includes both keepable reflections and burn-or-shred release pages completely free and offline. Read more in our guide on <a href="/burn-or-shred-journal-app.html">journal apps where you can burn or shred an entry</a> or try our <a href="/prompt-generator.html">free journaling prompt generator</a>.</p>
+
+        <h2>Questions about private release journaling</h2>
+        <div class="faq-visible">
+          <div class="faq-visible-item">
+            <h3>Is anything I type on this Burn or Shred page saved or recorded?</h3>
+            <p>No. Whatever you type stays only in temporary browser memory while the page is open, is never transmitted to any server, and session replay scripts are deliberately disabled on this page. Once you burn, shred, or close the tab, the text is gone.</p>
+          </div>
+          <div class="faq-visible-item">
+            <h3>Why does writing down a thought and destroying the page help?</h3>
+            <p>Putting an anxious or frustrating thought into words moves it out of a repeating mental loop, and watching the page visibly burn or shred gives your brain a clear physical ending instead of saving the rumination to reread later.</p>
+          </div>
+          <div class="faq-visible-item">
+            <h3>Can I use burn and shred release offline on my phone?</h3>
+            <p>Yes. Zolio includes Pause reflection prompts, unsent letters, and interactive burn-or-shred release completely free and offline on iPhone and Android, with no account required.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="inline-links" style="margin-top:28px;">
+        <a href="/burn-or-shred-journal-app.html">Read about burn &amp; shred journaling ↗</a>
+        <a href="/prompt-generator.html">Try Journaling Prompt Generator ↗</a>
+        <a href="/review-unsent-letter.html">Unsent letter prompts ↗</a>
+        <a href="/privacy.html">How Zolio keeps notebooks private ↗</a>
+      </div>
+    </div>
+
+    <section class="closing-band" id="get-zolio" aria-labelledby="closing-title">
+      <div class="wrap">
+        <div class="final-cta reveal">
+          <p class="eyebrow">Built into Zolio · Free &amp; offline</p>
+          <h2 id="closing-title">Keep a calm place to let go on your phone.</h2>
+          <p>Write daily memories or burn and shred heavy thoughts inside Zolio on iPhone and Android, with no account and no ads.</p>
+          <div class="cta-row os-cta-group" style="justify-content:center;">
+            <a class="btn btn-primary btn-ios" href="https://apps.apple.com/us/app/zolio-journal-diary-log/id6781551692?pt=129054116&amp;ct=zj_burn_a_thought&amp;mt=8" target="_blank" rel="noopener" data-goatcounter-click="zj-burn_a_thought-ios" data-goatcounter-title="Open Zolio on App Store (burn tool)">App Store</a>
+            <a class="btn btn-primary btn-android" href="https://play.google.com/store/apps/details?id=com.purposelab.folio&amp;referrer=utm_source%3Dzoliojournal%26utm_medium%3Dwebsite%26utm_campaign%3Dburn_a_thought" target="_blank" rel="noopener" data-goatcounter-click="zj-burn_a_thought-play" data-goatcounter-title="Open Zolio on Google Play (burn tool)">Google Play</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer" id="site-footer"></footer>
+  <script>
+    (function () {
+      const input = document.getElementById('thought-input');
+      const canvas = document.getElementById('ritual-canvas');
+      const done = document.getElementById('ritual-done');
+      const doneTitle = document.getElementById('ritual-done-title');
+      const burnBtn = document.getElementById('do-burn');
+      const shredBtn = document.getElementById('do-shred');
+      const againBtn = document.getElementById('write-again');
+      let anim = null;
+
+      function snapshotLines(txt, ctx, maxW) {
+        const words = (txt || 'Letting go of what felt heavy today.').split(/\s+/);
+        const lines = [];
+        let line = '';
+        for (const w of words) {
+          const test = line ? line + ' ' + w : w;
+          if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = w; }
+          else line = test;
+        }
+        if (line) lines.push(line);
+        return lines.slice(0, 7);
+      }
+
+      function startRitual(mode) {
+        const text = input.value.trim() || 'Still carrying today in my head. Ready to put it down.';
+        const w = canvas.parentElement.clientWidth;
+        const h = canvas.parentElement.clientHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const cs = getComputedStyle(document.documentElement);
+        const cardBg = cs.getPropertyValue('--card').trim() || '#ffffff';
+        const ink = cs.getPropertyValue('--ink').trim() || '#2c3127';
+        const paperEdge = cs.getPropertyValue('--paper-edge').trim() || '#e3d8c5';
+
+        // Snapshot text onto offscreen sheet canvas
+        const sheet = document.createElement('canvas');
+        sheet.width = w; sheet.height = h;
+        const sctx = sheet.getContext('2d');
+        sctx.fillStyle = cardBg; sctx.fillRect(0, 0, w, h);
+        sctx.fillStyle = ink; sctx.font = '300 18px "ZolioHand", Georgia, serif';
+        const lines = snapshotLines(text, sctx, w - 48);
+        lines.forEach((ln, i) => sctx.fillText(ln, 24, 46 + i * 32));
+
+        // Immediately clear input from memory
+        input.value = '';
+        input.style.visibility = 'hidden';
+        done.style.display = 'none';
+        canvas.style.display = 'block';
+        burnBtn.disabled = true; shredBtn.disabled = true;
+
+        const t0 = performance.now();
+        const dur = mode === 'burn' ? 1900 : 1650;
+        const embers = Array.from({ length: 34 }, () => ({
+          x: Math.random() * w, y: h - Math.random() * 40,
+          vx: (Math.random() - 0.5) * 1.1, vy: -1.4 - Math.random() * 2.4, r: 1.5 + Math.random() * 2.5
+        }));
+        const strips = Array.from({ length: 12 }, (_, i) => ({
+          i, x: (w / 12) * i, sw: w / 12, delay: (i % 4) * 0.06, rot: (Math.random() - 0.5) * 0.25
+        }));
+
+        function tick(now) {
+          const p = Math.min(1, (now - t0) / dur);
+          ctx.clearRect(0, 0, w, h);
+          if (mode === 'burn') {
+            const cutY = h * (1 - p * 1.15);
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(0, 0); ctx.lineTo(w, 0); ctx.lineTo(w, cutY);
+            for (let x = w; x >= 0; x -= 18) {
+              ctx.lineTo(x, cutY + Math.sin(x * 0.05 + p * 12) * 10);
+            }
+            ctx.closePath(); ctx.clip();
+            ctx.drawImage(sheet, 0, 0);
+            ctx.restore();
+
+            // Glowing charred ember band
+            const grad = ctx.createLinearGradient(0, cutY - 26, 0, cutY + 24);
+            grad.addColorStop(0, 'rgba(38,24,18,0)');
+            grad.addColorStop(0.35, 'rgba(72,30,14,0.85)');
+            grad.addColorStop(0.62, 'rgba(236,120,28,0.95)');
+            grad.addColorStop(0.82, 'rgba(255,222,126,0.92)');
+            grad.addColorStop(1, 'rgba(255,140,30,0)');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, cutY - 26, w, 50);
+
+            for (const em of embers) {
+              em.x += em.vx; em.y += em.vy;
+              if (em.y < cutY - 90) { em.y = cutY + 4; em.x = Math.random() * w; }
+              ctx.fillStyle = `rgba(255,190,82,${Math.max(0, 1 - p).toFixed(2)})`;
+              ctx.beginPath(); ctx.arc(em.x, em.y, em.r, 0, Math.PI * 2); ctx.fill();
+            }
+          } else {
+            for (const s of strips) {
+              const lp = Math.max(0, Math.min(1, (p - s.delay) / 0.78));
+              const dy = lp * lp * (h + 90);
+              ctx.save();
+              ctx.translate(s.x + s.sw / 2, dy + h / 2);
+              ctx.rotate(s.rot * lp);
+              ctx.globalAlpha = Math.max(0, 1 - lp * 0.9);
+              ctx.drawImage(sheet, s.x, 0, s.sw - 2, h, -s.sw / 2, -h / 2, s.sw - 2, h);
+              ctx.strokeStyle = paperEdge; ctx.lineWidth = 1;
+              ctx.strokeRect(-s.sw / 2, -h / 2, s.sw - 2, h);
+              ctx.restore();
+            }
+          }
+
+          if (p < 1) { anim = requestAnimationFrame(tick); }
+          else {
+            canvas.style.display = 'none';
+            doneTitle.textContent = mode === 'burn' ? 'Burned. Not saved anywhere.' : 'Shredded. Off your mind.';
+            done.style.display = 'flex';
+            burnBtn.disabled = false; shredBtn.disabled = false;
+          }
+        }
+        cancelAnimationFrame(anim);
+        anim = requestAnimationFrame(tick);
+      }
+
+      burnBtn.addEventListener('click', () => startRitual('burn'));
+      shredBtn.addEventListener('click', () => startRitual('shred'));
+      againBtn.addEventListener('click', () => {
+        done.style.display = 'none';
+        input.style.visibility = 'visible';
+        input.focus();
+      });
+    })();
+  </script>
+</body>
+</html>
