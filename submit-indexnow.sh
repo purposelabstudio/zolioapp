@@ -11,12 +11,6 @@ KEY_LOC="https://${HOST}/${KEY}.txt"
 ALL_URLS=(
   "https://zoliojournal.com/5-minute-journal-prompts.html"
   "https://zoliojournal.com/android-journal-app-no-subscription.html"
-  "https://zoliojournal.com/collections/animations.html"
-  "https://zoliojournal.com/collections/carousels.html"
-  "https://zoliojournal.com/collections/images.html"
-  "https://zoliojournal.com/collections/"
-  "https://zoliojournal.com/collections/living-moments.html"
-  "https://zoliojournal.com/collections/stories.html"
   "https://zoliojournal.com/community.html"
   "https://zoliojournal.com/contact.html"
   "https://zoliojournal.com/energy-journal.html"
@@ -86,7 +80,6 @@ else
     if [[ "$f" == "index.html" ]]; then
       URLS+=("https://${HOST}/")
     elif [[ "$f" == "collections/index.html" ]]; then
-      URLS+=("https://${HOST}/collections/")
     else
       URLS+=("https://${HOST}/${f}")
     fi

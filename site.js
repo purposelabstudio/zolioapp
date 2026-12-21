@@ -599,7 +599,6 @@
               <li><a href="${prefix}burn-a-thought.html"${homeTabAttr}>Burn a thought</a></li>
               <li><a href="${prefix}community.html#updates"${homeTabAttr}>Updates</a></li>
               <li><a href="${prefix}questions.html"${homeTabAttr}>FAQs</a></li>
-              <li><a href="${prefix}collections/"${homeTabAttr}>Collections</a></li>
             </ul>
           </div>
           <div class="footer-col">
