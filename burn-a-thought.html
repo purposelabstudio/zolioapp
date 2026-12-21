@@ -35,12 +35,16 @@
   <!-- Microsoft Clarity is intentionally excluded from this page because visitors type private free text. -->
   <style>
     .release-wrap { background: var(--paper); border: 1px solid var(--paper-edge); border-radius: 26px; padding: clamp(22px, 4vw, 38px); margin: 24px 0 36px; display: flex; flex-direction: column; gap: 18px; }
-    .release-canvas-box { position: relative; min-height: 250px; border-radius: 18px; overflow: hidden; background: var(--card); border: 1px solid var(--paper-edge); }
-    .release-input { width: 100%; min-height: 250px; border: 0; background: transparent; padding: 22px 24px; resize: vertical; font-family: var(--hand); font-weight: 300; font-size: 18px; line-height: 1.75; color: var(--ink); display: block; }
+    .release-canvas-box { position: relative; min-height: 360px; border-radius: 18px; overflow: hidden; background: var(--card); border: 1px solid var(--paper-edge); transition: background-color 320ms var(--ease); }
+    .release-canvas-box.burn-stage { background: #141110; border-color: #2c2420; }
+    .release-canvas-box.shred-stage { background: var(--paper); }
+    .release-input { width: 100%; min-height: 360px; border: 0; background: transparent; padding: 24px 26px; resize: vertical; font-family: var(--hand); font-weight: 300; font-size: 18px; line-height: 1.75; color: var(--ink); display: block; }
     .release-input:focus { outline: none; }
     .release-input::placeholder { color: var(--ink-muted); opacity: 0.72; }
     #ritual-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: none; pointer-events: none; }
-    .ritual-done { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 24px; background: var(--paper); }
+    .ritual-done { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 24px; background: transparent; }
+    .release-canvas-box.burn-stage .ritual-done h2 { color: #f4ece0; }
+    .release-canvas-box.burn-stage .ritual-done p { color: rgba(244, 236, 224, 0.74); }
     .ritual-done h2 { font-family: var(--serif); font-size: 28px; margin: 0; color: var(--ink); }
     .ritual-done p { margin: 0; color: var(--ink-muted); font-size: 15px; }
     .release-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
@@ -130,6 +134,7 @@
   <footer class="site-footer" id="site-footer"></footer>
   <script>
     (function () {
+      const box = document.getElementById('ritual-box');
       const input = document.getElementById('thought-input');
       const canvas = document.getElementById('ritual-canvas');
       const done = document.getElementById('ritual-done');
@@ -137,123 +142,340 @@
       const burnBtn = document.getElementById('do-burn');
       const shredBtn = document.getElementById('do-shred');
       const againBtn = document.getElementById('write-again');
-      let anim = null;
+      let activeRaf = null;
 
-      function snapshotLines(txt, ctx, maxW) {
-        const words = (txt || 'Letting go of what felt heavy today.').split(/\s+/);
+      function motionOff() {
+        return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      }
+      function rHash(n) { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453123; return x - Math.floor(x); }
+      function rHash2(x, y) { const h = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123; return h - Math.floor(h); }
+      function rNoise(x, y) {
+        const ix = Math.floor(x), iy = Math.floor(y);
+        const fx = x - ix, fy = y - iy;
+        const ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy);
+        const a = rHash2(ix, iy), b = rHash2(ix + 1, iy), c = rHash2(ix, iy + 1), d = rHash2(ix + 1, iy + 1);
+        return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
+      }
+      function rFbm(x, y) {
+        let v = 0, amp = 0.5;
+        for (let i = 0; i < 4; i++) { v += amp * rNoise(x, y); x *= 2.02; y *= 2.02; amp *= 0.5; }
+        return v;
+      }
+
+      function wrapLines(ctx, text, maxW, maxLines) {
+        const paras = (text || 'Still carrying today in my head.\nReady to put it down.').split(/\r?\n/);
         const lines = [];
-        let line = '';
-        for (const w of words) {
-          const test = line ? line + ' ' + w : w;
-          if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = w; }
-          else line = test;
+        for (const para of paras) {
+          if (!para.trim()) { lines.push(''); continue; }
+          const words = para.trim().split(/\s+/);
+          let line = '';
+          for (const w of words) {
+            const test = line ? line + ' ' + w : w;
+            if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = w; }
+            else line = test;
+          }
+          if (line) lines.push(line);
         }
-        if (line) lines.push(line);
-        return lines.slice(0, 7);
+        return lines.slice(0, maxLines);
+      }
+
+      function renderPaperBitmap(w, h, text, lineGap, fontPx) {
+        const pageC = document.createElement('canvas');
+        pageC.width = w; pageC.height = h;
+        const pctx = pageC.getContext('2d');
+        pctx.fillStyle = '#faf5ea';
+        pctx.fillRect(0, 0, w, h);
+        pctx.strokeStyle = 'rgba(130, 118, 96, 0.14)';
+        pctx.lineWidth = 1;
+        for (let y = 38; y < h - 14; y += lineGap) {
+          pctx.beginPath(); pctx.moveTo(16, y); pctx.lineTo(w - 16, y); pctx.stroke();
+        }
+        pctx.strokeStyle = 'rgba(160, 145, 120, 0.35)';
+        pctx.strokeRect(0.5, 0.5, w - 1, h - 1);
+
+        const inkC = document.createElement('canvas');
+        inkC.width = w; inkC.height = h;
+        const ictx = inkC.getContext('2d');
+        ictx.font = `300 ${fontPx}px "ZolioHand", "Iowan Old Style", Georgia, serif`;
+        ictx.fillStyle = '#2c251f';
+        const maxLines = Math.floor((h - 46) / lineGap);
+        const lines = wrapLines(ictx, text, w - 34, maxLines);
+        let y = 34;
+        for (const line of lines) { ictx.fillText(line, 17, y); y += lineGap; }
+        pctx.drawImage(inkC, 0, 0);
+        return {
+          pageCanvas: pageC,
+          pageData: pctx.getImageData(0, 0, w, h).data,
+          inkData: ictx.getImageData(0, 0, w, h).data
+        };
+      }
+
+      // Exact port of Zolio app shaders/release_burn.frag + _BurnAirPainter
+      function runRealBurn(userText) {
+        box.classList.remove('shred-stage');
+        box.classList.add('burn-stage');
+        const CW = Math.max(320, Math.round(box.clientWidth));
+        const CH = Math.max(360, Math.round(box.clientHeight));
+        canvas.width = CW; canvas.height = CH;
+        const ctx = canvas.getContext('2d');
+
+        // Keep pixel-shader bitmap crisp & fast (~220x256) then center cleanly in the hearth
+        const BW = Math.min(230, Math.round(CW * 0.56));
+        const BH = Math.min(270, Math.round(CH * 0.76));
+        const asset = renderPaperBitmap(BW, BH, userText, 26, 13);
+        const burnIgn = new Float32Array(BW * BH);
+        const burnCr = new Float32Array(BW * BH);
+        const ix = BW * 0.88, iy = BH * 1.03;
+        const maxD = Math.sqrt(BW * BW + (BH * 0.72) * (BH * 0.72));
+        let mn = 1e9, mx = -1e9;
+        for (let y = 0; y < BH; y++) {
+          for (let x = 0; x < BW; x++) {
+            const i = y * BW + x;
+            const dx = x - ix, dy = (y - iy) * 0.72;
+            const v = Math.sqrt(dx * dx + dy * dy) / maxD * 0.8 + rFbm(x * 0.018, y * 0.018) * 0.36;
+            burnIgn[i] = v;
+            if (v < mn) mn = v;
+            if (v > mx) mx = v;
+            burnCr[i] = rFbm(x * 0.06 + 31, y * 0.06 + 17);
+          }
+        }
+        for (let i = 0; i < burnIgn.length; i++) burnIgn[i] = (burnIgn[i] - mn) / (mx - mn);
+
+        const off = document.createElement('canvas');
+        off.width = BW; off.height = BH;
+        const offCtx = off.getContext('2d');
+        const outImg = offCtx.createImageData(BW, BH);
+
+        const px0 = Math.round((CW - BW) / 2), py0 = Math.round((CH - BH) / 2);
+        const ash = [], smoke = [], spawned = new Uint8Array(BW * BH);
+        let start = null, last = null;
+        const delayMs = 350, burnDurMs = 5200;
+
+        function paintFrame(uT, timeSec, dt) {
+          ctx.clearRect(0, 0, CW, CH);
+          const fireGlow = Math.max(0, Math.sin(Math.min(1, Math.max(0, uT)) * Math.PI));
+          if (fireGlow > 0.01) {
+            const g = ctx.createRadialGradient(CW * 0.54, CH * 0.55, 16, CW * 0.5, CH * 0.5, Math.max(CW, CH) * 0.45);
+            g.addColorStop(0, `rgba(224, 119, 46, ${0.26 * fireGlow})`);
+            g.addColorStop(1, 'rgba(20, 17, 16, 0)');
+            ctx.fillStyle = g; ctx.fillRect(0, 0, CW, CH);
+          }
+          const src = asset.pageData, inkD = asset.inkData, out = outImg.data;
+          const flickSeed = Math.floor(timeSec * 24) * 7.13, emberSeed = Math.floor(timeSec * 18);
+          for (let y = 0; y < BH; y++) {
+            for (let x = 0; x < BW; x++) {
+              const i = y * BW + x, o = i * 4;
+              const ink = inkD[o + 3] / 255;
+              const ign = burnIgn[i] + (rHash2(x * 1.7, y * 1.7) - 0.5) * 0.006;
+              const d = uT - ign;
+              let r = src[o], g = src[o + 1], b = src[o + 2], a = 255;
+              if (d < -0.11) {}
+              else if (d < -0.035) { const q = (d + 0.11) / 0.075; r *= (1 - 0.04 * q); g *= (1 - 0.12 * q); b *= (1 - 0.30 * q); }
+              else if (d < 0.0) { let q = (d + 0.035) / 0.035; q *= q; r = r * 0.96 * (1 - q) + 62 * q; g = g * 0.88 * (1 - q) + 34 * q; b = b * 0.70 * (1 - q) + 16 * q; }
+              else if (d < 0.014) {
+                const q = d / 0.014, fl = 0.78 + 0.34 * rHash2(x + flickSeed, y + flickSeed);
+                r = Math.min(255, 255 * fl); g = Math.min(255, (208 - 150 * q) * fl); b = Math.min(255, (100 - 86 * q) * fl);
+                if (!spawned[i] && Math.random() < 0.0035 && smoke.length < 34) {
+                  spawned[i] = 1;
+                  smoke.push({ x: px0 + x, y: py0 + y, r: 12 + Math.random() * 14, vx: (Math.random() - 0.5) * 0.22, vy: -0.45 - Math.random() * 0.35, age: 0, life: 1400 + Math.random() * 900 });
+                }
+              } else {
+                const inked = ink > 0.35, ce = 0.05 + burnCr[i] * 0.075 + (inked ? 0.028 : 0);
+                if (d < ce) {
+                  const speck = rHash2(x * 0.37 + 11, y * 0.37 + 11) * 34, base = 19 + speck * 0.45;
+                  r = base + 5; g = base + 1; b = Math.max(0, base - 2);
+                  if (inked) { const v = 96 + (ink - 0.35) * 42; r = v + 3; g = v; b = v - 4; }
+                  if (d < 0.034 && rHash2(x * 0.5 + emberSeed, y * 0.5 + emberSeed) < 0.015) { r = 218; g = 92; b = 32; }
+                  if (d > ce - 0.012) a = Math.max(0, ((ce - d) / 0.012) * 255);
+                } else {
+                  a = 0;
+                  if (spawned[i] < 2 && Math.random() < 0.014 && ash.length < 220) {
+                    spawned[i] = 2;
+                    ash.push({ x: px0 + x, y: py0 + y, vx: (Math.random() - 0.5) * 0.55, vy: -0.55 - Math.random() * 0.75, age: 0, life: 1200 + Math.random() * 1100, ink: inked, size: 1.3 + Math.random() * 1.9 });
+                  }
+                }
+              }
+              out[o] = r; out[o + 1] = g; out[o + 2] = b; out[o + 3] = a;
+            }
+          }
+          offCtx.putImageData(outImg, 0, 0);
+          ctx.drawImage(off, px0, py0);
+          const k = dt / 16.67;
+          for (let i = smoke.length - 1; i >= 0; i--) {
+            const sm = smoke[i]; sm.age += dt;
+            if (sm.age >= sm.life) { smoke.splice(i, 1); continue; }
+            sm.x += sm.vx * k; sm.y += sm.vy * k; sm.r += 0.16 * k;
+            const alpha = 0.14 * Math.sin(Math.PI * sm.age / sm.life);
+            const rg = ctx.createRadialGradient(sm.x, sm.y, 1, sm.x, sm.y, sm.r);
+            rg.addColorStop(0, `rgba(180, 168, 156, ${alpha})`); rg.addColorStop(1, 'rgba(180, 168, 156, 0)');
+            ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(sm.x, sm.y, sm.r, 0, Math.PI * 2); ctx.fill();
+          }
+          for (let i = ash.length - 1; i >= 0; i--) {
+            const p = ash[i]; p.age += dt;
+            if (p.age >= p.life) { ash.splice(i, 1); continue; }
+            p.vx += Math.sin(timeSec * 2.5 + i) * 0.014 * k; p.x += p.vx * k; p.y += p.vy * k;
+            const t = p.age / p.life, alpha = Math.pow(1 - t, 1.4) * (p.ink ? 0.92 : 0.8), hot = !p.ink && p.age < 420;
+            ctx.fillStyle = p.ink ? `rgba(173, 171, 166, ${alpha})` : (hot ? `rgba(224, 119, 46, ${alpha})` : `rgba(44, 40, 37, ${alpha})`);
+            ctx.fillRect(p.x, p.y, p.size, p.size);
+          }
+        }
+
+        function finish() {
+          activeRaf = null;
+          canvas.style.display = 'none';
+          doneTitle.textContent = 'Burned. Not saved anywhere.';
+          done.style.display = 'flex';
+          burnBtn.disabled = false; shredBtn.disabled = false;
+        }
+        if (motionOff()) { finish(); return; }
+        function tick(ts) {
+          if (start === null) { start = ts; last = ts; }
+          const dt = Math.min(48, ts - last); last = ts;
+          const elapsed = ts - start;
+          const uT = elapsed < delayMs ? -0.15 : -0.15 + ((elapsed - delayMs) / burnDurMs) * 1.42;
+          paintFrame(uT, elapsed / 1000, dt);
+          if (elapsed < delayMs + burnDurMs + 1100) activeRaf = requestAnimationFrame(tick);
+          else finish();
+        }
+        activeRaf = requestAnimationFrame(tick);
+      }
+
+      // Exact port of Zolio app _ShredScene + _ShredPainter
+      function runRealShred(userText) {
+        box.classList.remove('burn-stage');
+        box.classList.add('shred-stage');
+        const CW = Math.max(320, Math.round(box.clientWidth));
+        const CH = Math.max(360, Math.round(box.clientHeight));
+        canvas.width = CW; canvas.height = CH;
+        const ctx = canvas.getContext('2d');
+
+        const SW = Math.min(250, Math.round(CW * 0.62));
+        const SH = Math.min(210, Math.round(CH * 0.56));
+        const asset = renderPaperBitmap(SW, SH, userText, 24, 13);
+
+        const SET_MS = 550, PAUSE_MS = 260, FEED_MS = 3400, STRIPS = 26, BAND_H = 10, HANG = 24;
+        const slotY = Math.round(CH * 0.56), scale = 0.86, pw = SW * scale, ph = SH * scale, px = (CW - pw) / 2, stripW = pw / STRIPS;
+        const bands = Math.ceil(ph / BAND_H), floorTop = CH - 78, floorBot = CH - 14;
+        const splay = Array.from({ length: STRIPS }, (_, i) => (i - (STRIPS - 1) / 2) * 0.14 + (rHash(i * 7) - 0.5) * 0.8);
+        const chips = [];
+        let firstDet = bands, fed = 0, pulse = 1, pulseT = 0, speed = 0, settleAt = null, start = null, last = null;
+
+        function drawSlot() {
+          const l = px - 18, r = px + pw + 18;
+          const g = ctx.createLinearGradient(0, slotY - 8, 0, slotY + 14);
+          g.addColorStop(0, 'rgba(40,44,38,0)'); g.addColorStop(0.35, 'rgba(40,44,38,0.12)'); g.addColorStop(1, 'rgba(40,44,38,0)');
+          ctx.fillStyle = g; ctx.fillRect(l - 12, slotY - 8, r - l + 24, 22);
+          ctx.fillStyle = '#23261f'; ctx.beginPath(); ctx.roundRect(l, slotY - 2.5, r - l, 5, 2.5); ctx.fill();
+          ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.fillRect(l + 2, slotY + 2.5, r - l - 4, 1);
+        }
+        function spawnBand(b, pageTop) {
+          const top = pageTop + b * BAND_H, h = Math.min(BAND_H, ph - b * BAND_H);
+          for (let i = 0; i < STRIPS; i++) {
+            chips.push({
+              sx: (i * stripW) / scale, sy: (b * BAND_H) / scale, sw: stripW / scale, sh: h / scale,
+              x: px + i * stripW + splay[i] * 1.4 + stripW / 2, y: top + h / 2,
+              w: stripW * (0.84 + rHash(b * 97 + i) * 0.16), h,
+              vx: splay[i] * 0.05 + (Math.random() - 0.5) * 0.9, vy: speed * (0.45 + Math.random()) + Math.random() * 1.1,
+              drag: 0.955 + Math.random() * 0.03, rot: (Math.random() - 0.5) * 0.3, vr: (Math.random() - 0.5) * 0.09,
+              spin: Math.random() * Math.PI * 2, vs: 0.06 + Math.random() * 0.12, phase: Math.random() * Math.PI * 2,
+              rest: 0, settled: false, flat: 1, back: false
+            });
+          }
+        }
+        function finish() {
+          activeRaf = null;
+          canvas.style.display = 'none';
+          doneTitle.textContent = 'Shredded. Off your mind.';
+          done.style.display = 'flex';
+          burnBtn.disabled = false; shredBtn.disabled = false;
+        }
+        if (motionOff()) { finish(); return; }
+        function tick(ts) {
+          if (start === null) { start = ts; last = ts; }
+          const dt = Math.min(40, ts - last); last = ts;
+          const k = dt / 16.67, el = ts - start;
+          const sp = Math.min(1, el / SET_MS), ease = 1 - Math.pow(1 - sp, 3), setScale = 1 + (scale - 1) * ease;
+          const restTop = slotY - ph + 4, setTop = 22 + (restTop - 22) * ease;
+          speed = 0;
+          if (el > SET_MS + PAUSE_MS && fed < ph + HANG + BAND_H) {
+            pulseT -= dt;
+            if (pulseT <= 0) { pulse = 0.75 + Math.random() * 0.5; pulseT = 140 + Math.random() * 100; }
+            const phase = Math.max(0, Math.min(1, 1 - pulseT / 240));
+            speed = (ph / FEED_MS) * 16.67 * pulse * (0.55 + 0.9 * Math.sin(Math.PI * phase));
+            fed += speed * k;
+          }
+          const pageTop = (el < SET_MS ? setTop : restTop) + fed, jitter = speed > 0 ? (Math.random() - 0.5) * 0.6 : 0;
+          for (let b = firstDet - 1; b >= 0; b--) {
+            if (pageTop + b * BAND_H >= slotY + HANG) { firstDet = b; spawnBand(b, pageTop); } else break;
+          }
+          let moving = 0;
+          for (const c of chips) {
+            if (c.settled) continue;
+            moving++; c.vy += 0.088 * k; c.vx += Math.sin(el * 0.004 + c.phase) * 0.03 * k; c.vx *= 0.985; c.vy *= c.drag;
+            c.x += c.vx * k; c.y += c.vy * k; c.rot += c.vr * k; c.spin += c.vs * k;
+            if (c.rest === 0 && c.y > slotY + 28) {
+              const m = Math.exp(-Math.pow((c.x - CW / 2) / (pw * 0.42), 2));
+              c.rest = floorBot - (floorBot - floorTop) * m * Math.pow(Math.random(), 0.6) - Math.random() * 6;
+            }
+            if (c.rest !== 0 && c.y >= c.rest) { c.y = c.rest; c.settled = true; c.flat = 0.35 + Math.abs(Math.cos(c.spin)) * 0.65; c.back = Math.cos(c.spin) < 0; }
+          }
+          if (firstDet === 0 && moving === 0 && settleAt === null) settleAt = el + 520;
+          ctx.clearRect(0, 0, CW, CH);
+          if (el < SET_MS) {
+            const w = SW * setScale, h = SH * setScale;
+            ctx.save(); ctx.shadowColor = 'rgba(30, 34, 28, 0.16)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 6;
+            ctx.drawImage(asset.pageCanvas, (CW - w) / 2, setTop, w, h); ctx.restore(); drawSlot();
+          } else {
+            const visH = Math.max(0, Math.min(ph, slotY - pageTop));
+            if (visH > 0) {
+              ctx.save(); ctx.shadowColor = 'rgba(30, 34, 28, 0.15)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 5;
+              ctx.drawImage(asset.pageCanvas, 0, 0, SW, visH / scale, px + jitter, pageTop, pw, visH); ctx.restore();
+            }
+            drawSlot();
+            const rTop = Math.max(0, slotY - pageTop), rBot = Math.min(firstDet * BAND_H, ph);
+            if (rBot > rTop) {
+              const hy = pageTop + rBot - slotY;
+              for (let i = 0; i < STRIPS; i++) {
+                const dx = px + i * stripW + splay[i] * Math.min(1, hy / HANG) * 1.4 + jitter;
+                ctx.drawImage(asset.pageCanvas, (i * stripW) / scale, rTop / scale, stripW / scale, (rBot - rTop) / scale, dx, slotY + 2, Math.max(1, stripW - 0.6), rBot - rTop);
+              }
+            }
+          }
+          const fade = settleAt === null ? 1 : Math.max(0, Math.min(1, 1 - (el - settleAt) / 1050));
+          if (chips.length && fade > 0) {
+            ctx.save(); ctx.globalAlpha = fade;
+            for (const c of chips) {
+              const fl = c.settled ? c.flat : Math.cos(c.spin), back = c.settled ? c.back : fl < 0, f = Math.max(0.14, Math.abs(fl));
+              ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.rot); ctx.scale(1, f);
+              if (back) { ctx.fillStyle = '#ede5d6'; ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h); }
+              else ctx.drawImage(asset.pageCanvas, c.sx, c.sy, c.sw, c.sh, -c.w / 2, -c.h / 2, c.w, c.h);
+              ctx.restore();
+            }
+            ctx.restore();
+          }
+          if (settleAt === null || el < settleAt + 1100) activeRaf = requestAnimationFrame(tick);
+          else finish();
+        }
+        activeRaf = requestAnimationFrame(tick);
       }
 
       function startRitual(mode) {
-        const text = input.value.trim() || 'Still carrying today in my head. Ready to put it down.';
-        const w = canvas.parentElement.clientWidth;
-        const h = canvas.parentElement.clientHeight;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.round(w * dpr);
-        canvas.height = Math.round(h * dpr);
-        const ctx = canvas.getContext('2d');
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-        const cs = getComputedStyle(document.documentElement);
-        const cardBg = cs.getPropertyValue('--card').trim() || '#ffffff';
-        const ink = cs.getPropertyValue('--ink').trim() || '#2c3127';
-        const paperEdge = cs.getPropertyValue('--paper-edge').trim() || '#e3d8c5';
-
-        // Snapshot text onto offscreen sheet canvas
-        const sheet = document.createElement('canvas');
-        sheet.width = w; sheet.height = h;
-        const sctx = sheet.getContext('2d');
-        sctx.fillStyle = cardBg; sctx.fillRect(0, 0, w, h);
-        sctx.fillStyle = ink; sctx.font = '300 18px "ZolioHand", Georgia, serif';
-        const lines = snapshotLines(text, sctx, w - 48);
-        lines.forEach((ln, i) => sctx.fillText(ln, 24, 46 + i * 32));
-
-        // Immediately clear input from memory
+        if (activeRaf !== null) { cancelAnimationFrame(activeRaf); activeRaf = null; }
+        const text = input.value.trim() || 'Still carrying today in my head.\nReady to put it down.';
         input.value = '';
         input.style.visibility = 'hidden';
         done.style.display = 'none';
         canvas.style.display = 'block';
         burnBtn.disabled = true; shredBtn.disabled = true;
-
-        const t0 = performance.now();
-        const dur = mode === 'burn' ? 1900 : 1650;
-        const embers = Array.from({ length: 34 }, () => ({
-          x: Math.random() * w, y: h - Math.random() * 40,
-          vx: (Math.random() - 0.5) * 1.1, vy: -1.4 - Math.random() * 2.4, r: 1.5 + Math.random() * 2.5
-        }));
-        const strips = Array.from({ length: 12 }, (_, i) => ({
-          i, x: (w / 12) * i, sw: w / 12, delay: (i % 4) * 0.06, rot: (Math.random() - 0.5) * 0.25
-        }));
-
-        function tick(now) {
-          const p = Math.min(1, (now - t0) / dur);
-          ctx.clearRect(0, 0, w, h);
-          if (mode === 'burn') {
-            const cutY = h * (1 - p * 1.15);
-            ctx.save();
-            ctx.beginPath();
-            ctx.moveTo(0, 0); ctx.lineTo(w, 0); ctx.lineTo(w, cutY);
-            for (let x = w; x >= 0; x -= 18) {
-              ctx.lineTo(x, cutY + Math.sin(x * 0.05 + p * 12) * 10);
-            }
-            ctx.closePath(); ctx.clip();
-            ctx.drawImage(sheet, 0, 0);
-            ctx.restore();
-
-            // Glowing charred ember band
-            const grad = ctx.createLinearGradient(0, cutY - 26, 0, cutY + 24);
-            grad.addColorStop(0, 'rgba(38,24,18,0)');
-            grad.addColorStop(0.35, 'rgba(72,30,14,0.85)');
-            grad.addColorStop(0.62, 'rgba(236,120,28,0.95)');
-            grad.addColorStop(0.82, 'rgba(255,222,126,0.92)');
-            grad.addColorStop(1, 'rgba(255,140,30,0)');
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, cutY - 26, w, 50);
-
-            for (const em of embers) {
-              em.x += em.vx; em.y += em.vy;
-              if (em.y < cutY - 90) { em.y = cutY + 4; em.x = Math.random() * w; }
-              ctx.fillStyle = `rgba(255,190,82,${Math.max(0, 1 - p).toFixed(2)})`;
-              ctx.beginPath(); ctx.arc(em.x, em.y, em.r, 0, Math.PI * 2); ctx.fill();
-            }
-          } else {
-            for (const s of strips) {
-              const lp = Math.max(0, Math.min(1, (p - s.delay) / 0.78));
-              const dy = lp * lp * (h + 90);
-              ctx.save();
-              ctx.translate(s.x + s.sw / 2, dy + h / 2);
-              ctx.rotate(s.rot * lp);
-              ctx.globalAlpha = Math.max(0, 1 - lp * 0.9);
-              ctx.drawImage(sheet, s.x, 0, s.sw - 2, h, -s.sw / 2, -h / 2, s.sw - 2, h);
-              ctx.strokeStyle = paperEdge; ctx.lineWidth = 1;
-              ctx.strokeRect(-s.sw / 2, -h / 2, s.sw - 2, h);
-              ctx.restore();
-            }
-          }
-
-          if (p < 1) { anim = requestAnimationFrame(tick); }
-          else {
-            canvas.style.display = 'none';
-            doneTitle.textContent = mode === 'burn' ? 'Burned. Not saved anywhere.' : 'Shredded. Off your mind.';
-            done.style.display = 'flex';
-            burnBtn.disabled = false; shredBtn.disabled = false;
-          }
-        }
-        cancelAnimationFrame(anim);
-        anim = requestAnimationFrame(tick);
+        if (mode === 'burn') runRealBurn(text);
+        else runRealShred(text);
       }
 
       burnBtn.addEventListener('click', () => startRitual('burn'));
       shredBtn.addEventListener('click', () => startRitual('shred'));
       againBtn.addEventListener('click', () => {
+        if (activeRaf !== null) { cancelAnimationFrame(activeRaf); activeRaf = null; }
+        box.classList.remove('burn-stage', 'shred-stage');
         done.style.display = 'none';
         input.style.visibility = 'visible';
         input.focus();
