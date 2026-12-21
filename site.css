@@ -1200,13 +1200,23 @@ main, .site-footer { position: relative; z-index: 1; }
   opacity: 0;
   transform: translateY(8px) scale(0.97);
   pointer-events: none;
-  transition: opacity 240ms var(--ease), transform 280ms var(--ease);
+  transition: opacity 220ms var(--ease) 140ms, transform 260ms var(--ease) 140ms;
+}
+/* Invisible hover bridge covering the 12px gap between the navbar pill and preview card */
+.zw-hover-card::before {
+  content: "";
+  position: absolute;
+  top: -18px;
+  left: -12px;
+  right: -12px;
+  height: 20px;
 }
 .zw-nav-wrap:hover .zw-hover-card,
 .zw-nav-wrap:focus-within .zw-hover-card {
   opacity: 1;
   transform: translateY(0) scale(1);
   pointer-events: auto;
+  transition: opacity 200ms var(--ease) 0ms, transform 240ms var(--ease) 0ms;
 }
 .zw-hc-kicker { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #e8c48b; margin-bottom: 5px; }
 .zw-hc-title { font-family: var(--serif); font-size: 19px; line-height: 1.2; margin-bottom: 6px; color: #f1eadf; }
